@@ -14,6 +14,10 @@ public class AppPolicy {
     // Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.
     public String name;
 
+    // Identifies the same check across a publisher's Policy Packs.
+    // Constraints: minLength 1, maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
+    public String id;
+
     // The display name
     public String displayName;
 

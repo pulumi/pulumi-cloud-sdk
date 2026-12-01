@@ -17,6 +17,7 @@ from . import *
 class AppPolicy(PulumiAutoModelEncoder):
     """
     :var name: str - declared
+    :var id: str - declared
     :var display_name: str - declared
     :var description: str - declared
     :var enforcement_level: AppEnforcementLevel - declared
@@ -30,6 +31,7 @@ class AppPolicy(PulumiAutoModelEncoder):
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'name': 'str',
+        'id': 'str',
         'display_name': 'str',
         'description': 'str',
         'enforcement_level': 'AppEnforcementLevel',
@@ -44,6 +46,7 @@ class AppPolicy(PulumiAutoModelEncoder):
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
         'name': 'name',
+        'id': 'id',
         'display_name': 'displayName',
         'description': 'description',
         'enforcement_level': 'enforcementLevel',
@@ -57,6 +60,7 @@ class AppPolicy(PulumiAutoModelEncoder):
     }
 
     FIELDS_name = 'name'
+    FIELDS_id = 'id'
     FIELDS_display_name = 'displayName'
     FIELDS_description = 'description'
     FIELDS_enforcement_level = 'enforcementLevel'
@@ -69,6 +73,7 @@ class AppPolicy(PulumiAutoModelEncoder):
     FIELDS_url = 'url'
 
     _name: 'str'
+    _id: 'str'
     _display_name: 'str'
     _description: 'str'
     _enforcement_level: 'AppEnforcementLevel'
@@ -87,6 +92,7 @@ class AppPolicy(PulumiAutoModelEncoder):
         description: 'str',
         enforcement_level: 'AppEnforcementLevel',
         message: 'str',
+        id: 'str' = None,
         config_schema: 'AppPolicyConfigSchema' = None,
         severity: 'AppPolicySeverity' = None,
         framework: 'AppPolicyComplianceFramework' = None,
@@ -97,6 +103,7 @@ class AppPolicy(PulumiAutoModelEncoder):
         super().__init__()
 
         self.name = name
+        self.id = id
         self.display_name = display_name
         self.description = description
         self.enforcement_level = enforcement_level
@@ -111,6 +118,7 @@ class AppPolicy(PulumiAutoModelEncoder):
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, AppPolicy):
             self._name = source._name
+            self._id = source._id
             self._display_name = source._display_name
             self._description = source._description
             self._enforcement_level = source._enforcement_level
@@ -132,6 +140,15 @@ class AppPolicy(PulumiAutoModelEncoder):
             raise ValueError("Invalid value for `name`, must not be `None`")
 
         self._name = name
+
+    # Constraints: minLength 1, maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
+    @property
+    def id(self) -> 'str':
+        return self._id
+
+    @id.setter
+    def id(self, id: 'str'):
+        self._id = id
 
     @property
     def display_name(self) -> 'str':

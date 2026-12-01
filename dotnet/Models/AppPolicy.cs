@@ -17,6 +17,13 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string Name { get; set; }
 
         /// <summary>
+        /// Identifies the same check across a publisher's Policy Packs.
+        /// </summary>
+        /// <remarks>Constraints: minLength 1, maxLength 128, pattern ^[a-zA-Z0-9-_.]*$</remarks>
+        [JsonProperty("id")]
+        public string ID { get; set; }
+
+        /// <summary>
         /// The display name
         /// </summary>
         [JsonProperty("displayName")]
