@@ -14,6 +14,7 @@ class DeliveryRuleNodeKind(AutoEnumEncoder):
     Any = "any"
     Approval = "approval"
     Decision = "decision"
+    Http = "http"
     Manual = "manual"
 
     @staticmethod
@@ -23,6 +24,7 @@ class DeliveryRuleNodeKind(AutoEnumEncoder):
             DeliveryRuleNodeKind.Any,
             DeliveryRuleNodeKind.Approval,
             DeliveryRuleNodeKind.Decision,
+            DeliveryRuleNodeKind.Http,
             DeliveryRuleNodeKind.Manual
         ]
 
@@ -33,6 +35,7 @@ class DeliveryRuleNodeKind(AutoEnumEncoder):
             DeliveryRuleNodeKind.Any.value,
             DeliveryRuleNodeKind.Approval.value,
             DeliveryRuleNodeKind.Decision.value,
+            DeliveryRuleNodeKind.Http.value,
             DeliveryRuleNodeKind.Manual.value
         ]
 

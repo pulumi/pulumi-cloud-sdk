@@ -26,7 +26,7 @@ public class VCSIntegrationSummary {
     // Whether the current user has an OAuth token for this integration's provider.
     public boolean hasIndividualAccess;
 
-    // The hostname for self-hosted providers such as GitHub Enterprise. Empty for cloud-hosted providers.
+    // The hostname for self-hosted providers such as GitHub Enterprise, and the host of a registered GitLab instance. Empty for cloud-hosted providers and the built-in GitLab instance.
     public String host;
 
     // The base URL for custom VCS integrations (e.g., "https://github.com/myorg" or "git@git.sr.ht:~user"). Used by the console to construct repository URLs. Empty for native providers.

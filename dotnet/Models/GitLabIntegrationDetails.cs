@@ -87,5 +87,17 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("disableDetailedDiff")]
         public bool DisableDetailedDiff { get; set; }
+
+        /// <summary>
+        /// The identifier of the GitLab instance the integration is on.
+        /// </summary>
+        [JsonProperty("instanceId")]
+        public string InstanceID { get; set; }
+
+        /// <summary>
+        /// The web URL of the GitLab instance the integration is on.
+        /// </summary>
+        [JsonProperty("instanceUrl")]
+        public string InstanceUrl { get; set; }
     }
 }

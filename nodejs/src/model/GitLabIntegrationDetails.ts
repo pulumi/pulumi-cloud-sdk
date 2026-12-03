@@ -31,6 +31,8 @@ export class GitLabIntegrationDetails {
     disablePRComments: boolean;
     disableNeoSummaries: boolean;
     disableDetailedDiff: boolean;
+    instanceId: string;
+    instanceUrl: string;
 
     getFixupPrototypeFunction() {
         return GitLabIntegrationDetails.fixupPrototype;

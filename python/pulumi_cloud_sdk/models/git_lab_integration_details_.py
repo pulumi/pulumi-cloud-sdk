@@ -29,6 +29,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
     :var disable_pr_comments: bool - declared
     :var disable_neo_summaries: bool - declared
     :var disable_detailed_diff: bool - declared
+    :var instance_id: str - declared
+    :var instance_url: str - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'id': 'str',
@@ -44,6 +46,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
         'disable_pr_comments': 'bool',
         'disable_neo_summaries': 'bool',
         'disable_detailed_diff': 'bool',
+        'instance_id': 'str',
+        'instance_url': 'str',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
@@ -60,6 +64,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
         'disable_pr_comments': 'disablePRComments',
         'disable_neo_summaries': 'disableNeoSummaries',
         'disable_detailed_diff': 'disableDetailedDiff',
+        'instance_id': 'instanceId',
+        'instance_url': 'instanceUrl',
     }
 
     FIELDS_id = 'id'
@@ -75,6 +81,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
     FIELDS_disable_pr_comments = 'disablePRComments'
     FIELDS_disable_neo_summaries = 'disableNeoSummaries'
     FIELDS_disable_detailed_diff = 'disableDetailedDiff'
+    FIELDS_instance_id = 'instanceId'
+    FIELDS_instance_url = 'instanceUrl'
 
     _id: 'str'
     _git_lab_group_id: 'int'
@@ -89,6 +97,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
     _disable_pr_comments: 'bool'
     _disable_neo_summaries: 'bool'
     _disable_detailed_diff: 'bool'
+    _instance_id: 'str'
+    _instance_url: 'str'
 
     def __init__(
         self,
@@ -99,6 +109,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
         disable_pr_comments: 'bool',
         disable_neo_summaries: 'bool',
         disable_detailed_diff: 'bool',
+        instance_id: 'str',
+        instance_url: 'str',
         group_name: 'str' = None,
         group_path: 'str' = None,
         avatar_url: 'str' = None,
@@ -121,6 +133,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
         self.disable_pr_comments = disable_pr_comments
         self.disable_neo_summaries = disable_neo_summaries
         self.disable_detailed_diff = disable_detailed_diff
+        self.instance_id = instance_id
+        self.instance_url = instance_url
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, GitLabIntegrationDetails):
@@ -137,6 +151,8 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
             self._disable_pr_comments = source._disable_pr_comments
             self._disable_neo_summaries = source._disable_neo_summaries
             self._disable_detailed_diff = source._disable_detailed_diff
+            self._instance_id = source._instance_id
+            self._instance_url = source._instance_url
 
     @property
     def id(self) -> 'str':
@@ -316,6 +332,28 @@ class GitLabIntegrationDetails(PulumiAutoModelEncoder):
             raise ValueError("Invalid value for `disable_detailed_diff`, must not be `None`")
 
         self._disable_detailed_diff = disable_detailed_diff
+
+    @property
+    def instance_id(self) -> 'str':
+        return self._instance_id
+
+    @instance_id.setter
+    def instance_id(self, instance_id: 'str'):
+        if instance_id is None:
+            raise ValueError("Invalid value for `instance_id`, must not be `None`")
+
+        self._instance_id = instance_id
+
+    @property
+    def instance_url(self) -> 'str':
+        return self._instance_url
+
+    @instance_url.setter
+    def instance_url(self, instance_url: 'str'):
+        if instance_url is None:
+            raise ValueError("Invalid value for `instance_url`, must not be `None`")
+
+        self._instance_url = instance_url
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, GitLabIntegrationDetails):

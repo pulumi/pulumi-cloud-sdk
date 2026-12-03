@@ -12,6 +12,8 @@ public enum DeliveryGateConditionKind {
     Approval("approval"),
     // The condition evaluates a deployment decision.
     Decision("decision"),
+    // The condition polls an HTTP endpoint.
+    Http("http"),
     // The condition needs a person to continue it.
     Manual("manual");
 

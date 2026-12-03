@@ -12,6 +12,7 @@ from .._support import AutoEnumEncoder
 class DeliveryWaitKind(AutoEnumEncoder):
     Approval = "approval"
     Decision = "decision"
+    Http = "http"
     Manual = "manual"
     Queue = "queue"
     Stage = "stage"
@@ -27,6 +28,7 @@ class DeliveryWaitKind(AutoEnumEncoder):
         return [
             DeliveryWaitKind.Approval,
             DeliveryWaitKind.Decision,
+            DeliveryWaitKind.Http,
             DeliveryWaitKind.Manual,
             DeliveryWaitKind.Queue,
             DeliveryWaitKind.Stage,
@@ -43,6 +45,7 @@ class DeliveryWaitKind(AutoEnumEncoder):
         return [
             DeliveryWaitKind.Approval.value,
             DeliveryWaitKind.Decision.value,
+            DeliveryWaitKind.Http.value,
             DeliveryWaitKind.Manual.value,
             DeliveryWaitKind.Queue.value,
             DeliveryWaitKind.Stage.value,

@@ -16,6 +16,7 @@
 export class GitLabSetupRequest {
     gitLabGroupId: number;
     useUserGitLabAuth?: boolean;
+    instanceId?: string;
 
     getFixupPrototypeFunction() {
         return GitLabSetupRequest.fixupPrototype;

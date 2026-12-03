@@ -16,5 +16,6 @@
 export enum DeliveryGateConditionKind {
     Approval = "approval",
     Decision = "decision",
+    Http = "http",
     Manual = "manual",
 }

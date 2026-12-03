@@ -73,6 +73,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     :var neo_read_only_enabled: bool - declared
     :var discovered_stacks_enabled: bool - declared
     :var agent_integration_catalog_enabled: bool - declared
+    :var notion_agent_integration_enabled: bool - declared
     :var agent_scheduled_tasks_enabled: bool - declared
     :var neo_custom_agents_enabled: bool - declared
     :var neo_security_enabled: bool - declared
@@ -80,6 +81,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     :var ai_review_code_access_enabled: bool - declared
     :var neo_code_reviews_enabled: bool - declared
     :var custom_vcs_enabled: bool - declared
+    :var git_lab_self_managed_instances_enabled: bool - declared
     :var bitbucket_vcs_enabled: bool - declared
     :var insights_auto_policy_packs_enabled: bool - declared
     :var fix_drift_with_neo_enabled: bool - declared
@@ -180,6 +182,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         'neo_read_only_enabled': 'bool',
         'discovered_stacks_enabled': 'bool',
         'agent_integration_catalog_enabled': 'bool',
+        'notion_agent_integration_enabled': 'bool',
         'agent_scheduled_tasks_enabled': 'bool',
         'neo_custom_agents_enabled': 'bool',
         'neo_security_enabled': 'bool',
@@ -187,6 +190,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         'ai_review_code_access_enabled': 'bool',
         'neo_code_reviews_enabled': 'bool',
         'custom_vcs_enabled': 'bool',
+        'git_lab_self_managed_instances_enabled': 'bool',
         'bitbucket_vcs_enabled': 'bool',
         'insights_auto_policy_packs_enabled': 'bool',
         'fix_drift_with_neo_enabled': 'bool',
@@ -288,6 +292,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         'neo_read_only_enabled': 'neoReadOnlyEnabled',
         'discovered_stacks_enabled': 'discoveredStacksEnabled',
         'agent_integration_catalog_enabled': 'agentIntegrationCatalogEnabled',
+        'notion_agent_integration_enabled': 'notionAgentIntegrationEnabled',
         'agent_scheduled_tasks_enabled': 'agentScheduledTasksEnabled',
         'neo_custom_agents_enabled': 'neoCustomAgentsEnabled',
         'neo_security_enabled': 'neoSecurityEnabled',
@@ -295,6 +300,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         'ai_review_code_access_enabled': 'aiReviewCodeAccessEnabled',
         'neo_code_reviews_enabled': 'neoCodeReviewsEnabled',
         'custom_vcs_enabled': 'customVCSEnabled',
+        'git_lab_self_managed_instances_enabled': 'gitLabSelfManagedInstancesEnabled',
         'bitbucket_vcs_enabled': 'bitbucketVCSEnabled',
         'insights_auto_policy_packs_enabled': 'insightsAutoPolicyPacksEnabled',
         'fix_drift_with_neo_enabled': 'fixDriftWithNeoEnabled',
@@ -395,6 +401,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     FIELDS_neo_read_only_enabled = 'neoReadOnlyEnabled'
     FIELDS_discovered_stacks_enabled = 'discoveredStacksEnabled'
     FIELDS_agent_integration_catalog_enabled = 'agentIntegrationCatalogEnabled'
+    FIELDS_notion_agent_integration_enabled = 'notionAgentIntegrationEnabled'
     FIELDS_agent_scheduled_tasks_enabled = 'agentScheduledTasksEnabled'
     FIELDS_neo_custom_agents_enabled = 'neoCustomAgentsEnabled'
     FIELDS_neo_security_enabled = 'neoSecurityEnabled'
@@ -402,6 +409,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     FIELDS_ai_review_code_access_enabled = 'aiReviewCodeAccessEnabled'
     FIELDS_neo_code_reviews_enabled = 'neoCodeReviewsEnabled'
     FIELDS_custom_vcs_enabled = 'customVCSEnabled'
+    FIELDS_git_lab_self_managed_instances_enabled = 'gitLabSelfManagedInstancesEnabled'
     FIELDS_bitbucket_vcs_enabled = 'bitbucketVCSEnabled'
     FIELDS_insights_auto_policy_packs_enabled = 'insightsAutoPolicyPacksEnabled'
     FIELDS_fix_drift_with_neo_enabled = 'fixDriftWithNeoEnabled'
@@ -501,6 +509,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     _neo_read_only_enabled: 'bool'
     _discovered_stacks_enabled: 'bool'
     _agent_integration_catalog_enabled: 'bool'
+    _notion_agent_integration_enabled: 'bool'
     _agent_scheduled_tasks_enabled: 'bool'
     _neo_custom_agents_enabled: 'bool'
     _neo_security_enabled: 'bool'
@@ -508,6 +517,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     _ai_review_code_access_enabled: 'bool'
     _neo_code_reviews_enabled: 'bool'
     _custom_vcs_enabled: 'bool'
+    _git_lab_self_managed_instances_enabled: 'bool'
     _bitbucket_vcs_enabled: 'bool'
     _insights_auto_policy_packs_enabled: 'bool'
     _fix_drift_with_neo_enabled: 'bool'
@@ -600,11 +610,13 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         neo_custom_roles_enabled: 'bool',
         discovered_stacks_enabled: 'bool',
         agent_integration_catalog_enabled: 'bool',
+        notion_agent_integration_enabled: 'bool',
         agent_scheduled_tasks_enabled: 'bool',
         neo_custom_agents_enabled: 'bool',
         neo_security_enabled: 'bool',
         agent_triggered_tasks_enabled: 'bool',
         custom_vcs_enabled: 'bool',
+        git_lab_self_managed_instances_enabled: 'bool',
         bitbucket_vcs_enabled: 'bool',
         insights_auto_policy_packs_enabled: 'bool',
         fix_drift_with_neo_enabled: 'bool',
@@ -717,6 +729,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         self.neo_read_only_enabled = neo_read_only_enabled
         self.discovered_stacks_enabled = discovered_stacks_enabled
         self.agent_integration_catalog_enabled = agent_integration_catalog_enabled
+        self.notion_agent_integration_enabled = notion_agent_integration_enabled
         self.agent_scheduled_tasks_enabled = agent_scheduled_tasks_enabled
         self.neo_custom_agents_enabled = neo_custom_agents_enabled
         self.neo_security_enabled = neo_security_enabled
@@ -724,6 +737,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         self.ai_review_code_access_enabled = ai_review_code_access_enabled
         self.neo_code_reviews_enabled = neo_code_reviews_enabled
         self.custom_vcs_enabled = custom_vcs_enabled
+        self.git_lab_self_managed_instances_enabled = git_lab_self_managed_instances_enabled
         self.bitbucket_vcs_enabled = bitbucket_vcs_enabled
         self.insights_auto_policy_packs_enabled = insights_auto_policy_packs_enabled
         self.fix_drift_with_neo_enabled = fix_drift_with_neo_enabled
@@ -825,6 +839,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
             self._neo_read_only_enabled = source._neo_read_only_enabled
             self._discovered_stacks_enabled = source._discovered_stacks_enabled
             self._agent_integration_catalog_enabled = source._agent_integration_catalog_enabled
+            self._notion_agent_integration_enabled = source._notion_agent_integration_enabled
             self._agent_scheduled_tasks_enabled = source._agent_scheduled_tasks_enabled
             self._neo_custom_agents_enabled = source._neo_custom_agents_enabled
             self._neo_security_enabled = source._neo_security_enabled
@@ -832,6 +847,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
             self._ai_review_code_access_enabled = source._ai_review_code_access_enabled
             self._neo_code_reviews_enabled = source._neo_code_reviews_enabled
             self._custom_vcs_enabled = source._custom_vcs_enabled
+            self._git_lab_self_managed_instances_enabled = source._git_lab_self_managed_instances_enabled
             self._bitbucket_vcs_enabled = source._bitbucket_vcs_enabled
             self._insights_auto_policy_packs_enabled = source._insights_auto_policy_packs_enabled
             self._fix_drift_with_neo_enabled = source._fix_drift_with_neo_enabled
@@ -1475,6 +1491,17 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         self._agent_integration_catalog_enabled = agent_integration_catalog_enabled
 
     @property
+    def notion_agent_integration_enabled(self) -> 'bool':
+        return self._notion_agent_integration_enabled
+
+    @notion_agent_integration_enabled.setter
+    def notion_agent_integration_enabled(self, notion_agent_integration_enabled: 'bool'):
+        if notion_agent_integration_enabled is None:
+            raise ValueError("Invalid value for `notion_agent_integration_enabled`, must not be `None`")
+
+        self._notion_agent_integration_enabled = notion_agent_integration_enabled
+
+    @property
     def agent_scheduled_tasks_enabled(self) -> 'bool':
         return self._agent_scheduled_tasks_enabled
 
@@ -1544,6 +1571,17 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
             raise ValueError("Invalid value for `custom_vcs_enabled`, must not be `None`")
 
         self._custom_vcs_enabled = custom_vcs_enabled
+
+    @property
+    def git_lab_self_managed_instances_enabled(self) -> 'bool':
+        return self._git_lab_self_managed_instances_enabled
+
+    @git_lab_self_managed_instances_enabled.setter
+    def git_lab_self_managed_instances_enabled(self, git_lab_self_managed_instances_enabled: 'bool'):
+        if git_lab_self_managed_instances_enabled is None:
+            raise ValueError("Invalid value for `git_lab_self_managed_instances_enabled`, must not be `None`")
+
+        self._git_lab_self_managed_instances_enabled = git_lab_self_managed_instances_enabled
 
     @property
     def bitbucket_vcs_enabled(self) -> 'bool':

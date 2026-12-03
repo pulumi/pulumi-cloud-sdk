@@ -71,6 +71,7 @@ export class OrganizationFeatures {
     neoReadOnlyEnabled?: boolean;
     discoveredStacksEnabled: boolean;
     agentIntegrationCatalogEnabled: boolean;
+    notionAgentIntegrationEnabled: boolean;
     agentScheduledTasksEnabled: boolean;
     neoCustomAgentsEnabled: boolean;
     neoSecurityEnabled: boolean;
@@ -78,6 +79,7 @@ export class OrganizationFeatures {
     aiReviewCodeAccessEnabled?: boolean;
     neoCodeReviewsEnabled?: boolean;
     customVCSEnabled: boolean;
+    gitLabSelfManagedInstancesEnabled: boolean;
     bitbucketVCSEnabled: boolean;
     insightsAutoPolicyPacksEnabled: boolean;
     fixDriftWithNeoEnabled: boolean;

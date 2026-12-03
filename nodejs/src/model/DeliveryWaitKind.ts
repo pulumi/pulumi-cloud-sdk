@@ -16,6 +16,7 @@
 export enum DeliveryWaitKind {
     Approval = "approval",
     Decision = "decision",
+    Http = "http",
     Manual = "manual",
     Queue = "queue",
     Stage = "stage",

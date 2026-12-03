@@ -49,4 +49,10 @@ public class GitLabIntegrationDetails {
 
     // Whether detailed property-level diffs are disabled for PR comments.
     public boolean disableDetailedDiff;
+
+    // The identifier of the GitLab instance the integration is on.
+    public String instanceId;
+
+    // The web URL of the GitLab instance the integration is on.
+    public String instanceUrl;
 }

@@ -1514,17 +1514,20 @@ func (p *CloudClient) GetGitHubIntegration(
 
 type InterceptorForGetGitLabAccessStatus struct {
 	OrgName      string
+	InstanceId   *string
 	ExtraHeaders []http.Header
 }
 
 func (p *CloudClient) GetGitLabAccessStatus(
 	ctx context.Context,
 	orgName string,
+	instanceId *string,
 	extraHeaders ...http.Header,
 ) (*apitype.GitLabAccessStatusResponse, error) {
 	if p.Interceptor != nil {
 		argForInterceptor := InterceptorForGetGitLabAccessStatus{
 			OrgName:      orgName,
+			InstanceId:   instanceId,
 			ExtraHeaders: extraHeaders,
 		}
 		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
@@ -1547,7 +1550,9 @@ func (p *CloudClient) GetGitLabAccessStatus(
 		map[string]any{
 			"orgName": orgName,
 		},
-		nil,
+		map[string]any{
+			"instanceId": instanceId,
+		},
 	)
 	if err != nil {
 		return nil, err

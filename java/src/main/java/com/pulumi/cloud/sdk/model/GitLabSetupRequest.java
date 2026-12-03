@@ -16,4 +16,7 @@ public class GitLabSetupRequest {
 
     // Whether to use the current user's GitLab OAuth token instead of a group access token for authentication.
     public boolean useUserGitLabAuth;
+
+    // The identifier of the GitLab instance the group is on. Defaults to the GitLab instance provided by the Pulumi installation.
+    public String instanceId;
 }

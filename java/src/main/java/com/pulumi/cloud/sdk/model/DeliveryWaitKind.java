@@ -12,6 +12,8 @@ public enum DeliveryWaitKind {
     Approval("approval"),
     // A decision evaluation.
     Decision("decision"),
+    // An HTTP endpoint to report success.
+    Http("http"),
     // A person to continue it.
     Manual("manual"),
     // A place in the queue.

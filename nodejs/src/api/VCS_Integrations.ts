@@ -1267,6 +1267,7 @@ export class VCS_Integrations {
     public GetGitLabAccessStatus(
         params: {
             orgName: string,
+            instanceId?: string,
         },
     ): Promise<GitLabAccessStatusResponse> {
         if (params === undefined) {
@@ -1282,6 +1283,9 @@ export class VCS_Integrations {
 
         let __requestOptions = new ApiRequest();
 
+        if (params.instanceId !== undefined) {
+            __requestOptions.setQueryParam("instanceId", params.instanceId);
+        }
         __requestOptions.setProduce("application/json");
         __requestOptions.method = "GET";
 

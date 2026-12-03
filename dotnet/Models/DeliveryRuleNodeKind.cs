@@ -35,6 +35,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         Decision,
 
         /// <summary>
+        /// The node polls an HTTP endpoint.
+        /// </summary>
+        [EnumMember(Value = "http")]
+        Http,
+
+        /// <summary>
         /// The node needs a person to continue it.
         /// </summary>
         [EnumMember(Value = "manual")]

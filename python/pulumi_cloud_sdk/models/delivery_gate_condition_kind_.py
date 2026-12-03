@@ -12,6 +12,7 @@ from .._support import AutoEnumEncoder
 class DeliveryGateConditionKind(AutoEnumEncoder):
     Approval = "approval"
     Decision = "decision"
+    Http = "http"
     Manual = "manual"
 
     @staticmethod
@@ -19,6 +20,7 @@ class DeliveryGateConditionKind(AutoEnumEncoder):
         return [
             DeliveryGateConditionKind.Approval,
             DeliveryGateConditionKind.Decision,
+            DeliveryGateConditionKind.Http,
             DeliveryGateConditionKind.Manual
         ]
 
@@ -27,6 +29,7 @@ class DeliveryGateConditionKind(AutoEnumEncoder):
         return [
             DeliveryGateConditionKind.Approval.value,
             DeliveryGateConditionKind.Decision.value,
+            DeliveryGateConditionKind.Http.value,
             DeliveryGateConditionKind.Manual.value
         ]
 

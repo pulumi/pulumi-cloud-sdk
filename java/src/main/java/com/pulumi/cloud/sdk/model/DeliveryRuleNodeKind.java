@@ -16,6 +16,8 @@ public enum DeliveryRuleNodeKind {
     Approval("approval"),
     // The node evaluates a deployment decision.
     Decision("decision"),
+    // The node polls an HTTP endpoint.
+    Http("http"),
     // The node needs a person to continue it.
     Manual("manual");
 

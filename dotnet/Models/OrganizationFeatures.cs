@@ -353,6 +353,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         public bool AgentIntegrationCatalogEnabled { get; set; }
 
         /// <summary>
+        /// Whether the hosted Notion MCP integration is offered in the agent integration catalog.
+        /// </summary>
+        [JsonProperty("notionAgentIntegrationEnabled")]
+        public bool NotionAgentIntegrationEnabled { get; set; }
+
+        /// <summary>
         /// Whether agent automations are enabled.
         /// </summary>
         [JsonProperty("agentScheduledTasksEnabled")]
@@ -393,6 +399,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("customVCSEnabled")]
         public bool CustomVCSEnabled { get; set; }
+
+        /// <summary>
+        /// Whether the organization can register self-managed GitLab instances.
+        /// </summary>
+        [JsonProperty("gitLabSelfManagedInstancesEnabled")]
+        public bool GitLabSelfManagedInstancesEnabled { get; set; }
 
         /// <summary>
         /// Whether Bitbucket VCS integration is enabled.

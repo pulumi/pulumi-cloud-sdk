@@ -23,6 +23,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         Decision,
 
         /// <summary>
+        /// An HTTP endpoint to report success.
+        /// </summary>
+        [EnumMember(Value = "http")]
+        Http,
+
+        /// <summary>
         /// A person to continue it.
         /// </summary>
         [EnumMember(Value = "manual")]

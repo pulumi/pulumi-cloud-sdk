@@ -23,7 +23,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string Name { get; set; }
 
         /// <summary>
-        /// The kind of the condition: `approval`, `decision`, or `manual`.
+        /// The kind of the condition: `approval`, `decision`, `http`, or `manual`.
         /// </summary>
         [JsonProperty("kind")]
         public DeliveryGateConditionKind Kind { get; set; }

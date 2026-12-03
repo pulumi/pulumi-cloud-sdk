@@ -1490,6 +1490,7 @@ class VCS_IntegrationsApi(object):
     def get_git_lab_access_status(
         self,
         org_name: 'str',
+        instance_id: 'str' = None,
         _request_timeout: int = None,
     ) -> 'GitLabAccessStatusResponse':
         # verify the required parameter 'org_name' is set
@@ -1503,6 +1504,8 @@ class VCS_IntegrationsApi(object):
             path_params['orgName'] = org_name
 
         query_params = {}
+        if instance_id is not None:
+            query_params['instanceId'] = instance_id
 
         header_params = {}
 

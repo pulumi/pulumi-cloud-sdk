@@ -23,6 +23,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         Decision,
 
         /// <summary>
+        /// The condition polls an HTTP endpoint.
+        /// </summary>
+        [EnumMember(Value = "http")]
+        Http,
+
+        /// <summary>
         /// The condition needs a person to continue it.
         /// </summary>
         [EnumMember(Value = "manual")]

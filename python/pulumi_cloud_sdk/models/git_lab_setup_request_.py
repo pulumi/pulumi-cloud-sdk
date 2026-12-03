@@ -18,37 +18,45 @@ class GitLabSetupRequest(PulumiAutoModelEncoder):
     """
     :var git_lab_group_id: int - declared
     :var use_user_git_lab_auth: bool - declared
+    :var instance_id: str - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'git_lab_group_id': 'int',
         'use_user_git_lab_auth': 'bool',
+        'instance_id': 'str',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
         'git_lab_group_id': 'gitLabGroupId',
         'use_user_git_lab_auth': 'useUserGitLabAuth',
+        'instance_id': 'instanceId',
     }
 
     FIELDS_git_lab_group_id = 'gitLabGroupId'
     FIELDS_use_user_git_lab_auth = 'useUserGitLabAuth'
+    FIELDS_instance_id = 'instanceId'
 
     _git_lab_group_id: 'int'
     _use_user_git_lab_auth: 'bool'
+    _instance_id: 'str'
 
     def __init__(
         self,
         git_lab_group_id: 'int',
         use_user_git_lab_auth: 'bool' = False,
+        instance_id: 'str' = None,
     ) -> None:
         super().__init__()
 
         self.git_lab_group_id = git_lab_group_id
         self.use_user_git_lab_auth = use_user_git_lab_auth
+        self.instance_id = instance_id
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, GitLabSetupRequest):
             self._git_lab_group_id = source._git_lab_group_id
             self._use_user_git_lab_auth = source._use_user_git_lab_auth
+            self._instance_id = source._instance_id
 
     @property
     def git_lab_group_id(self) -> 'int':
@@ -68,6 +76,14 @@ class GitLabSetupRequest(PulumiAutoModelEncoder):
     @use_user_git_lab_auth.setter
     def use_user_git_lab_auth(self, use_user_git_lab_auth: 'bool'):
         self._use_user_git_lab_auth = use_user_git_lab_auth
+
+    @property
+    def instance_id(self) -> 'str':
+        return self._instance_id
+
+    @instance_id.setter
+    def instance_id(self, instance_id: 'str'):
+        self._instance_id = instance_id
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, GitLabSetupRequest):

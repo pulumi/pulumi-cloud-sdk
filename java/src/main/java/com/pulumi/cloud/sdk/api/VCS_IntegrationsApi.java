@@ -416,12 +416,13 @@ public final class VCS_IntegrationsApi {
         return this.client.call($request, new TypeReference<GitHubIntegrationDetails>() {});
     }
 
-    public GitLabAccessStatusResponse getGitLabAccessStatus(String orgName) {
+    public GitLabAccessStatusResponse getGitLabAccessStatus(String orgName, String instanceId) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling getGitLabAccessStatus");
         }
         ApiRequest $request = new ApiRequest("GET", "/api/console/orgs/{orgName}/integrations/gitlab/access-status");
         $request.pathParam("orgName", orgName);
+        $request.queryParam("instanceId", instanceId);
         $request.produces("application/json");
         return this.client.call($request, new TypeReference<GitLabAccessStatusResponse>() {});
     }

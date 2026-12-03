@@ -123,6 +123,8 @@ type OrganizationFeatures struct {
 	DiscoveredStacksEnabled bool `json:"discoveredStacksEnabled" yaml:"discoveredStacksEnabled"`
 	// Whether the agent integration catalog is enabled.
 	AgentIntegrationCatalogEnabled bool `json:"agentIntegrationCatalogEnabled" yaml:"agentIntegrationCatalogEnabled"`
+	// Whether the hosted Notion MCP integration is offered in the agent integration catalog.
+	NotionAgentIntegrationEnabled bool `json:"notionAgentIntegrationEnabled" yaml:"notionAgentIntegrationEnabled"`
 	// Whether agent automations are enabled.
 	AgentScheduledTasksEnabled bool `json:"agentScheduledTasksEnabled" yaml:"agentScheduledTasksEnabled"`
 	// Whether Custom Agents are enabled.
@@ -138,6 +140,8 @@ type OrganizationFeatures struct {
 	NeoCodeReviewsEnabled bool `json:"neoCodeReviewsEnabled,omitzero" yaml:"neoCodeReviewsEnabled,omitempty"`
 	// Whether custom VCS integrations are enabled.
 	CustomVCSEnabled bool `json:"customVCSEnabled" yaml:"customVCSEnabled"`
+	// Whether the organization can register self-managed GitLab instances.
+	GitLabSelfManagedInstancesEnabled bool `json:"gitLabSelfManagedInstancesEnabled" yaml:"gitLabSelfManagedInstancesEnabled"`
 	// Whether Bitbucket VCS integration is enabled.
 	BitbucketVCSEnabled bool `json:"bitbucketVCSEnabled" yaml:"bitbucketVCSEnabled"`
 	// Whether the Insights auto policy packs experience (including the bulk account discover wizard) is enabled.

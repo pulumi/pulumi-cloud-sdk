@@ -41,7 +41,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public bool HasIndividualAccess { get; set; }
 
         /// <summary>
-        /// The hostname for self-hosted providers such as GitHub Enterprise. Empty for cloud-hosted providers.
+        /// The hostname for self-hosted providers such as GitHub Enterprise, and the host of a registered GitLab instance. Empty for cloud-hosted providers and the built-in GitLab instance.
         /// </summary>
         [JsonProperty("host")]
         public string Host { get; set; }

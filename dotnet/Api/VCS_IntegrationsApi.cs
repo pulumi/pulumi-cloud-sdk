@@ -410,12 +410,13 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<GitHubIntegrationDetails>(request);
         }
 
-        public GitLabAccessStatusResponse GetGitLabAccessStatus(string orgName) {
+        public GitLabAccessStatusResponse GetGitLabAccessStatus(string orgName, string instanceId) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling GetGitLabAccessStatus");
             }
             var request = new ApiRequest("GET", "/api/console/orgs/{orgName}/integrations/gitlab/access-status");
             request.PathParam("orgName", orgName);
+            request.QueryParam("instanceId", instanceId);
             request.Produces("application/json");
             return this.client.Call<GitLabAccessStatusResponse>(request);
         }

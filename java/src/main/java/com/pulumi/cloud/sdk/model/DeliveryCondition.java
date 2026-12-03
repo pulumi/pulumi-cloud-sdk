@@ -17,7 +17,7 @@ public class DeliveryCondition {
     // The name of the condition.
     public String name;
 
-    // The kind of the condition: `approval`, `decision`, or `manual`.
+    // The kind of the condition: `approval`, `decision`, `http`, or `manual`.
     public DeliveryGateConditionKind kind;
 
     // The state of the condition: `pending`, `satisfied` or `rejected`.

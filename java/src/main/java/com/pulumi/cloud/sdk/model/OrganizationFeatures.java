@@ -182,6 +182,9 @@ public class OrganizationFeatures {
     // Whether the agent integration catalog is enabled.
     public boolean agentIntegrationCatalogEnabled;
 
+    // Whether the hosted Notion MCP integration is offered in the agent integration catalog.
+    public boolean notionAgentIntegrationEnabled;
+
     // Whether agent automations are enabled.
     public boolean agentScheduledTasksEnabled;
 
@@ -202,6 +205,9 @@ public class OrganizationFeatures {
 
     // Whether custom VCS integrations are enabled.
     public boolean customVCSEnabled;
+
+    // Whether the organization can register self-managed GitLab instances.
+    public boolean gitLabSelfManagedInstancesEnabled;
 
     // Whether Bitbucket VCS integration is enabled.
     public boolean bitbucketVCSEnabled;

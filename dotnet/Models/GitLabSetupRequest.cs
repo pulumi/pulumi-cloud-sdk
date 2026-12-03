@@ -21,5 +21,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("useUserGitLabAuth")]
         public bool UseUserGitLabAuth { get; set; }
+
+        /// <summary>
+        /// The identifier of the GitLab instance the group is on. Defaults to the GitLab instance provided by the Pulumi installation.
+        /// </summary>
+        [JsonProperty("instanceId")]
+        public string InstanceID { get; set; }
     }
 }

@@ -18,5 +18,6 @@ export enum DeliveryRuleNodeKind {
     Any = "any",
     Approval = "approval",
     Decision = "decision",
+    Http = "http",
     Manual = "manual",
 }
