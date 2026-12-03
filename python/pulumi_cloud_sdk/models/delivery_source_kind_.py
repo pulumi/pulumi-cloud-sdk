@@ -15,6 +15,7 @@ class DeliverySourceKind(AutoEnumEncoder):
     Bitbucket = "bitbucket"
     AzureDevOps = "azure_devops"
     Entire = "entire"
+    Origin = "origin"
     Custom = "custom"
     Pipeline = "pipeline"
 
@@ -26,6 +27,7 @@ class DeliverySourceKind(AutoEnumEncoder):
             DeliverySourceKind.Bitbucket,
             DeliverySourceKind.AzureDevOps,
             DeliverySourceKind.Entire,
+            DeliverySourceKind.Origin,
             DeliverySourceKind.Custom,
             DeliverySourceKind.Pipeline
         ]
@@ -38,6 +40,7 @@ class DeliverySourceKind(AutoEnumEncoder):
             DeliverySourceKind.Bitbucket.value,
             DeliverySourceKind.AzureDevOps.value,
             DeliverySourceKind.Entire.value,
+            DeliverySourceKind.Origin.value,
             DeliverySourceKind.Custom.value,
             DeliverySourceKind.Pipeline.value
         ]

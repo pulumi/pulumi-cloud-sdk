@@ -22,6 +22,20 @@ public final class AI_AgentsApi {
         this.client = client;
     }
 
+    public AgentTask archiveTask(String orgName, String taskID) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling archiveTask");
+        }
+        if (taskID == null) {
+            throw new IllegalArgumentException("Missing required parameter 'taskID' when calling archiveTask");
+        }
+        ApiRequest $request = new ApiRequest("POST", "/api/preview/agents/{orgName}/tasks/{taskID}/archive");
+        $request.pathParam("orgName", orgName);
+        $request.pathParam("taskID", taskID);
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<AgentTask>() {});
+    }
+
     public void cancelTask(String orgName, String taskID, CancelAgentTaskRequest request) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling cancelTask");
@@ -210,7 +224,7 @@ public final class AI_AgentsApi {
         return this.client.call($request, new TypeReference<ListAgentTaskEventsResponse>() {});
     }
 
-    public ListAgentTasksResponse listAgentAutomationV2Tasks(String orgName, String automationID, String continuationToken, Long pageSize, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection) {
+    public ListAgentTasksResponse listAgentAutomationV2Tasks(String orgName, String automationID, Boolean archived, String continuationToken, Long pageSize, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listAgentAutomationV2Tasks");
         }
@@ -220,6 +234,7 @@ public final class AI_AgentsApi {
         ApiRequest $request = new ApiRequest("GET", "/api/v2/agents/{orgName}/automations/{automationID}/tasks");
         $request.pathParam("orgName", orgName);
         $request.pathParam("automationID", automationID);
+        $request.queryParam("archived", archived);
         $request.queryParam("continuationToken", continuationToken);
         $request.queryParam("pageSize", pageSize);
         $request.queryParam("sortBy", sortBy);
@@ -242,7 +257,7 @@ public final class AI_AgentsApi {
         return this.client.call($request, new TypeReference<ListAgentAutomationsV2Response>() {});
     }
 
-    public ListAgentTasksResponse listAgentDefinitionTasks(String orgName, String definitionID, String continuationToken, Long pageSize, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection) {
+    public ListAgentTasksResponse listAgentDefinitionTasks(String orgName, String definitionID, Boolean archived, String continuationToken, Long pageSize, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listAgentDefinitionTasks");
         }
@@ -252,6 +267,7 @@ public final class AI_AgentsApi {
         ApiRequest $request = new ApiRequest("GET", "/api/preview/agents/{orgName}/definitions/{definitionID}/tasks");
         $request.pathParam("orgName", orgName);
         $request.pathParam("definitionID", definitionID);
+        $request.queryParam("archived", archived);
         $request.queryParam("continuationToken", continuationToken);
         $request.queryParam("pageSize", pageSize);
         $request.queryParam("sortBy", sortBy);
@@ -270,13 +286,14 @@ public final class AI_AgentsApi {
         return this.client.call($request, new TypeReference<ListAgentDefinitionsResponse>() {});
     }
 
-    public ListAgentTasksResponse listTasks(String orgName, String agentDefinitionId, String continuationToken, List<AgentTaskSource> excludeSources, Long pageSize, String policyIssueId, String query, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection, AgentTaskStatus status, AgentTaskType taskType) {
+    public ListAgentTasksResponse listTasks(String orgName, String agentDefinitionId, Boolean archived, String continuationToken, List<AgentTaskSource> excludeSources, Long pageSize, String policyIssueId, String query, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection, AgentTaskStatus status, AgentTaskType taskType) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listTasks");
         }
         ApiRequest $request = new ApiRequest("GET", "/api/preview/agents/{orgName}/tasks");
         $request.pathParam("orgName", orgName);
         $request.queryParam("agentDefinitionId", agentDefinitionId);
+        $request.queryParam("archived", archived);
         $request.queryParam("continuationToken", continuationToken);
         $request.queryParam("excludeSources", excludeSources);
         $request.queryParam("pageSize", pageSize);

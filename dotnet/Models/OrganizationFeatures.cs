@@ -281,6 +281,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         public bool AiAgentsReadOnly { get; set; }
 
         /// <summary>
+        /// Whether archiving Neo agent tasks is enabled.
+        /// </summary>
+        [JsonProperty("agentTaskArchiveEnabled")]
+        public bool AgentTaskArchiveEnabled { get; set; }
+
+        /// <summary>
         /// Whether UI theming is enabled.
         /// </summary>
         [JsonProperty("themingEnabled")]

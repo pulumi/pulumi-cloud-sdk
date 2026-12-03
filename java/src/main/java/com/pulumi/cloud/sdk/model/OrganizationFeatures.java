@@ -146,6 +146,9 @@ public class OrganizationFeatures {
     // Whether the organization has read-only access to AI agents: it is not entitled to Neo on its current plan, but may still read the tasks it already has. Mutually exclusive with aiAgentsEnabled. When both are false, Neo is hidden entirely, which is what an organization sees when Neo has been disabled for it.
     public boolean aiAgentsReadOnly;
 
+    // Whether archiving Neo agent tasks is enabled.
+    public boolean agentTaskArchiveEnabled;
+
     // Whether UI theming is enabled.
     public boolean themingEnabled;
 

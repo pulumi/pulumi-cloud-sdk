@@ -19,6 +19,7 @@ export enum DeliverySourceKind {
     Bitbucket = "bitbucket",
     AzureDevOps = "azure_devops",
     Entire = "entire",
+    Origin = "origin",
     Custom = "custom",
     Pipeline = "pipeline",
 }

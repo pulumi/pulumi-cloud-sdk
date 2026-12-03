@@ -21,6 +21,57 @@ class AI_AgentsApi(object):
                 config.api_client = ApiClient()
             self.api_client = config.api_client
 
+    def archive_task(
+        self,
+        org_name: 'str',
+        task_id: 'str',
+        _request_timeout: int = None,
+    ) -> 'AgentTask':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `archive_task`")
+        # verify the required parameter 'task_id' is set
+        if task_id is None:
+            raise ValueError("Missing the required parameter `task_id` when calling `archive_task`")
+
+        collection_formats = {}
+        resource_path = '/api/preview/agents/{orgName}/tasks/{taskID}/archive'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+        if task_id is not None:
+            path_params['taskID'] = task_id
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='AgentTask',
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
     def cancel_task(
         self,
         org_name: 'str',
@@ -697,6 +748,7 @@ class AI_AgentsApi(object):
         self,
         org_name: 'str',
         automation_id: 'str',
+        archived: 'bool' = None,
         continuation_token: 'str' = None,
         page_size: 'int' = None,
         sort_by: 'AgentTaskSortField' = None,
@@ -719,6 +771,8 @@ class AI_AgentsApi(object):
             path_params['automationID'] = automation_id
 
         query_params = {}
+        if archived is not None:
+            query_params['archived'] = archived
         if continuation_token is not None:
             query_params['continuationToken'] = continuation_token
         if page_size is not None:
@@ -817,6 +871,7 @@ class AI_AgentsApi(object):
         self,
         org_name: 'str',
         definition_id: 'str',
+        archived: 'bool' = None,
         continuation_token: 'str' = None,
         page_size: 'int' = None,
         sort_by: 'AgentTaskSortField' = None,
@@ -839,6 +894,8 @@ class AI_AgentsApi(object):
             path_params['definitionID'] = definition_id
 
         query_params = {}
+        if archived is not None:
+            query_params['archived'] = archived
         if continuation_token is not None:
             query_params['continuationToken'] = continuation_token
         if page_size is not None:
@@ -925,6 +982,7 @@ class AI_AgentsApi(object):
         self,
         org_name: 'str',
         agent_definition_id: 'str' = None,
+        archived: 'bool' = None,
         continuation_token: 'str' = None,
         exclude_sources: 'list[AgentTaskSource]' = None,
         page_size: 'int' = None,
@@ -949,6 +1007,8 @@ class AI_AgentsApi(object):
         query_params = {}
         if agent_definition_id is not None:
             query_params['agentDefinitionId'] = agent_definition_id
+        if archived is not None:
+            query_params['archived'] = archived
         if continuation_token is not None:
             query_params['continuationToken'] = continuation_token
         if exclude_sources is not None:

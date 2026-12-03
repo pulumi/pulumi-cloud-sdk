@@ -13,6 +13,62 @@ import (
 	"github.com/pulumi/pulumi-cloud-sdk/go/apitype"
 )
 
+type InterceptorForArchiveTask struct {
+	OrgName      string
+	TaskID       string
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) ArchiveTask(
+	ctx context.Context,
+	orgName string,
+	taskID string,
+	extraHeaders ...http.Header,
+) (*apitype.AgentTask, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForArchiveTask{
+			OrgName:      orgName,
+			TaskID:       taskID,
+			ExtraHeaders: extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.AgentTask)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for ArchiveTask: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequest(
+		ctx,
+		"POST",
+		"/api/preview/agents/{orgName}/tasks/{taskID}/archive",
+		map[string]any{
+			"orgName": orgName,
+			"taskID":  taskID,
+		},
+		nil,
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.AgentTask
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 type InterceptorForCancelTask struct {
 	OrgName      string
 	TaskID       string
@@ -731,6 +787,7 @@ func (p *CloudClient) GetTaskEvents(
 type InterceptorForListAgentAutomationV2Tasks struct {
 	OrgName           string
 	AutomationID      string
+	Archived          *bool
 	ContinuationToken *string
 	PageSize          *int
 	SortBy            *apitype.AgentTaskSortField
@@ -742,6 +799,7 @@ func (p *CloudClient) ListAgentAutomationV2Tasks(
 	ctx context.Context,
 	orgName string,
 	automationID string,
+	archived *bool,
 	continuationToken *string,
 	pageSize *int,
 	sortBy *apitype.AgentTaskSortField,
@@ -752,6 +810,7 @@ func (p *CloudClient) ListAgentAutomationV2Tasks(
 		argForInterceptor := InterceptorForListAgentAutomationV2Tasks{
 			OrgName:           orgName,
 			AutomationID:      automationID,
+			Archived:          archived,
 			ContinuationToken: continuationToken,
 			PageSize:          pageSize,
 			SortBy:            sortBy,
@@ -780,6 +839,7 @@ func (p *CloudClient) ListAgentAutomationV2Tasks(
 			"automationID": automationID,
 		},
 		map[string]any{
+			"archived":          archived,
 			"continuationToken": continuationToken,
 			"pageSize":          pageSize,
 			"sortBy":            sortBy,
@@ -873,6 +933,7 @@ func (p *CloudClient) ListAgentAutomationsV2(
 type InterceptorForListAgentDefinitionTasks struct {
 	OrgName           string
 	DefinitionID      string
+	Archived          *bool
 	ContinuationToken *string
 	PageSize          *int
 	SortBy            *apitype.AgentTaskSortField
@@ -884,6 +945,7 @@ func (p *CloudClient) ListAgentDefinitionTasks(
 	ctx context.Context,
 	orgName string,
 	definitionID string,
+	archived *bool,
 	continuationToken *string,
 	pageSize *int,
 	sortBy *apitype.AgentTaskSortField,
@@ -894,6 +956,7 @@ func (p *CloudClient) ListAgentDefinitionTasks(
 		argForInterceptor := InterceptorForListAgentDefinitionTasks{
 			OrgName:           orgName,
 			DefinitionID:      definitionID,
+			Archived:          archived,
 			ContinuationToken: continuationToken,
 			PageSize:          pageSize,
 			SortBy:            sortBy,
@@ -922,6 +985,7 @@ func (p *CloudClient) ListAgentDefinitionTasks(
 			"definitionID": definitionID,
 		},
 		map[string]any{
+			"archived":          archived,
 			"continuationToken": continuationToken,
 			"pageSize":          pageSize,
 			"sortBy":            sortBy,
@@ -998,6 +1062,7 @@ func (p *CloudClient) ListAgentDefinitions(
 type InterceptorForListTasks struct {
 	OrgName           string
 	AgentDefinitionId *string
+	Archived          *bool
 	ContinuationToken *string
 	ExcludeSources    *[]apitype.AgentTaskSource
 	PageSize          *int
@@ -1014,6 +1079,7 @@ func (p *CloudClient) ListTasks(
 	ctx context.Context,
 	orgName string,
 	agentDefinitionId *string,
+	archived *bool,
 	continuationToken *string,
 	excludeSources *[]apitype.AgentTaskSource,
 	pageSize *int,
@@ -1029,6 +1095,7 @@ func (p *CloudClient) ListTasks(
 		argForInterceptor := InterceptorForListTasks{
 			OrgName:           orgName,
 			AgentDefinitionId: agentDefinitionId,
+			Archived:          archived,
 			ContinuationToken: continuationToken,
 			ExcludeSources:    excludeSources,
 			PageSize:          pageSize,
@@ -1062,6 +1129,7 @@ func (p *CloudClient) ListTasks(
 		},
 		map[string]any{
 			"agentDefinitionId": agentDefinitionId,
+			"archived":          archived,
 			"continuationToken": continuationToken,
 			"excludeSources":    excludeSources,
 			"pageSize":          pageSize,

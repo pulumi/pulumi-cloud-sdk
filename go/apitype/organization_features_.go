@@ -99,6 +99,8 @@ type OrganizationFeatures struct {
 	// it already has. Mutually exclusive with aiAgentsEnabled. When both are false, Neo is hidden entirely, which is what an organization sees
 	// when Neo has been disabled for it.
 	AIAgentsReadOnly bool `json:"aiAgentsReadOnly" yaml:"aiAgentsReadOnly"`
+	// Whether archiving Neo agent tasks is enabled.
+	AgentTaskArchiveEnabled bool `json:"agentTaskArchiveEnabled" yaml:"agentTaskArchiveEnabled"`
 	// Whether UI theming is enabled.
 	ThemingEnabled bool `json:"themingEnabled" yaml:"themingEnabled"`
 	// Whether custom role conditions are enabled.

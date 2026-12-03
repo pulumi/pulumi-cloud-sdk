@@ -61,6 +61,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     :var policy_issue_management_enabled: bool - declared
     :var ai_agents_enabled: bool - declared
     :var ai_agents_read_only: bool - declared
+    :var agent_task_archive_enabled: bool - declared
     :var theming_enabled: bool - declared
     :var custom_role_condition: bool - declared
     :var neo_task_sharing_enabled: bool - declared
@@ -167,6 +168,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         'policy_issue_management_enabled': 'bool',
         'ai_agents_enabled': 'bool',
         'ai_agents_read_only': 'bool',
+        'agent_task_archive_enabled': 'bool',
         'theming_enabled': 'bool',
         'custom_role_condition': 'bool',
         'neo_task_sharing_enabled': 'bool',
@@ -274,6 +276,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         'policy_issue_management_enabled': 'policyIssueManagementEnabled',
         'ai_agents_enabled': 'aiAgentsEnabled',
         'ai_agents_read_only': 'aiAgentsReadOnly',
+        'agent_task_archive_enabled': 'agentTaskArchiveEnabled',
         'theming_enabled': 'themingEnabled',
         'custom_role_condition': 'customRoleCondition',
         'neo_task_sharing_enabled': 'neoTaskSharingEnabled',
@@ -380,6 +383,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     FIELDS_policy_issue_management_enabled = 'policyIssueManagementEnabled'
     FIELDS_ai_agents_enabled = 'aiAgentsEnabled'
     FIELDS_ai_agents_read_only = 'aiAgentsReadOnly'
+    FIELDS_agent_task_archive_enabled = 'agentTaskArchiveEnabled'
     FIELDS_theming_enabled = 'themingEnabled'
     FIELDS_custom_role_condition = 'customRoleCondition'
     FIELDS_neo_task_sharing_enabled = 'neoTaskSharingEnabled'
@@ -485,6 +489,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
     _policy_issue_management_enabled: 'bool'
     _ai_agents_enabled: 'bool'
     _ai_agents_read_only: 'bool'
+    _agent_task_archive_enabled: 'bool'
     _theming_enabled: 'bool'
     _custom_role_condition: 'bool'
     _neo_task_sharing_enabled: 'bool'
@@ -587,6 +592,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         policy_issue_management_enabled: 'bool',
         ai_agents_enabled: 'bool',
         ai_agents_read_only: 'bool',
+        agent_task_archive_enabled: 'bool',
         theming_enabled: 'bool',
         custom_role_condition: 'bool',
         neo_task_sharing_enabled: 'bool',
@@ -699,6 +705,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
         self.policy_issue_management_enabled = policy_issue_management_enabled
         self.ai_agents_enabled = ai_agents_enabled
         self.ai_agents_read_only = ai_agents_read_only
+        self.agent_task_archive_enabled = agent_task_archive_enabled
         self.theming_enabled = theming_enabled
         self.custom_role_condition = custom_role_condition
         self.neo_task_sharing_enabled = neo_task_sharing_enabled
@@ -806,6 +813,7 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
             self._policy_issue_management_enabled = source._policy_issue_management_enabled
             self._ai_agents_enabled = source._ai_agents_enabled
             self._ai_agents_read_only = source._ai_agents_read_only
+            self._agent_task_archive_enabled = source._agent_task_archive_enabled
             self._theming_enabled = source._theming_enabled
             self._custom_role_condition = source._custom_role_condition
             self._neo_task_sharing_enabled = source._neo_task_sharing_enabled
@@ -1345,6 +1353,17 @@ class OrganizationFeatures(PulumiAutoModelEncoder):
             raise ValueError("Invalid value for `ai_agents_read_only`, must not be `None`")
 
         self._ai_agents_read_only = ai_agents_read_only
+
+    @property
+    def agent_task_archive_enabled(self) -> 'bool':
+        return self._agent_task_archive_enabled
+
+    @agent_task_archive_enabled.setter
+    def agent_task_archive_enabled(self, agent_task_archive_enabled: 'bool'):
+        if agent_task_archive_enabled is None:
+            raise ValueError("Invalid value for `agent_task_archive_enabled`, must not be `None`")
+
+        self._agent_task_archive_enabled = agent_task_archive_enabled
 
     @property
     def theming_enabled(self) -> 'bool':

@@ -16,6 +16,20 @@ namespace Pulumi.Cloud.Sdk.Api {
             this.client = client;
         }
 
+        public AgentTask ArchiveTask(string orgName, string taskID) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling ArchiveTask");
+            }
+            if (taskID == null) {
+                throw new ArgumentNullException(nameof(taskID), "Missing required parameter 'taskID' when calling ArchiveTask");
+            }
+            var request = new ApiRequest("POST", "/api/preview/agents/{orgName}/tasks/{taskID}/archive");
+            request.PathParam("orgName", orgName);
+            request.PathParam("taskID", taskID);
+            request.Produces("application/json");
+            return this.client.Call<AgentTask>(request);
+        }
+
         public void CancelTask(string orgName, string taskID, CancelAgentTaskRequest request) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling CancelTask");
@@ -204,7 +218,7 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<ListAgentTaskEventsResponse>(request);
         }
 
-        public ListAgentTasksResponse ListAgentAutomationV2Tasks(string orgName, string automationID, string continuationToken, long? pageSize, AgentTaskSortField? sortBy, AgentTaskSortDirection? sortDirection) {
+        public ListAgentTasksResponse ListAgentAutomationV2Tasks(string orgName, string automationID, bool? archived, string continuationToken, long? pageSize, AgentTaskSortField? sortBy, AgentTaskSortDirection? sortDirection) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling ListAgentAutomationV2Tasks");
             }
@@ -214,6 +228,7 @@ namespace Pulumi.Cloud.Sdk.Api {
             var request = new ApiRequest("GET", "/api/v2/agents/{orgName}/automations/{automationID}/tasks");
             request.PathParam("orgName", orgName);
             request.PathParam("automationID", automationID);
+            request.QueryParam("archived", archived);
             request.QueryParam("continuationToken", continuationToken);
             request.QueryParam("pageSize", pageSize);
             request.QueryParam("sortBy", sortBy);
@@ -236,7 +251,7 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<ListAgentAutomationsV2Response>(request);
         }
 
-        public ListAgentTasksResponse ListAgentDefinitionTasks(string orgName, string definitionID, string continuationToken, long? pageSize, AgentTaskSortField? sortBy, AgentTaskSortDirection? sortDirection) {
+        public ListAgentTasksResponse ListAgentDefinitionTasks(string orgName, string definitionID, bool? archived, string continuationToken, long? pageSize, AgentTaskSortField? sortBy, AgentTaskSortDirection? sortDirection) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling ListAgentDefinitionTasks");
             }
@@ -246,6 +261,7 @@ namespace Pulumi.Cloud.Sdk.Api {
             var request = new ApiRequest("GET", "/api/preview/agents/{orgName}/definitions/{definitionID}/tasks");
             request.PathParam("orgName", orgName);
             request.PathParam("definitionID", definitionID);
+            request.QueryParam("archived", archived);
             request.QueryParam("continuationToken", continuationToken);
             request.QueryParam("pageSize", pageSize);
             request.QueryParam("sortBy", sortBy);
@@ -264,13 +280,14 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<ListAgentDefinitionsResponse>(request);
         }
 
-        public ListAgentTasksResponse ListTasks(string orgName, string agentDefinitionId, string continuationToken, System.Collections.Generic.List<AgentTaskSource> excludeSources, long? pageSize, string policyIssueId, string query, AgentTaskSortField? sortBy, AgentTaskSortDirection? sortDirection, AgentTaskStatus? status, AgentTaskType? taskType) {
+        public ListAgentTasksResponse ListTasks(string orgName, string agentDefinitionId, bool? archived, string continuationToken, System.Collections.Generic.List<AgentTaskSource> excludeSources, long? pageSize, string policyIssueId, string query, AgentTaskSortField? sortBy, AgentTaskSortDirection? sortDirection, AgentTaskStatus? status, AgentTaskType? taskType) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling ListTasks");
             }
             var request = new ApiRequest("GET", "/api/preview/agents/{orgName}/tasks");
             request.PathParam("orgName", orgName);
             request.QueryParam("agentDefinitionId", agentDefinitionId);
+            request.QueryParam("archived", archived);
             request.QueryParam("continuationToken", continuationToken);
             request.QueryParam("excludeSources", excludeSources);
             request.QueryParam("pageSize", pageSize);

@@ -56,6 +56,50 @@ export class AI_Agents {
         // Nothing to do.
     }
 
+    public ArchiveTask__generateUrl(
+        orgName: string,
+        taskID: string,
+    ): string {
+        let url = this.basePath + "preview/agents/{orgName}/tasks/{taskID}/archive";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        url = url.replace("{taskID}", encodeURIComponent(String(taskID)));
+        return url;
+    }
+
+    public ArchiveTask(
+        params: {
+            orgName: string,
+            taskID: string,
+        },
+    ): Promise<AgentTask> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling ArchiveTask.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling ArchiveTask.");
+        }
+
+        // verify required parameter 'taskID' is not null or undefined
+        if (params.taskID === null || params.taskID === undefined) {
+            throw new Error("Required parameter taskID was null or undefined when calling ArchiveTask.");
+        }
+
+        const __path = this.ArchiveTask__generateUrl(params.orgName, params.taskID);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setProduce("application/json");
+        __requestOptions.method = "POST";
+
+        return this.client.callWithOptions<AgentTask>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                AgentTask.fixupPrototype(__res0);
+            }
+        });
+    }
+
     public CancelTask__generateUrl(
         orgName: string,
         taskID: string,
@@ -633,6 +677,7 @@ export class AI_Agents {
         params: {
             orgName: string,
             automationID: string,
+            archived?: boolean,
             continuationToken?: string,
             pageSize?: number,
             sortBy?: AgentTaskSortField,
@@ -657,6 +702,9 @@ export class AI_Agents {
 
         let __requestOptions = new ApiRequest();
 
+        if (params.archived !== undefined) {
+            __requestOptions.setQueryParam("archived", params.archived);
+        }
         if (params.continuationToken !== undefined) {
             __requestOptions.setQueryParam("continuationToken", params.continuationToken);
         }
@@ -743,6 +791,7 @@ export class AI_Agents {
         params: {
             orgName: string,
             definitionID: string,
+            archived?: boolean,
             continuationToken?: string,
             pageSize?: number,
             sortBy?: AgentTaskSortField,
@@ -767,6 +816,9 @@ export class AI_Agents {
 
         let __requestOptions = new ApiRequest();
 
+        if (params.archived !== undefined) {
+            __requestOptions.setQueryParam("archived", params.archived);
+        }
         if (params.continuationToken !== undefined) {
             __requestOptions.setQueryParam("continuationToken", params.continuationToken);
         }
@@ -833,6 +885,7 @@ export class AI_Agents {
         params: {
             orgName: string,
             agentDefinitionId?: string,
+            archived?: boolean,
             continuationToken?: string,
             excludeSources?: AgentTaskSource[],
             pageSize?: number,
@@ -859,6 +912,9 @@ export class AI_Agents {
 
         if (params.agentDefinitionId !== undefined) {
             __requestOptions.setQueryParam("agentDefinitionId", params.agentDefinitionId);
+        }
+        if (params.archived !== undefined) {
+            __requestOptions.setQueryParam("archived", params.archived);
         }
         if (params.continuationToken !== undefined) {
             __requestOptions.setQueryParam("continuationToken", params.continuationToken);

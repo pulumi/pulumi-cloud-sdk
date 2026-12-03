@@ -41,6 +41,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         Entire,
 
         /// <summary>
+        /// A Cursor Origin repository.
+        /// </summary>
+        [EnumMember(Value = "origin")]
+        Origin,
+
+        /// <summary>
         /// A custom source.
         /// </summary>
         [EnumMember(Value = "custom")]

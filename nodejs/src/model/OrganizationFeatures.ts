@@ -59,6 +59,7 @@ export class OrganizationFeatures {
     policyIssueManagementEnabled: boolean;
     aiAgentsEnabled: boolean;
     aiAgentsReadOnly: boolean;
+    agentTaskArchiveEnabled: boolean;
     themingEnabled: boolean;
     customRoleCondition: boolean;
     neoTaskSharingEnabled: boolean;

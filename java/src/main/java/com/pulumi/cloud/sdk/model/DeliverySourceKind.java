@@ -18,6 +18,8 @@ public enum DeliverySourceKind {
     AzureDevOps("azure_devops"),
     // An Entire repository.
     Entire("entire"),
+    // A Cursor Origin repository.
+    Origin("origin"),
     // A custom source.
     Custom("custom"),
     // An upstream pipeline.
