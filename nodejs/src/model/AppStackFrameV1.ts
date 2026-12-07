@@ -13,8 +13,14 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { AppStackTraceBoundaryV1 } from "./AppStackTraceBoundaryV1";
+
+
 export class AppStackFrameV1 {
     sourcePosition?: string;
+    module?: string;
+    origin?: string;
+    boundary?: AppStackTraceBoundaryV1;
 
     getFixupPrototypeFunction() {
         return AppStackFrameV1.fixupPrototype;
@@ -49,6 +55,10 @@ export class AppStackFrameV1 {
     }
 
     fixupFields() {
-        // Nothing to do.
+        if (this.boundary) {
+            // Lazy import - only evaluated when called
+            const { AppStackTraceBoundaryV1 } = require("./AppStackTraceBoundaryV1");
+            AppStackTraceBoundaryV1.fixupPrototype(this.boundary);
+        }
     }
 }

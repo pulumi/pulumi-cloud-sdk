@@ -15,5 +15,23 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("sourcePosition")]
         public string SourcePosition { get; set; }
+
+        /// <summary>
+        /// Module identifies a language-level module, such as a Python or Go module or a Node.js package.
+        /// </summary>
+        [JsonProperty("module")]
+        public string Module { get; set; }
+
+        /// <summary>
+        /// Origin identifies a frame from Pulumi or the language runtime. An empty value means it is unclassified.
+        /// </summary>
+        [JsonProperty("origin")]
+        public string Origin { get; set; }
+
+        /// <summary>
+        /// Boundary marks the start of a separately captured stack within the combined trace.
+        /// </summary>
+        [JsonProperty("boundary")]
+        public AppStackTraceBoundaryV1 Boundary { get; set; }
     }
 }

@@ -51,5 +51,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("ephemeral")]
         public bool Ephemeral { get; set; }
+
+        /// <summary>
+        /// SourceContext describes the program call associated with the diagnostic.
+        /// </summary>
+        [JsonProperty("sourceContext")]
+        public AppDiagnosticSourceContext SourceContext { get; set; }
     }
 }

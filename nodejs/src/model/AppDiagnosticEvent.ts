@@ -13,6 +13,9 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { AppDiagnosticSourceContext } from "./AppDiagnosticSourceContext";
+
+
 export class AppDiagnosticEvent {
     urn?: string;
     prefix?: string;
@@ -21,6 +24,7 @@ export class AppDiagnosticEvent {
     severity: string;
     streamID?: number;
     ephemeral?: boolean;
+    sourceContext?: AppDiagnosticSourceContext;
 
     getFixupPrototypeFunction() {
         return AppDiagnosticEvent.fixupPrototype;
@@ -55,6 +59,10 @@ export class AppDiagnosticEvent {
     }
 
     fixupFields() {
-        // Nothing to do.
+        if (this.sourceContext) {
+            // Lazy import - only evaluated when called
+            const { AppDiagnosticSourceContext } = require("./AppDiagnosticSourceContext");
+            AppDiagnosticSourceContext.fixupPrototype(this.sourceContext);
+        }
     }
 }

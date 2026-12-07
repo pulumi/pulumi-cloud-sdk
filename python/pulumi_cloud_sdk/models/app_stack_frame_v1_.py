@@ -17,30 +17,54 @@ from . import *
 class AppStackFrameV1(PulumiAutoModelEncoder):
     """
     :var source_position: str - declared
+    :var module: str - declared
+    :var origin: str - declared
+    :var boundary: AppStackTraceBoundaryV1 - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'source_position': 'str',
+        'module': 'str',
+        'origin': 'str',
+        'boundary': 'AppStackTraceBoundaryV1',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
         'source_position': 'sourcePosition',
+        'module': 'module',
+        'origin': 'origin',
+        'boundary': 'boundary',
     }
 
     FIELDS_source_position = 'sourcePosition'
+    FIELDS_module = 'module'
+    FIELDS_origin = 'origin'
+    FIELDS_boundary = 'boundary'
 
     _source_position: 'str'
+    _module: 'str'
+    _origin: 'str'
+    _boundary: 'AppStackTraceBoundaryV1'
 
     def __init__(
         self,
         source_position: 'str' = None,
+        module: 'str' = None,
+        origin: 'str' = None,
+        boundary: 'AppStackTraceBoundaryV1' = None,
     ) -> None:
         super().__init__()
 
         self.source_position = source_position
+        self.module = module
+        self.origin = origin
+        self.boundary = boundary
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, AppStackFrameV1):
             self._source_position = source._source_position
+            self._module = source._module
+            self._origin = source._origin
+            self._boundary = source._boundary
 
     @property
     def source_position(self) -> 'str':
@@ -49,6 +73,57 @@ class AppStackFrameV1(PulumiAutoModelEncoder):
     @source_position.setter
     def source_position(self, source_position: 'str'):
         self._source_position = source_position
+
+    @property
+    def module(self) -> 'str':
+        return self._module
+
+    @module.setter
+    def module(self, module: 'str'):
+        self._module = module
+
+    @property
+    def origin(self) -> 'str':
+        return self._origin
+
+    @origin.setter
+    def origin(self, origin: 'str'):
+        self._origin = origin
+
+    @property
+    def boundary(self) -> 'AppStackTraceBoundaryV1':
+        return self._boundary
+
+    @boundary.setter
+    def boundary(self, boundary: 'AppStackTraceBoundaryV1'):
+        self._boundary = boundary
+
+    @property
+    def boundary__autoinit(self) -> 'AppStackTraceBoundaryV1':
+        """Return ``boundary``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._boundary``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``boundary__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._boundary is None:
+            self._boundary = self.boundary__safederef
+
+        return self._boundary
+
+    @property
+    def boundary__safederef(self) -> 'AppStackTraceBoundaryV1':
+        """Return ``boundary``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``boundary`` stays unset and each
+        call returns a new default. Use ``boundary__autoinit`` to persist the default on
+        first access.
+        """
+        if self._boundary is None:
+            from .. import models
+            return models.AppStackTraceBoundaryV1._new_empty()
+
+        return self._boundary
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, AppStackFrameV1):

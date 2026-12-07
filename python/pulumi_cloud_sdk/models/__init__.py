@@ -123,6 +123,7 @@ from .app_decrypt_value_request_ import AppDecryptValueRequest
 from .app_decrypt_value_response_ import AppDecryptValueResponse
 from .app_deployment_v3_ import AppDeploymentV3
 from .app_diagnostic_event_ import AppDiagnosticEvent
+from .app_diagnostic_source_context_ import AppDiagnosticSourceContext
 from .app_diff_kind_ import AppDiffKind
 from .app_encrypt_value_request_ import AppEncryptValueRequest
 from .app_encrypt_value_response_ import AppEncryptValueResponse
@@ -204,6 +205,7 @@ from .app_stack_links_ import AppStackLinks
 from .app_stack_rename_request_ import AppStackRenameRequest
 from .app_stack_summary_ import AppStackSummary
 from .app_stack_tag_name_ import AppStackTagName
+from .app_stack_trace_boundary_v1_ import AppStackTraceBoundaryV1
 from .app_start_debugging_event_ import AppStartDebuggingEvent
 from .app_start_update_request_ import AppStartUpdateRequest
 from .app_start_update_response_ import AppStartUpdateResponse

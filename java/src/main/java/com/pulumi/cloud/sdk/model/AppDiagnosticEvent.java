@@ -31,4 +31,7 @@ public class AppDiagnosticEvent {
 
     // Whether ephemeral is enabled
     public boolean ephemeral;
+
+    // SourceContext describes the program call associated with the diagnostic.
+    public AppDiagnosticSourceContext sourceContext;
 }

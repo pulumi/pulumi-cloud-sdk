@@ -23,6 +23,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
     :var severity: str - declared
     :var stream_id: int - declared
     :var ephemeral: bool - declared
+    :var source_context: AppDiagnosticSourceContext - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'urn': 'str',
@@ -32,6 +33,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
         'severity': 'str',
         'stream_id': 'int',
         'ephemeral': 'bool',
+        'source_context': 'AppDiagnosticSourceContext',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
@@ -42,6 +44,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
         'severity': 'severity',
         'stream_id': 'streamID',
         'ephemeral': 'ephemeral',
+        'source_context': 'sourceContext',
     }
 
     FIELDS_urn = 'urn'
@@ -51,6 +54,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
     FIELDS_severity = 'severity'
     FIELDS_stream_id = 'streamID'
     FIELDS_ephemeral = 'ephemeral'
+    FIELDS_source_context = 'sourceContext'
 
     _urn: 'str'
     _prefix: 'str'
@@ -59,6 +63,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
     _severity: 'str'
     _stream_id: 'int'
     _ephemeral: 'bool'
+    _source_context: 'AppDiagnosticSourceContext'
 
     def __init__(
         self,
@@ -69,6 +74,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
         prefix: 'str' = None,
         stream_id: 'int' = 0,
         ephemeral: 'bool' = False,
+        source_context: 'AppDiagnosticSourceContext' = None,
     ) -> None:
         super().__init__()
 
@@ -79,6 +85,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
         self.severity = severity
         self.stream_id = stream_id
         self.ephemeral = ephemeral
+        self.source_context = source_context
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, AppDiagnosticEvent):
@@ -89,6 +96,7 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
             self._severity = source._severity
             self._stream_id = source._stream_id
             self._ephemeral = source._ephemeral
+            self._source_context = source._source_context
 
     @property
     def urn(self) -> 'str':
@@ -154,6 +162,41 @@ class AppDiagnosticEvent(PulumiAutoModelEncoder):
     @ephemeral.setter
     def ephemeral(self, ephemeral: 'bool'):
         self._ephemeral = ephemeral
+
+    @property
+    def source_context(self) -> 'AppDiagnosticSourceContext':
+        return self._source_context
+
+    @source_context.setter
+    def source_context(self, source_context: 'AppDiagnosticSourceContext'):
+        self._source_context = source_context
+
+    @property
+    def source_context__autoinit(self) -> 'AppDiagnosticSourceContext':
+        """Return ``source_context``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._source_context``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``source_context__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._source_context is None:
+            self._source_context = self.source_context__safederef
+
+        return self._source_context
+
+    @property
+    def source_context__safederef(self) -> 'AppDiagnosticSourceContext':
+        """Return ``source_context``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``source_context`` stays unset and each
+        call returns a new default. Use ``source_context__autoinit`` to persist the default on
+        first access.
+        """
+        if self._source_context is None:
+            from .. import models
+            return models.AppDiagnosticSourceContext._new_empty()
+
+        return self._source_context
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, AppDiagnosticEvent):

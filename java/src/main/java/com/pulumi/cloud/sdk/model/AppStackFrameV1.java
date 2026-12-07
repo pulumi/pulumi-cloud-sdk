@@ -13,4 +13,13 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class AppStackFrameV1 {
     // SourcePosition contains the source position associated with the stack frame.
     public String sourcePosition;
+
+    // Module identifies a language-level module, such as a Python or Go module or a Node.js package.
+    public String module;
+
+    // Origin identifies a frame from Pulumi or the language runtime. An empty value means it is unclassified.
+    public String origin;
+
+    // Boundary marks the start of a separately captured stack within the combined trace.
+    public AppStackTraceBoundaryV1 boundary;
 }
