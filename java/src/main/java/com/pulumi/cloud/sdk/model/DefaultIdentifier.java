@@ -23,7 +23,10 @@ public enum DefaultIdentifier {
     EnvironmentOpen("environment-open"),
     InsightsAccountRead("insights-account-read"),
     InsightsAccountWrite("insights-account-write"),
-    InsightsAccountAdmin("insights-account-admin");
+    InsightsAccountAdmin("insights-account-admin"),
+    OrgSettingsBilling("org-settings-billing"),
+    OrgSettingsStandard("org-settings-standard"),
+    OrgSettingsReadOnly("org-settings-read-only");
 
     private final String value;
 

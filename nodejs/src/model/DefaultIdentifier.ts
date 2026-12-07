@@ -30,4 +30,7 @@ export enum DefaultIdentifier {
     InsightsAccountRead = "insights-account-read",
     InsightsAccountWrite = "insights-account-write",
     InsightsAccountAdmin = "insights-account-admin",
+    OrgSettingsBilling = "org-settings-billing",
+    OrgSettingsStandard = "org-settings-standard",
+    OrgSettingsReadOnly = "org-settings-read-only",
 }

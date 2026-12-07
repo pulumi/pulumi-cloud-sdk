@@ -26,6 +26,9 @@ class DefaultIdentifier(AutoEnumEncoder):
     InsightsAccountRead = "insights-account-read"
     InsightsAccountWrite = "insights-account-write"
     InsightsAccountAdmin = "insights-account-admin"
+    OrgSettingsBilling = "org-settings-billing"
+    OrgSettingsStandard = "org-settings-standard"
+    OrgSettingsReadOnly = "org-settings-read-only"
 
     @staticmethod
     def keys() -> list['DefaultIdentifier']:
@@ -45,7 +48,10 @@ class DefaultIdentifier(AutoEnumEncoder):
             DefaultIdentifier.EnvironmentOpen,
             DefaultIdentifier.InsightsAccountRead,
             DefaultIdentifier.InsightsAccountWrite,
-            DefaultIdentifier.InsightsAccountAdmin
+            DefaultIdentifier.InsightsAccountAdmin,
+            DefaultIdentifier.OrgSettingsBilling,
+            DefaultIdentifier.OrgSettingsStandard,
+            DefaultIdentifier.OrgSettingsReadOnly
         ]
 
     @staticmethod
@@ -66,7 +72,10 @@ class DefaultIdentifier(AutoEnumEncoder):
             DefaultIdentifier.EnvironmentOpen.value,
             DefaultIdentifier.InsightsAccountRead.value,
             DefaultIdentifier.InsightsAccountWrite.value,
-            DefaultIdentifier.InsightsAccountAdmin.value
+            DefaultIdentifier.InsightsAccountAdmin.value,
+            DefaultIdentifier.OrgSettingsBilling.value,
+            DefaultIdentifier.OrgSettingsStandard.value,
+            DefaultIdentifier.OrgSettingsReadOnly.value
         ]
 
     @staticmethod

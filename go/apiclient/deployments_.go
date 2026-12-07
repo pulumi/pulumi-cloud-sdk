@@ -1071,15 +1071,18 @@ func (p *CloudClient) GetDriftRun(
 }
 
 type InterceptorForGetPulumiDeployExecutor struct {
+	Source       *string
 	ExtraHeaders []http.Header
 }
 
 func (p *CloudClient) GetPulumiDeployExecutor(
 	ctx context.Context,
+	source *string,
 	extraHeaders ...http.Header,
 ) (*any, error) {
 	if p.Interceptor != nil {
 		argForInterceptor := InterceptorForGetPulumiDeployExecutor{
+			Source:       source,
 			ExtraHeaders: extraHeaders,
 		}
 		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
@@ -1096,7 +1099,9 @@ func (p *CloudClient) GetPulumiDeployExecutor(
 		"GET",
 		"/api/deployments/executor",
 		nil,
-		nil,
+		map[string]any{
+			"source": source,
+		},
 	)
 	if err != nil {
 		return nil, err

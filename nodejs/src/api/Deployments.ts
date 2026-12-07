@@ -1016,11 +1016,22 @@ export class Deployments {
         return url;
     }
 
-    public GetPulumiDeployExecutor(): Promise<any> {
+    public GetPulumiDeployExecutor(
+        params: {
+            source?: string,
+        },
+    ): Promise<any> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling GetPulumiDeployExecutor.");
+        }
+
         const __path = this.GetPulumiDeployExecutor__generateUrl();
 
         let __requestOptions = new ApiRequest();
 
+        if (params.source !== undefined) {
+            __requestOptions.setQueryParam("source", params.source);
+        }
         __requestOptions.setProduce("application/json");
         __requestOptions.method = "GET";
 

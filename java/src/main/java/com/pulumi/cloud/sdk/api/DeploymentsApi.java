@@ -368,8 +368,9 @@ public final class DeploymentsApi {
         return this.client.call($request, new TypeReference<DriftRun>() {});
     }
 
-    public JsonNode getPulumiDeployExecutor() {
+    public JsonNode getPulumiDeployExecutor(String source) {
         ApiRequest $request = new ApiRequest("GET", "/api/deployments/executor");
+        $request.queryParam("source", source);
         $request.produces("application/json");
         return this.client.call($request, new TypeReference<JsonNode>() {});
     }

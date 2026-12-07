@@ -57,5 +57,14 @@ namespace Pulumi.Cloud.Sdk.Models {
 
         [EnumMember(Value = "insights-account-admin")]
         InsightsAccountAdmin,
+
+        [EnumMember(Value = "org-settings-billing")]
+        OrgSettingsBilling,
+
+        [EnumMember(Value = "org-settings-standard")]
+        OrgSettingsStandard,
+
+        [EnumMember(Value = "org-settings-read-only")]
+        OrgSettingsReadOnly,
     }
 }

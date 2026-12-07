@@ -82,7 +82,11 @@ func TestNilQueryParamsAreDropped(t *testing.T) {
 	}
 
 	query := request().URL.Query()
-	for _, key := range []string{"continuationToken", "includeSuspended", "type"} {
+	for _, key := range []string{
+		"continuationToken",
+		"includeSuspended",
+		"type",
+	} {
 		if _, present := query[key]; present {
 			t.Errorf("%s should be absent when nil, got %q", key, query.Get(key))
 		}

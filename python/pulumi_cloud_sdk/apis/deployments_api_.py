@@ -1058,6 +1058,7 @@ class DeploymentsApi(object):
 
     def get_pulumi_deploy_executor(
         self,
+        source: 'str' = None,
         _request_timeout: int = None,
     ) -> 'Any':
 
@@ -1066,6 +1067,8 @@ class DeploymentsApi(object):
         path_params = {}
 
         query_params = {}
+        if source is not None:
+            query_params['source'] = source
 
         header_params = {}
 

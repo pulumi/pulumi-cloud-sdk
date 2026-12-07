@@ -21,11 +21,14 @@ func TestEscSchemaSchemaCompile_SelfReferentialRotateOnlyRef(t *testing.T) {
 	t.Parallel()
 
 	var s apitype.EscSchemaSchema
-	if err := json.Unmarshal([]byte(`{
+	if err := json.Unmarshal(
+		[]byte(`{
 		"$defs": {"a": {"$ref": "#/$defs/a"}},
 		"properties": {"foo": {"$ref": "#/$defs/a"}},
 		"rotateOnly": ["foo"]
-	}`), &s); err != nil {
+	}`),
+		&s,
+	); err != nil {
 		t.Fatalf("unmarshal: %v", err)
 	}
 
@@ -86,8 +89,14 @@ func TestEscSchemaSchemaMarshalUnmarshal_BareBooleanRoundTrip(t *testing.T) {
 		name string
 		json string
 	}{
-		{name: "true", json: "true"},
-		{name: "false", json: "false"},
+		{
+			name: "true",
+			json: "true",
+		},
+		{
+			name: "false",
+			json: "false",
+		},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()

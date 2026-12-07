@@ -40,7 +40,10 @@ func boolean(v bool) apitype.PermissionLiteralExpressionBool {
 }
 
 func eq(left, right apitype.PermissionExpression) apitype.PermissionExpressionEqual {
-	return apitype.PermissionExpressionEqualBuilder{Left: left, Right: right}.Build()
+	return apitype.PermissionExpressionEqualBuilder{
+		Left:  left,
+		Right: right,
+	}.Build()
 }
 
 // A deep, heterogeneous PermissionExpression tree:

@@ -18,7 +18,11 @@ type APIError struct {
 
 // NewAPIError creates a new APIError with the given status code, message, and optional response headers.
 func NewAPIError(statusCode int, message string, header http.Header) *APIError {
-	return &APIError{statusCode: statusCode, message: message, header: header}
+	return &APIError{
+		statusCode: statusCode,
+		message:    message,
+		header:     header,
+	}
 }
 
 func (e *APIError) Error() string {

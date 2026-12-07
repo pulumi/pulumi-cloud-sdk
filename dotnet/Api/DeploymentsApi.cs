@@ -362,8 +362,9 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<DriftRun>(request);
         }
 
-        public JToken GetPulumiDeployExecutor() {
+        public JToken GetPulumiDeployExecutor(string source) {
             var request = new ApiRequest("GET", "/api/deployments/executor");
+            request.QueryParam("source", source);
             request.Produces("application/json");
             return this.client.Call<JToken>(request);
         }
