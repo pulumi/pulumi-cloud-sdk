@@ -13,8 +13,12 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { PatchEnvironmentSecretRotationSettingsRequest } from "./PatchEnvironmentSecretRotationSettingsRequest";
+
+
 export class PatchEnvironmentSettingsRequest {
     deletionProtected?: boolean;
+    secretRotation?: PatchEnvironmentSecretRotationSettingsRequest;
 
     getFixupPrototypeFunction() {
         return PatchEnvironmentSettingsRequest.fixupPrototype;
@@ -49,6 +53,10 @@ export class PatchEnvironmentSettingsRequest {
     }
 
     fixupFields() {
-        // Nothing to do.
+        if (this.secretRotation) {
+            // Lazy import - only evaluated when called
+            const { PatchEnvironmentSecretRotationSettingsRequest } = require("./PatchEnvironmentSecretRotationSettingsRequest");
+            PatchEnvironmentSecretRotationSettingsRequest.fixupPrototype(this.secretRotation);
+        }
     }
 }

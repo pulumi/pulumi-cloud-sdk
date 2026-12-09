@@ -2316,6 +2316,16 @@ namespace Pulumi.Cloud.Sdk.Api {
             this.client.Call(request);
         }
 
+        public StartOrganizationTrialResponse StartOrganizationTrial(string orgName) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling StartOrganizationTrial");
+            }
+            var request = new ApiRequest("POST", "/api/orgs/{orgName}/billing/subscription/trial");
+            request.PathParam("orgName", orgName);
+            request.Produces("application/json");
+            return this.client.Call<StartOrganizationTrialResponse>(request);
+        }
+
         public void Submit(string orgName, string changeRequestID, SubmitChangeRequestRequest request) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling Submit");

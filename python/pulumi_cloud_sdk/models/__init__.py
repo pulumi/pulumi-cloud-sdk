@@ -530,6 +530,7 @@ from .environment_revision_ import EnvironmentRevision
 from .environment_revision_change_request_ import EnvironmentRevisionChangeRequest
 from .environment_revision_retracted_ import EnvironmentRevisionRetracted
 from .environment_revision_tag_ import EnvironmentRevisionTag
+from .environment_secret_rotation_settings_ import EnvironmentSecretRotationSettings
 from .environment_settings_ import EnvironmentSettings
 from .environment_stack_referrer_ import EnvironmentStackReferrer
 from .environment_tag_ import EnvironmentTag
@@ -813,6 +814,7 @@ from .package_upload_ur_ls_ import PackageUploadURLs
 from .package_usage_response_ import PackageUsageResponse
 from .package_usage_stats_ import PackageUsageStats
 from .page_context_ import PageContext
+from .patch_environment_secret_rotation_settings_request_ import PatchEnvironmentSecretRotationSettingsRequest
 from .patch_environment_settings_request_ import PatchEnvironmentSettingsRequest
 from .patch_org_agent_pool_response_ import PatchOrgAgentPoolResponse
 from .pending_organization_invite_ import PendingOrganizationInvite
@@ -955,6 +957,7 @@ from .scheduled_insights_scan_settings_request_ import ScheduledInsightsScanSett
 from .scheduled_insights_scan_settings_response_ import ScheduledInsightsScanSettingsResponse
 from .secret_rotation_ import SecretRotation
 from .secret_rotation_event_ import SecretRotationEvent
+from .secret_rotation_trigger_ import SecretRotationTrigger
 from .secret_value_ import SecretValue
 from .sensitivity_ import Sensitivity
 from .service_ import Service
@@ -964,6 +967,7 @@ from .service_item_update_ import ServiceItemUpdate
 from .service_member_ import ServiceMember
 from .service_member_type_ import ServiceMemberType
 from .service_principal_kind_ import ServicePrincipalKind
+from .service_principal_request_ import ServicePrincipalRequest
 from .service_property_ import ServiceProperty
 from .service_property_type_ import ServicePropertyType
 from .set_insight_account_tags_request_ import SetInsightAccountTagsRequest
@@ -992,6 +996,7 @@ from .stack_tag_ import StackTag
 from .stack_team_ import StackTeam
 from .stack_update_ import StackUpdate
 from .stack_usage_ import StackUsage
+from .start_organization_trial_response_ import StartOrganizationTrialResponse
 from .start_package_publish_request_ import StartPackagePublishRequest
 from .start_package_publish_response_ import StartPackagePublishResponse
 from .start_template_publish_request_ import StartTemplatePublishRequest

@@ -22,6 +22,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
     :var pre_rotation_revision: int - declared
     :var post_rotation_revision: int - declared
     :var user_id: str - declared
+    :var ran_as: AssignmentPrincipal - declared
+    :var triggered_by: SecretRotationTrigger - declared
     :var completed: datetime - declared
     :var status: str - declared
     :var scheduled_action_id: str - declared
@@ -35,6 +37,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
         'pre_rotation_revision': 'int',
         'post_rotation_revision': 'int',
         'user_id': 'str',
+        'ran_as': 'AssignmentPrincipal',
+        'triggered_by': 'SecretRotationTrigger',
         'completed': 'datetime',
         'status': 'str',
         'scheduled_action_id': 'str',
@@ -49,6 +53,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
         'pre_rotation_revision': 'preRotationRevision',
         'post_rotation_revision': 'postRotationRevision',
         'user_id': 'userID',
+        'ran_as': 'ranAs',
+        'triggered_by': 'triggeredBy',
         'completed': 'completed',
         'status': 'status',
         'scheduled_action_id': 'scheduledActionID',
@@ -62,6 +68,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
     FIELDS_pre_rotation_revision = 'preRotationRevision'
     FIELDS_post_rotation_revision = 'postRotationRevision'
     FIELDS_user_id = 'userID'
+    FIELDS_ran_as = 'ranAs'
+    FIELDS_triggered_by = 'triggeredBy'
     FIELDS_completed = 'completed'
     FIELDS_status = 'status'
     FIELDS_scheduled_action_id = 'scheduledActionID'
@@ -74,6 +82,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
     _pre_rotation_revision: 'int'
     _post_rotation_revision: 'int'
     _user_id: 'str'
+    _ran_as: 'AssignmentPrincipal'
+    _triggered_by: 'SecretRotationTrigger'
     _completed: 'datetime'
     _status: 'str'
     _scheduled_action_id: 'str'
@@ -90,6 +100,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
         status: 'str',
         rotations: 'list[SecretRotation]',
         post_rotation_revision: 'int' = 0,
+        ran_as: 'AssignmentPrincipal' = None,
+        triggered_by: 'SecretRotationTrigger' = None,
         completed: 'datetime' = None,
         scheduled_action_id: 'str' = None,
         error_message: 'str' = None,
@@ -102,6 +114,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
         self.pre_rotation_revision = pre_rotation_revision
         self.post_rotation_revision = post_rotation_revision
         self.user_id = user_id
+        self.ran_as = ran_as
+        self.triggered_by = triggered_by
         self.completed = completed
         self.status = status
         self.scheduled_action_id = scheduled_action_id
@@ -116,6 +130,8 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
             self._pre_rotation_revision = source._pre_rotation_revision
             self._post_rotation_revision = source._post_rotation_revision
             self._user_id = source._user_id
+            self._ran_as = source._ran_as
+            self._triggered_by = source._triggered_by
             self._completed = source._completed
             self._status = source._status
             self._scheduled_action_id = source._scheduled_action_id
@@ -184,6 +200,76 @@ class SecretRotationEvent(PulumiAutoModelEncoder):
             raise ValueError("Invalid value for `user_id`, must not be `None`")
 
         self._user_id = user_id
+
+    @property
+    def ran_as(self) -> 'AssignmentPrincipal':
+        return self._ran_as
+
+    @ran_as.setter
+    def ran_as(self, ran_as: 'AssignmentPrincipal'):
+        self._ran_as = ran_as
+
+    @property
+    def ran_as__autoinit(self) -> 'AssignmentPrincipal':
+        """Return ``ran_as``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._ran_as``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``ran_as__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._ran_as is None:
+            self._ran_as = self.ran_as__safederef
+
+        return self._ran_as
+
+    @property
+    def ran_as__safederef(self) -> 'AssignmentPrincipal':
+        """Return ``ran_as``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``ran_as`` stays unset and each
+        call returns a new default. Use ``ran_as__autoinit`` to persist the default on
+        first access.
+        """
+        if self._ran_as is None:
+            from .. import models
+            return models.AssignmentPrincipal._new_empty()
+
+        return self._ran_as
+
+    @property
+    def triggered_by(self) -> 'SecretRotationTrigger':
+        return self._triggered_by
+
+    @triggered_by.setter
+    def triggered_by(self, triggered_by: 'SecretRotationTrigger'):
+        self._triggered_by = triggered_by
+
+    @property
+    def triggered_by__autoinit(self) -> 'SecretRotationTrigger':
+        """Return ``triggered_by``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._triggered_by``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``triggered_by__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._triggered_by is None:
+            self._triggered_by = self.triggered_by__safederef
+
+        return self._triggered_by
+
+    @property
+    def triggered_by__safederef(self) -> 'SecretRotationTrigger':
+        """Return ``triggered_by``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``triggered_by`` stays unset and each
+        call returns a new default. Use ``triggered_by__autoinit`` to persist the default on
+        first access.
+        """
+        if self._triggered_by is None:
+            from .. import models
+            return models.SecretRotationTrigger._new_empty()
+
+        return self._triggered_by
 
     @property
     def completed(self) -> 'datetime':

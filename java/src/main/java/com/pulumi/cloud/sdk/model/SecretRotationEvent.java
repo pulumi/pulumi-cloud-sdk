@@ -26,8 +26,14 @@ public class SecretRotationEvent {
     // The environment revision after the rotation, if completed.
     public Long postRotationRevision;
 
-    // The ID of the user who initiated the rotation.
+    // The ID of the user the rotation ran as: the service principal the environment's settings select, or, for a rotation that ran as before, whoever triggered it (the organization's robot for a scheduled rotation).
     public String userID;
+
+    // The user or team the rotation ran as. Absent when it ran as the organization's robot, which a deleted user's rotations are reassigned to.
+    public AssignmentPrincipal ranAs;
+
+    // Who triggered a rotation that ran as a service principal. Absent for scheduled rotations, and for rotations that ran as whoever triggered them.
+    public SecretRotationTrigger triggeredBy;
 
     // The timestamp when the rotation completed.
     public ZonedDateTime completed;

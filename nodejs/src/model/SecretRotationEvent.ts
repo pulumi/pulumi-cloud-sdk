@@ -13,7 +13,9 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { AssignmentPrincipal } from "./AssignmentPrincipal";
 import type { SecretRotation } from "./SecretRotation";
+import type { SecretRotationTrigger } from "./SecretRotationTrigger";
 
 
 export class SecretRotationEvent {
@@ -23,6 +25,8 @@ export class SecretRotationEvent {
     preRotationRevision: number;
     postRotationRevision?: number;
     userID: string;
+    ranAs?: AssignmentPrincipal;
+    triggeredBy?: SecretRotationTrigger;
     completed?: Date;
     status: string;
     scheduledActionID?: string;
@@ -67,6 +71,16 @@ export class SecretRotationEvent {
         }
         if (this.preRotationRevision === undefined) {
             this.preRotationRevision = 0;
+        }
+        if (this.ranAs) {
+            // Lazy import - only evaluated when called
+            const { AssignmentPrincipal } = require("./AssignmentPrincipal");
+            AssignmentPrincipal.fixupPrototype(this.ranAs);
+        }
+        if (this.triggeredBy) {
+            // Lazy import - only evaluated when called
+            const { SecretRotationTrigger } = require("./SecretRotationTrigger");
+            SecretRotationTrigger.fixupPrototype(this.triggeredBy);
         }
         if (typeof this.completed === "string") {
             this.completed = new Date(this.completed);

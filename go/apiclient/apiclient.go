@@ -254,8 +254,11 @@ func (p *CloudClient) invokeWithResponseAndHeaders(req *http.Request, headers []
 	return body, resp.Header, nil
 }
 
+// discardBody reads the body to its end before closing it: a body closed unread takes its
+// connection out of the pool.
 func (p *CloudClient) discardBody(resp *http.Response) {
-	if resp != nil {
+	if resp != nil && resp.Body != nil {
+		_, _ = io.Copy(io.Discard, resp.Body)
 		p.ignoreClose(resp.Body)
 	}
 }

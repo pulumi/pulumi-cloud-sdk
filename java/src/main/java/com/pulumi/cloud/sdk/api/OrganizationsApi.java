@@ -2364,6 +2364,16 @@ public final class OrganizationsApi {
         this.client.call($request);
     }
 
+    public StartOrganizationTrialResponse startOrganizationTrial(String orgName) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling startOrganizationTrial");
+        }
+        ApiRequest $request = new ApiRequest("POST", "/api/orgs/{orgName}/billing/subscription/trial");
+        $request.pathParam("orgName", orgName);
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<StartOrganizationTrialResponse>() {});
+    }
+
     public void submit(String orgName, String changeRequestID, SubmitChangeRequestRequest request) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling submit");

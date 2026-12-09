@@ -41,10 +41,22 @@ namespace Pulumi.Cloud.Sdk.Models {
         public long? PostRotationRevision { get; set; }
 
         /// <summary>
-        /// The ID of the user who initiated the rotation.
+        /// The ID of the user the rotation ran as: the service principal the environment's settings select, or, for a rotation that ran as before, whoever triggered it (the organization's robot for a scheduled rotation).
         /// </summary>
         [JsonProperty("userID")]
         public string UserID { get; set; }
+
+        /// <summary>
+        /// The user or team the rotation ran as. Absent when it ran as the organization's robot, which a deleted user's rotations are reassigned to.
+        /// </summary>
+        [JsonProperty("ranAs")]
+        public AssignmentPrincipal RanAs { get; set; }
+
+        /// <summary>
+        /// Who triggered a rotation that ran as a service principal. Absent for scheduled rotations, and for rotations that ran as whoever triggered them.
+        /// </summary>
+        [JsonProperty("triggeredBy")]
+        public SecretRotationTrigger TriggeredBy { get; set; }
 
         /// <summary>
         /// The timestamp when the rotation completed.

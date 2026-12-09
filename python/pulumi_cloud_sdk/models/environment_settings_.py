@@ -17,30 +17,38 @@ from . import *
 class EnvironmentSettings(PulumiAutoModelEncoder):
     """
     :var deletion_protected: bool - declared
+    :var secret_rotation: EnvironmentSecretRotationSettings - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'deletion_protected': 'bool',
+        'secret_rotation': 'EnvironmentSecretRotationSettings',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
         'deletion_protected': 'deletionProtected',
+        'secret_rotation': 'secretRotation',
     }
 
     FIELDS_deletion_protected = 'deletionProtected'
+    FIELDS_secret_rotation = 'secretRotation'
 
     _deletion_protected: 'bool'
+    _secret_rotation: 'EnvironmentSecretRotationSettings'
 
     def __init__(
         self,
         deletion_protected: 'bool',
+        secret_rotation: 'EnvironmentSecretRotationSettings' = None,
     ) -> None:
         super().__init__()
 
         self.deletion_protected = deletion_protected
+        self.secret_rotation = secret_rotation
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, EnvironmentSettings):
             self._deletion_protected = source._deletion_protected
+            self._secret_rotation = source._secret_rotation
 
     @property
     def deletion_protected(self) -> 'bool':
@@ -52,6 +60,41 @@ class EnvironmentSettings(PulumiAutoModelEncoder):
             raise ValueError("Invalid value for `deletion_protected`, must not be `None`")
 
         self._deletion_protected = deletion_protected
+
+    @property
+    def secret_rotation(self) -> 'EnvironmentSecretRotationSettings':
+        return self._secret_rotation
+
+    @secret_rotation.setter
+    def secret_rotation(self, secret_rotation: 'EnvironmentSecretRotationSettings'):
+        self._secret_rotation = secret_rotation
+
+    @property
+    def secret_rotation__autoinit(self) -> 'EnvironmentSecretRotationSettings':
+        """Return ``secret_rotation``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._secret_rotation``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``secret_rotation__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._secret_rotation is None:
+            self._secret_rotation = self.secret_rotation__safederef
+
+        return self._secret_rotation
+
+    @property
+    def secret_rotation__safederef(self) -> 'EnvironmentSecretRotationSettings':
+        """Return ``secret_rotation``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``secret_rotation`` stays unset and each
+        call returns a new default. Use ``secret_rotation__autoinit`` to persist the default on
+        first access.
+        """
+        if self._secret_rotation is None:
+            from .. import models
+            return models.EnvironmentSecretRotationSettings._new_empty()
+
+        return self._secret_rotation
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, EnvironmentSettings):

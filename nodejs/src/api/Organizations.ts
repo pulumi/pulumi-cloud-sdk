@@ -133,6 +133,7 @@ import { Service } from "../model/Service";
 import { ServiceItemType } from "../model/ServiceItemType";
 import { ServiceMemberType } from "../model/ServiceMemberType";
 import { SortDirection } from "../model/SortDirection";
+import { StartOrganizationTrialResponse } from "../model/StartOrganizationTrialResponse";
 import { SubmitChangeRequestRequest } from "../model/SubmitChangeRequestRequest";
 import { Team } from "../model/Team";
 import { TemplateSource } from "../model/TemplateSource";
@@ -7313,6 +7314,40 @@ export class Organizations {
         __requestOptions.method = "POST";
 
         return this.client.callWithOptions(__path, __requestOptions);
+    }
+
+    public StartOrganizationTrial__generateUrl(orgName: string): string {
+        let url = this.basePath + "orgs/{orgName}/billing/subscription/trial";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        return url;
+    }
+
+    public StartOrganizationTrial(
+        params: {
+            orgName: string,
+        },
+    ): Promise<StartOrganizationTrialResponse> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling StartOrganizationTrial.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling StartOrganizationTrial.");
+        }
+
+        const __path = this.StartOrganizationTrial__generateUrl(params.orgName);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setProduce("application/json");
+        __requestOptions.method = "POST";
+
+        return this.client.callWithOptions<StartOrganizationTrialResponse>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                StartOrganizationTrialResponse.fixupPrototype(__res0);
+            }
+        });
     }
 
     public Submit__generateUrl(

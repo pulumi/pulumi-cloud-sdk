@@ -13,4 +13,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class EnvironmentSettings {
     // Whether the environment is protected from deletion.
     public boolean deletionProtected;
+
+    // The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service principal.
+    public EnvironmentSecretRotationSettings secretRotation;
 }

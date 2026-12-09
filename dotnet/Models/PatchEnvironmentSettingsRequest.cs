@@ -15,5 +15,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("deletionProtected")]
         public bool? DeletionProtected { get; set; }
+
+        /// <summary>
+        /// Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+        /// </summary>
+        [JsonProperty("secretRotation")]
+        public PatchEnvironmentSecretRotationSettingsRequest SecretRotation { get; set; }
     }
 }

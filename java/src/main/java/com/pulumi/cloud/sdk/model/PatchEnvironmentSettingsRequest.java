@@ -13,4 +13,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class PatchEnvironmentSettingsRequest {
     // DeletionProtected indicates whether deletion protection should be enabled for this environment. Null means no change.
     public Boolean deletionProtected;
+
+    // Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can run as a service principal accept it.
+    public PatchEnvironmentSecretRotationSettingsRequest secretRotation;
 }
