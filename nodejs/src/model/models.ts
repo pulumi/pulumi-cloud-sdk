@@ -206,6 +206,7 @@ export * from "./AppResourcePreEvent";
 export * from "./AppResourceV3";
 export * from "./AppSecretsProvidersV1";
 export * from "./AppSnapshotIntegrityErrorMetadataV1";
+export * from "./AppSnapshotManualEditMetadataV1";
 export * from "./AppSnapshotMetadataV1";
 export * from "./AppSnippetV1";
 export * from "./AppStack";

@@ -17,30 +17,38 @@ from . import *
 class AppSnapshotMetadataV1(PulumiAutoModelEncoder):
     """
     :var integrity_error: AppSnapshotIntegrityErrorMetadataV1 - declared
+    :var manual_edit: AppSnapshotManualEditMetadataV1 - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'integrity_error': 'AppSnapshotIntegrityErrorMetadataV1',
+        'manual_edit': 'AppSnapshotManualEditMetadataV1',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
         'integrity_error': 'integrity_error',
+        'manual_edit': 'manual_edit',
     }
 
     FIELDS_integrity_error = 'integrity_error'
+    FIELDS_manual_edit = 'manual_edit'
 
     _integrity_error: 'AppSnapshotIntegrityErrorMetadataV1'
+    _manual_edit: 'AppSnapshotManualEditMetadataV1'
 
     def __init__(
         self,
         integrity_error: 'AppSnapshotIntegrityErrorMetadataV1' = None,
+        manual_edit: 'AppSnapshotManualEditMetadataV1' = None,
     ) -> None:
         super().__init__()
 
         self.integrity_error = integrity_error
+        self.manual_edit = manual_edit
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, AppSnapshotMetadataV1):
             self._integrity_error = source._integrity_error
+            self._manual_edit = source._manual_edit
 
     @property
     def integrity_error(self) -> 'AppSnapshotIntegrityErrorMetadataV1':
@@ -76,6 +84,41 @@ class AppSnapshotMetadataV1(PulumiAutoModelEncoder):
             return models.AppSnapshotIntegrityErrorMetadataV1._new_empty()
 
         return self._integrity_error
+
+    @property
+    def manual_edit(self) -> 'AppSnapshotManualEditMetadataV1':
+        return self._manual_edit
+
+    @manual_edit.setter
+    def manual_edit(self, manual_edit: 'AppSnapshotManualEditMetadataV1'):
+        self._manual_edit = manual_edit
+
+    @property
+    def manual_edit__autoinit(self) -> 'AppSnapshotManualEditMetadataV1':
+        """Return ``manual_edit``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._manual_edit``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``manual_edit__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._manual_edit is None:
+            self._manual_edit = self.manual_edit__safederef
+
+        return self._manual_edit
+
+    @property
+    def manual_edit__safederef(self) -> 'AppSnapshotManualEditMetadataV1':
+        """Return ``manual_edit``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``manual_edit`` stays unset and each
+        call returns a new default. Use ``manual_edit__autoinit`` to persist the default on
+        first access.
+        """
+        if self._manual_edit is None:
+            from .. import models
+            return models.AppSnapshotManualEditMetadataV1._new_empty()
+
+        return self._manual_edit
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, AppSnapshotMetadataV1):

@@ -15,5 +15,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("integrity_error")]
         public AppSnapshotIntegrityErrorMetadataV1 Integrity_error { get; set; }
+
+        /// <summary>
+        /// Metadata about the command that last edited the snapshot outside of a deployment, if any.
+        /// </summary>
+        [JsonProperty("manual_edit")]
+        public AppSnapshotManualEditMetadataV1 Manual_edit { get; set; }
     }
 }

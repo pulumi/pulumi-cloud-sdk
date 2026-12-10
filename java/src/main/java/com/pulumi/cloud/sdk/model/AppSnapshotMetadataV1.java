@@ -13,4 +13,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class AppSnapshotMetadataV1 {
     // Metadata associated with any integrity error affecting the snapshot.
     public AppSnapshotIntegrityErrorMetadataV1 integrity_error;
+
+    // Metadata about the command that last edited the snapshot outside of a deployment, if any.
+    public AppSnapshotManualEditMetadataV1 manual_edit;
 }

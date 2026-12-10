@@ -14,10 +14,12 @@
 /* eslint-disable unused-imports/no-unused-imports */
 
 import type { AppSnapshotIntegrityErrorMetadataV1 } from "./AppSnapshotIntegrityErrorMetadataV1";
+import type { AppSnapshotManualEditMetadataV1 } from "./AppSnapshotManualEditMetadataV1";
 
 
 export class AppSnapshotMetadataV1 {
     integrity_error?: AppSnapshotIntegrityErrorMetadataV1;
+    manual_edit?: AppSnapshotManualEditMetadataV1;
 
     getFixupPrototypeFunction() {
         return AppSnapshotMetadataV1.fixupPrototype;
@@ -56,6 +58,11 @@ export class AppSnapshotMetadataV1 {
             // Lazy import - only evaluated when called
             const { AppSnapshotIntegrityErrorMetadataV1 } = require("./AppSnapshotIntegrityErrorMetadataV1");
             AppSnapshotIntegrityErrorMetadataV1.fixupPrototype(this.integrity_error);
+        }
+        if (this.manual_edit) {
+            // Lazy import - only evaluated when called
+            const { AppSnapshotManualEditMetadataV1 } = require("./AppSnapshotManualEditMetadataV1");
+            AppSnapshotManualEditMetadataV1.fixupPrototype(this.manual_edit);
         }
     }
 }

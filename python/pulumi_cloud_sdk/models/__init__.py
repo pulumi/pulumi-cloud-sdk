@@ -196,6 +196,7 @@ from .app_resource_pre_event_ import AppResourcePreEvent
 from .app_resource_v3_ import AppResourceV3
 from .app_secrets_providers_v1_ import AppSecretsProvidersV1
 from .app_snapshot_integrity_error_metadata_v1_ import AppSnapshotIntegrityErrorMetadataV1
+from .app_snapshot_manual_edit_metadata_v1_ import AppSnapshotManualEditMetadataV1
 from .app_snapshot_metadata_v1_ import AppSnapshotMetadataV1
 from .app_snippet_v1_ import AppSnippetV1
 from .app_stack_ import AppStack

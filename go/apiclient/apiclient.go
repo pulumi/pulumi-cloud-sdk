@@ -18,10 +18,24 @@ type CloudClientExecutor func(*http.Request) (*http.Response, error)
 
 type CloudClientInterceptor func(ctx context.Context, parameters any) (any, bool, error)
 
+type CloudClientSettings struct {
+	BaseURL     string
+	Executor    CloudClientExecutor
+	Interceptor CloudClientInterceptor
+}
+
 type CloudClient struct {
 	BaseURL     string
 	Executor    CloudClientExecutor
 	Interceptor CloudClientInterceptor
+}
+
+func NewCloudClient(config CloudClientSettings) *CloudClient {
+	return &CloudClient{
+		BaseURL:     config.BaseURL,
+		Executor:    config.Executor,
+		Interceptor: config.Interceptor,
+	}
 }
 
 func (p *CloudClient) createRequest(
