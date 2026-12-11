@@ -33,6 +33,7 @@ import { CompleteOAuthRequest } from "../model/CompleteOAuthRequest";
 import { CompleteOAuthResponse } from "../model/CompleteOAuthResponse";
 import { CompleteOriginSetupRequest } from "../model/CompleteOriginSetupRequest";
 import { CreateCustomVCSIntegrationRequest } from "../model/CreateCustomVCSIntegrationRequest";
+import { CreateGitLabInstanceRequest } from "../model/CreateGitLabInstanceRequest";
 import { CustomVCSIntegrationResponse } from "../model/CustomVCSIntegrationResponse";
 import { EntireIntegrationDetails } from "../model/EntireIntegrationDetails";
 import { EntireSetupResponse } from "../model/EntireSetupResponse";
@@ -43,6 +44,7 @@ import { GitHubIntegrationDetails } from "../model/GitHubIntegrationDetails";
 import { GitHubSettingsRequest } from "../model/GitHubSettingsRequest";
 import { GitHubSetupResponse } from "../model/GitHubSetupResponse";
 import { GitLabAccessStatusResponse } from "../model/GitLabAccessStatusResponse";
+import { GitLabInstance } from "../model/GitLabInstance";
 import { GitLabIntegrationDetails } from "../model/GitLabIntegrationDetails";
 import { GitLabSettingsRequest } from "../model/GitLabSettingsRequest";
 import { GitLabSetupRequest } from "../model/GitLabSetupRequest";
@@ -53,6 +55,7 @@ import { ListBitBucketIntegrationsResponse } from "../model/ListBitBucketIntegra
 import { ListCustomVCSIntegrationsResponse } from "../model/ListCustomVCSIntegrationsResponse";
 import { ListEntireIntegrationsResponse } from "../model/ListEntireIntegrationsResponse";
 import { ListGitHubIntegrationsResponse } from "../model/ListGitHubIntegrationsResponse";
+import { ListGitLabInstancesResponse } from "../model/ListGitLabInstancesResponse";
 import { ListGitLabIntegrationsResponse } from "../model/ListGitLabIntegrationsResponse";
 import { ListOriginIntegrationsResponse } from "../model/ListOriginIntegrationsResponse";
 import { ListVCSBranchesResponse } from "../model/ListVCSBranchesResponse";
@@ -64,6 +67,7 @@ import { OriginSetupResponse } from "../model/OriginSetupResponse";
 import { RemoveCustomVCSRepositoryRequest } from "../model/RemoveCustomVCSRepositoryRequest";
 import { UpdateAzureDevOpsAppIntegrationRequest } from "../model/UpdateAzureDevOpsAppIntegrationRequest";
 import { UpdateCustomVCSIntegrationRequest } from "../model/UpdateCustomVCSIntegrationRequest";
+import { UpdateGitLabInstanceRequest } from "../model/UpdateGitLabInstanceRequest";
 import { VCSGitHubAccessResponse } from "../model/VCSGitHubAccessResponse";
 import { VCSProvider } from "../model/VCSProvider";
 
@@ -415,6 +419,49 @@ export class VCS_Integrations {
         });
     }
 
+    public CreateGitLabInstance__generateUrl(orgName: string): string {
+        let url = this.basePath + "console/orgs/{orgName}/integrations/gitlab/instances";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        return url;
+    }
+
+    public CreateGitLabInstance(
+        params: {
+            orgName: string,
+        },
+        request: CreateGitLabInstanceRequest,
+    ): Promise<GitLabInstance> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling CreateGitLabInstance.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling CreateGitLabInstance.");
+        }
+
+        // verify required parameter 'request' is not null or undefined
+        if (request === null || request === undefined) {
+            throw new Error("Required parameter request was null or undefined when calling CreateGitLabInstance.");
+        }
+
+        const __path = this.CreateGitLabInstance__generateUrl(params.orgName);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setConsume("application/json");
+        __requestOptions.setProduce("application/json");
+        __requestOptions.body = request;
+        __requestOptions.hasBodyParam = true;
+        __requestOptions.method = "POST";
+
+        return this.client.callWithOptions<GitLabInstance>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                GitLabInstance.fixupPrototype(__res0);
+            }
+        });
+    }
+
     public CreateGitLabSetup__generateUrl(orgName: string): string {
         let url = this.basePath + "console/orgs/{orgName}/integrations/gitlab";
         url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
@@ -718,6 +765,45 @@ export class VCS_Integrations {
         }
 
         const __path = this.DeleteGitHubIntegration__generateUrl(params.orgName, params.integrationId);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.method = "DELETE";
+
+        return this.client.callWithOptions(__path, __requestOptions);
+    }
+
+    public DeleteGitLabInstance__generateUrl(
+        orgName: string,
+        instanceId: string,
+    ): string {
+        let url = this.basePath + "console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        url = url.replace("{instanceId}", encodeURIComponent(String(instanceId)));
+        return url;
+    }
+
+    public DeleteGitLabInstance(
+        params: {
+            orgName: string,
+            instanceId: string,
+        },
+    ): Promise<void> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling DeleteGitLabInstance.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling DeleteGitLabInstance.");
+        }
+
+        // verify required parameter 'instanceId' is not null or undefined
+        if (params.instanceId === null || params.instanceId === undefined) {
+            throw new Error("Required parameter instanceId was null or undefined when calling DeleteGitLabInstance.");
+        }
+
+        const __path = this.DeleteGitLabInstance__generateUrl(params.orgName, params.instanceId);
 
         let __requestOptions = new ApiRequest();
 
@@ -1296,6 +1382,50 @@ export class VCS_Integrations {
         });
     }
 
+    public GetGitLabInstance__generateUrl(
+        orgName: string,
+        instanceId: string,
+    ): string {
+        let url = this.basePath + "console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        url = url.replace("{instanceId}", encodeURIComponent(String(instanceId)));
+        return url;
+    }
+
+    public GetGitLabInstance(
+        params: {
+            orgName: string,
+            instanceId: string,
+        },
+    ): Promise<GitLabInstance> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling GetGitLabInstance.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling GetGitLabInstance.");
+        }
+
+        // verify required parameter 'instanceId' is not null or undefined
+        if (params.instanceId === null || params.instanceId === undefined) {
+            throw new Error("Required parameter instanceId was null or undefined when calling GetGitLabInstance.");
+        }
+
+        const __path = this.GetGitLabInstance__generateUrl(params.orgName, params.instanceId);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setProduce("application/json");
+        __requestOptions.method = "GET";
+
+        return this.client.callWithOptions<GitLabInstance>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                GitLabInstance.fixupPrototype(__res0);
+            }
+        });
+    }
+
     public GetGitLabIntegration__generateUrl(
         orgName: string,
         integrationId: string,
@@ -1781,6 +1911,40 @@ export class VCS_Integrations {
         return this.client.callWithOptions<ListGitHubIntegrationsResponse>(__path, __requestOptions, (__res0) => {
             if (__res0) {
                 ListGitHubIntegrationsResponse.fixupPrototype(__res0);
+            }
+        });
+    }
+
+    public ListGitLabInstances__generateUrl(orgName: string): string {
+        let url = this.basePath + "console/orgs/{orgName}/integrations/gitlab/instances";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        return url;
+    }
+
+    public ListGitLabInstances(
+        params: {
+            orgName: string,
+        },
+    ): Promise<ListGitLabInstancesResponse> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling ListGitLabInstances.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling ListGitLabInstances.");
+        }
+
+        const __path = this.ListGitLabInstances__generateUrl(params.orgName);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setProduce("application/json");
+        __requestOptions.method = "GET";
+
+        return this.client.callWithOptions<ListGitLabInstancesResponse>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                ListGitLabInstancesResponse.fixupPrototype(__res0);
             }
         });
     }
@@ -2414,6 +2578,59 @@ export class VCS_Integrations {
         __requestOptions.method = "PATCH";
 
         return this.client.callWithOptions(__path, __requestOptions);
+    }
+
+    public UpdateGitLabInstance__generateUrl(
+        orgName: string,
+        instanceId: string,
+    ): string {
+        let url = this.basePath + "console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        url = url.replace("{instanceId}", encodeURIComponent(String(instanceId)));
+        return url;
+    }
+
+    public UpdateGitLabInstance(
+        params: {
+            orgName: string,
+            instanceId: string,
+        },
+        request: UpdateGitLabInstanceRequest,
+    ): Promise<GitLabInstance> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling UpdateGitLabInstance.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling UpdateGitLabInstance.");
+        }
+
+        // verify required parameter 'instanceId' is not null or undefined
+        if (params.instanceId === null || params.instanceId === undefined) {
+            throw new Error("Required parameter instanceId was null or undefined when calling UpdateGitLabInstance.");
+        }
+
+        // verify required parameter 'request' is not null or undefined
+        if (request === null || request === undefined) {
+            throw new Error("Required parameter request was null or undefined when calling UpdateGitLabInstance.");
+        }
+
+        const __path = this.UpdateGitLabInstance__generateUrl(params.orgName, params.instanceId);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setConsume("application/json");
+        __requestOptions.setProduce("application/json");
+        __requestOptions.body = request;
+        __requestOptions.hasBodyParam = true;
+        __requestOptions.method = "PATCH";
+
+        return this.client.callWithOptions<GitLabInstance>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                GitLabInstance.fixupPrototype(__res0);
+            }
+        });
     }
 
     public UpdateGitLabIntegration__generateUrl(

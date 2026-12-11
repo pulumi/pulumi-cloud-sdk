@@ -143,6 +143,21 @@ public final class VCS_IntegrationsApi {
         return this.client.call($request, new TypeReference<CustomVCSIntegrationResponse>() {});
     }
 
+    public GitLabInstance createGitLabInstance(String orgName, CreateGitLabInstanceRequest request) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling createGitLabInstance");
+        }
+        if (request == null) {
+            throw new IllegalArgumentException("Missing required parameter 'request' when calling createGitLabInstance");
+        }
+        ApiRequest $request = new ApiRequest("POST", "/api/console/orgs/{orgName}/integrations/gitlab/instances");
+        $request.pathParam("orgName", orgName);
+        $request.body(request);
+        $request.consumes("application/json");
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<GitLabInstance>() {});
+    }
+
     public void createGitLabSetup(String orgName, GitLabSetupRequest request) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling createGitLabSetup");
@@ -245,6 +260,19 @@ public final class VCS_IntegrationsApi {
         ApiRequest $request = new ApiRequest("DELETE", "/api/console/orgs/{orgName}/integrations/github/{integrationId}");
         $request.pathParam("orgName", orgName);
         $request.pathParam("integrationId", integrationId);
+        this.client.call($request);
+    }
+
+    public void deleteGitLabInstance(String orgName, String instanceId) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling deleteGitLabInstance");
+        }
+        if (instanceId == null) {
+            throw new IllegalArgumentException("Missing required parameter 'instanceId' when calling deleteGitLabInstance");
+        }
+        ApiRequest $request = new ApiRequest("DELETE", "/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}");
+        $request.pathParam("orgName", orgName);
+        $request.pathParam("instanceId", instanceId);
         this.client.call($request);
     }
 
@@ -427,6 +455,20 @@ public final class VCS_IntegrationsApi {
         return this.client.call($request, new TypeReference<GitLabAccessStatusResponse>() {});
     }
 
+    public GitLabInstance getGitLabInstance(String orgName, String instanceId) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling getGitLabInstance");
+        }
+        if (instanceId == null) {
+            throw new IllegalArgumentException("Missing required parameter 'instanceId' when calling getGitLabInstance");
+        }
+        ApiRequest $request = new ApiRequest("GET", "/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}");
+        $request.pathParam("orgName", orgName);
+        $request.pathParam("instanceId", instanceId);
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<GitLabInstance>() {});
+    }
+
     public GitLabIntegrationDetails getGitLabIntegration(String orgName, String integrationId) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling getGitLabIntegration");
@@ -572,6 +614,16 @@ public final class VCS_IntegrationsApi {
         $request.pathParam("orgName", orgName);
         $request.produces("application/json");
         return this.client.call($request, new TypeReference<ListGitHubIntegrationsResponse>() {});
+    }
+
+    public ListGitLabInstancesResponse listGitLabInstances(String orgName) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listGitLabInstances");
+        }
+        ApiRequest $request = new ApiRequest("GET", "/api/console/orgs/{orgName}/integrations/gitlab/instances");
+        $request.pathParam("orgName", orgName);
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<ListGitLabInstancesResponse>() {});
     }
 
     public ListGitLabIntegrationsResponse listGitLabIntegrations(String orgName) {
@@ -790,6 +842,25 @@ public final class VCS_IntegrationsApi {
         $request.body(request);
         $request.consumes("application/json");
         this.client.call($request);
+    }
+
+    public GitLabInstance updateGitLabInstance(String orgName, String instanceId, UpdateGitLabInstanceRequest request) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling updateGitLabInstance");
+        }
+        if (instanceId == null) {
+            throw new IllegalArgumentException("Missing required parameter 'instanceId' when calling updateGitLabInstance");
+        }
+        if (request == null) {
+            throw new IllegalArgumentException("Missing required parameter 'request' when calling updateGitLabInstance");
+        }
+        ApiRequest $request = new ApiRequest("PATCH", "/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}");
+        $request.pathParam("orgName", orgName);
+        $request.pathParam("instanceId", instanceId);
+        $request.body(request);
+        $request.consumes("application/json");
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<GitLabInstance>() {});
     }
 
     public void updateGitLabIntegration(String orgName, String integrationId, GitLabSettingsRequest request) {

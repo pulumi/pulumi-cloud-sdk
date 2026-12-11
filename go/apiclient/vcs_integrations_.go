@@ -438,6 +438,62 @@ func (p *CloudClient) CreateCustomVCSIntegration(
 	return &result, nil
 }
 
+type InterceptorForCreateGitLabInstance struct {
+	OrgName      string
+	Request      apitype.CreateGitLabInstanceRequest
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) CreateGitLabInstance(
+	ctx context.Context,
+	orgName string,
+	request apitype.CreateGitLabInstanceRequest,
+	extraHeaders ...http.Header,
+) (*apitype.GitLabInstance, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForCreateGitLabInstance{
+			OrgName:      orgName,
+			Request:      request,
+			ExtraHeaders: extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.GitLabInstance)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for CreateGitLabInstance: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequestWithBody(
+		ctx,
+		"POST",
+		"/api/console/orgs/{orgName}/integrations/gitlab/instances",
+		map[string]any{
+			"orgName": orgName,
+		},
+		nil,
+		request,
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.GitLabInstance
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 type InterceptorForCreateGitLabSetup struct {
 	OrgName      string
 	Request      apitype.GitLabSetupRequest
@@ -801,6 +857,53 @@ func (p *CloudClient) DeleteGitHubIntegration(
 		map[string]any{
 			"orgName":       orgName,
 			"integrationId": integrationId,
+		},
+		nil,
+	)
+	if err != nil {
+		return err
+	}
+	err = p.invoke(req, extraHeaders)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+type InterceptorForDeleteGitLabInstance struct {
+	OrgName      string
+	InstanceId   string
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) DeleteGitLabInstance(
+	ctx context.Context,
+	orgName string,
+	instanceId string,
+	extraHeaders ...http.Header,
+) error {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForDeleteGitLabInstance{
+			OrgName:      orgName,
+			InstanceId:   instanceId,
+			ExtraHeaders: extraHeaders,
+		}
+		_, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return err
+		}
+		if intercepted {
+			return nil
+		}
+	}
+
+	req, err := p.createRequest(
+		ctx,
+		"DELETE",
+		"/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}",
+		map[string]any{
+			"orgName":    orgName,
+			"instanceId": instanceId,
 		},
 		nil,
 	)
@@ -1569,6 +1672,62 @@ func (p *CloudClient) GetGitLabAccessStatus(
 	return &result, nil
 }
 
+type InterceptorForGetGitLabInstance struct {
+	OrgName      string
+	InstanceId   string
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) GetGitLabInstance(
+	ctx context.Context,
+	orgName string,
+	instanceId string,
+	extraHeaders ...http.Header,
+) (*apitype.GitLabInstance, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForGetGitLabInstance{
+			OrgName:      orgName,
+			InstanceId:   instanceId,
+			ExtraHeaders: extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.GitLabInstance)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for GetGitLabInstance: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequest(
+		ctx,
+		"GET",
+		"/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}",
+		map[string]any{
+			"orgName":    orgName,
+			"instanceId": instanceId,
+		},
+		nil,
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.GitLabInstance
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 type InterceptorForGetGitLabIntegration struct {
 	OrgName       string
 	IntegrationId string
@@ -2254,6 +2413,58 @@ func (p *CloudClient) ListGitHubIntegrations(
 		return nil, err
 	}
 	var result apitype.ListGitHubIntegrationsResponse
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+type InterceptorForListGitLabInstances struct {
+	OrgName      string
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) ListGitLabInstances(
+	ctx context.Context,
+	orgName string,
+	extraHeaders ...http.Header,
+) (*apitype.ListGitLabInstancesResponse, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForListGitLabInstances{
+			OrgName:      orgName,
+			ExtraHeaders: extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.ListGitLabInstancesResponse)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for ListGitLabInstances: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequest(
+		ctx,
+		"GET",
+		"/api/console/orgs/{orgName}/integrations/gitlab/instances",
+		map[string]any{
+			"orgName": orgName,
+		},
+		nil,
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.ListGitLabInstancesResponse
 	err = json.Unmarshal(respBody, &result)
 	if err != nil {
 		return nil, err
@@ -3023,6 +3234,66 @@ func (p *CloudClient) UpdateGitHubIntegration(
 		return err
 	}
 	return nil
+}
+
+type InterceptorForUpdateGitLabInstance struct {
+	OrgName      string
+	InstanceId   string
+	Request      apitype.UpdateGitLabInstanceRequest
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) UpdateGitLabInstance(
+	ctx context.Context,
+	orgName string,
+	instanceId string,
+	request apitype.UpdateGitLabInstanceRequest,
+	extraHeaders ...http.Header,
+) (*apitype.GitLabInstance, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForUpdateGitLabInstance{
+			OrgName:      orgName,
+			InstanceId:   instanceId,
+			Request:      request,
+			ExtraHeaders: extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.GitLabInstance)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for UpdateGitLabInstance: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequestWithBody(
+		ctx,
+		"PATCH",
+		"/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}",
+		map[string]any{
+			"orgName":    orgName,
+			"instanceId": instanceId,
+		},
+		nil,
+		request,
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.GitLabInstance
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
 }
 
 type InterceptorForUpdateGitLabIntegration struct {

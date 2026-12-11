@@ -434,6 +434,57 @@ class VCS_IntegrationsApi(object):
             _request_timeout=_request_timeout,
             collection_formats=collection_formats)
 
+    def create_git_lab_instance(
+        self,
+        org_name: 'str',
+        request: 'CreateGitLabInstanceRequest',
+        _request_timeout: int = None,
+    ) -> 'GitLabInstance':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `create_git_lab_instance`")
+        # verify the required parameter 'request' is set
+        if request is None:
+            raise ValueError("Missing the required parameter `request` when calling `create_git_lab_instance`")
+
+        collection_formats = {}
+        resource_path = '/api/console/orgs/{orgName}/integrations/gitlab/instances'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if request is not None:
+            body_params = request
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='GitLabInstance',
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
     def create_git_lab_setup(
         self,
         org_name: 'str',
@@ -811,6 +862,57 @@ class VCS_IntegrationsApi(object):
             path_params['orgName'] = org_name
         if integration_id is not None:
             path_params['integrationId'] = integration_id
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'DELETE',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type=None,
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
+    def delete_git_lab_instance(
+        self,
+        org_name: 'str',
+        instance_id: 'str',
+        _request_timeout: int = None,
+    ) -> None:
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `delete_git_lab_instance`")
+        # verify the required parameter 'instance_id' is set
+        if instance_id is None:
+            raise ValueError("Missing the required parameter `instance_id` when calling `delete_git_lab_instance`")
+
+        collection_formats = {}
+        resource_path = '/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+        if instance_id is not None:
+            path_params['instanceId'] = instance_id
 
         query_params = {}
 
@@ -1535,6 +1637,57 @@ class VCS_IntegrationsApi(object):
             _request_timeout=_request_timeout,
             collection_formats=collection_formats)
 
+    def get_git_lab_instance(
+        self,
+        org_name: 'str',
+        instance_id: 'str',
+        _request_timeout: int = None,
+    ) -> 'GitLabInstance':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `get_git_lab_instance`")
+        # verify the required parameter 'instance_id' is set
+        if instance_id is None:
+            raise ValueError("Missing the required parameter `instance_id` when calling `get_git_lab_instance`")
+
+        collection_formats = {}
+        resource_path = '/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+        if instance_id is not None:
+            path_params['instanceId'] = instance_id
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='GitLabInstance',
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
     def get_git_lab_integration(
         self,
         org_name: 'str',
@@ -2140,6 +2293,51 @@ class VCS_IntegrationsApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type='ListGitHubIntegrationsResponse',
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
+    def list_git_lab_instances(
+        self,
+        org_name: 'str',
+        _request_timeout: int = None,
+    ) -> 'ListGitLabInstancesResponse':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `list_git_lab_instances`")
+
+        collection_formats = {}
+        resource_path = '/api/console/orgs/{orgName}/integrations/gitlab/instances'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='ListGitLabInstancesResponse',
             auth_settings=auth_settings,
             _request_timeout=_request_timeout,
             collection_formats=collection_formats)
@@ -2887,6 +3085,63 @@ class VCS_IntegrationsApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type=None,
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
+    def update_git_lab_instance(
+        self,
+        org_name: 'str',
+        instance_id: 'str',
+        request: 'UpdateGitLabInstanceRequest',
+        _request_timeout: int = None,
+    ) -> 'GitLabInstance':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `update_git_lab_instance`")
+        # verify the required parameter 'instance_id' is set
+        if instance_id is None:
+            raise ValueError("Missing the required parameter `instance_id` when calling `update_git_lab_instance`")
+        # verify the required parameter 'request' is set
+        if request is None:
+            raise ValueError("Missing the required parameter `request` when calling `update_git_lab_instance`")
+
+        collection_formats = {}
+        resource_path = '/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+        if instance_id is not None:
+            path_params['instanceId'] = instance_id
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if request is not None:
+            body_params = request
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'PATCH',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='GitLabInstance',
             auth_settings=auth_settings,
             _request_timeout=_request_timeout,
             collection_formats=collection_formats)

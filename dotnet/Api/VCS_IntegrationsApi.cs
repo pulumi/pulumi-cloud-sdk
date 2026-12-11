@@ -137,6 +137,21 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<CustomVCSIntegrationResponse>(apiRequest);
         }
 
+        public GitLabInstance CreateGitLabInstance(string orgName, CreateGitLabInstanceRequest request) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling CreateGitLabInstance");
+            }
+            if (request == null) {
+                throw new ArgumentNullException(nameof(request), "Missing required parameter 'request' when calling CreateGitLabInstance");
+            }
+            var apiRequest = new ApiRequest("POST", "/api/console/orgs/{orgName}/integrations/gitlab/instances");
+            apiRequest.PathParam("orgName", orgName);
+            apiRequest.Body(request);
+            apiRequest.Consumes("application/json");
+            apiRequest.Produces("application/json");
+            return this.client.Call<GitLabInstance>(apiRequest);
+        }
+
         public void CreateGitLabSetup(string orgName, GitLabSetupRequest request) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling CreateGitLabSetup");
@@ -239,6 +254,19 @@ namespace Pulumi.Cloud.Sdk.Api {
             var request = new ApiRequest("DELETE", "/api/console/orgs/{orgName}/integrations/github/{integrationId}");
             request.PathParam("orgName", orgName);
             request.PathParam("integrationId", integrationId);
+            this.client.Call(request);
+        }
+
+        public void DeleteGitLabInstance(string orgName, string instanceId) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling DeleteGitLabInstance");
+            }
+            if (instanceId == null) {
+                throw new ArgumentNullException(nameof(instanceId), "Missing required parameter 'instanceId' when calling DeleteGitLabInstance");
+            }
+            var request = new ApiRequest("DELETE", "/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}");
+            request.PathParam("orgName", orgName);
+            request.PathParam("instanceId", instanceId);
             this.client.Call(request);
         }
 
@@ -421,6 +449,20 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<GitLabAccessStatusResponse>(request);
         }
 
+        public GitLabInstance GetGitLabInstance(string orgName, string instanceId) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling GetGitLabInstance");
+            }
+            if (instanceId == null) {
+                throw new ArgumentNullException(nameof(instanceId), "Missing required parameter 'instanceId' when calling GetGitLabInstance");
+            }
+            var request = new ApiRequest("GET", "/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}");
+            request.PathParam("orgName", orgName);
+            request.PathParam("instanceId", instanceId);
+            request.Produces("application/json");
+            return this.client.Call<GitLabInstance>(request);
+        }
+
         public GitLabIntegrationDetails GetGitLabIntegration(string orgName, string integrationId) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling GetGitLabIntegration");
@@ -566,6 +608,16 @@ namespace Pulumi.Cloud.Sdk.Api {
             request.PathParam("orgName", orgName);
             request.Produces("application/json");
             return this.client.Call<ListGitHubIntegrationsResponse>(request);
+        }
+
+        public ListGitLabInstancesResponse ListGitLabInstances(string orgName) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling ListGitLabInstances");
+            }
+            var request = new ApiRequest("GET", "/api/console/orgs/{orgName}/integrations/gitlab/instances");
+            request.PathParam("orgName", orgName);
+            request.Produces("application/json");
+            return this.client.Call<ListGitLabInstancesResponse>(request);
         }
 
         public ListGitLabIntegrationsResponse ListGitLabIntegrations(string orgName) {
@@ -775,6 +827,25 @@ namespace Pulumi.Cloud.Sdk.Api {
             apiRequest.Body(request);
             apiRequest.Consumes("application/json");
             this.client.Call(apiRequest);
+        }
+
+        public GitLabInstance UpdateGitLabInstance(string orgName, string instanceId, UpdateGitLabInstanceRequest request) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling UpdateGitLabInstance");
+            }
+            if (instanceId == null) {
+                throw new ArgumentNullException(nameof(instanceId), "Missing required parameter 'instanceId' when calling UpdateGitLabInstance");
+            }
+            if (request == null) {
+                throw new ArgumentNullException(nameof(request), "Missing required parameter 'request' when calling UpdateGitLabInstance");
+            }
+            var apiRequest = new ApiRequest("PATCH", "/api/console/orgs/{orgName}/integrations/gitlab/instances/{instanceId}");
+            apiRequest.PathParam("orgName", orgName);
+            apiRequest.PathParam("instanceId", instanceId);
+            apiRequest.Body(request);
+            apiRequest.Consumes("application/json");
+            apiRequest.Produces("application/json");
+            return this.client.Call<GitLabInstance>(apiRequest);
         }
 
         public void UpdateGitLabIntegration(string orgName, string integrationId, GitLabSettingsRequest request) {
