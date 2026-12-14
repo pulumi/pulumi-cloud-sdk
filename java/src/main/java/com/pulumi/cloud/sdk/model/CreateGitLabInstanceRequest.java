@@ -14,7 +14,7 @@ public class CreateGitLabInstanceRequest {
     // A display name for the instance, unique within the organization. At most 64 characters.
     public String name;
 
-    // The web URL of the GitLab instance (e.g. 'https://gitlab.example.com'). Must use http or https, and must not contain credentials, a query or a fragment. A path is kept for instances served under a relative URL root.
+    // The web URL of the GitLab instance (e.g. 'https://gitlab.example.com'). Must use https, and must not contain credentials, a query or a fragment. A path is kept for instances served under a relative URL root.
     public String url;
 
     // The application ID of a confidential GitLab OAuth application on the instance with the 'api' and 'read_user' scopes. Cannot be changed after registration.

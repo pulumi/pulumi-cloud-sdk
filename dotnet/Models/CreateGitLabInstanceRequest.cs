@@ -17,7 +17,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string Name { get; set; }
 
         /// <summary>
-        /// The web URL of the GitLab instance (e.g. 'https://gitlab.example.com'). Must use http or https, and must not contain credentials, a query or a fragment. A path is kept for instances served under a relative URL root.
+        /// The web URL of the GitLab instance (e.g. 'https://gitlab.example.com'). Must use https, and must not contain credentials, a query or a fragment. A path is kept for instances served under a relative URL root.
         /// </summary>
         [JsonProperty("url")]
         public string Url { get; set; }
