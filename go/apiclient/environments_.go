@@ -3010,7 +3010,7 @@ type InterceptorForListEnvironmentReferrers_esc_environments struct {
 	EnvName                string
 	AllRevisions           *bool
 	ContinuationToken      *string
-	Count                  *int
+	Count                  *uint
 	LatestStackVersionOnly *bool
 	ExtraHeaders           []http.Header
 }
@@ -3022,7 +3022,7 @@ func (p *CloudClient) ListEnvironmentReferrers_esc_environments(
 	envName string,
 	allRevisions *bool,
 	continuationToken *string,
-	count *int,
+	count *uint,
 	latestStackVersionOnly *bool,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentReferrersResponse, error) {
@@ -3088,7 +3088,7 @@ type InterceptorForListEnvironmentReferrers_esc_environments_versions struct {
 	Version                string
 	AllRevisions           *bool
 	ContinuationToken      *string
-	Count                  *int
+	Count                  *uint
 	LatestStackVersionOnly *bool
 	ExtraHeaders           []http.Header
 }
@@ -3101,7 +3101,7 @@ func (p *CloudClient) ListEnvironmentReferrers_esc_environments_versions(
 	version string,
 	allRevisions *bool,
 	continuationToken *string,
-	count *int,
+	count *uint,
 	latestStackVersionOnly *bool,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentReferrersResponse, error) {
@@ -3168,7 +3168,7 @@ type InterceptorForListEnvironmentReferrers_preview_environments_versions struct
 	Version                string
 	AllRevisions           *bool
 	ContinuationToken      *string
-	Count                  *int
+	Count                  *uint
 	LatestStackVersionOnly *bool
 	ExtraHeaders           []http.Header
 }
@@ -3180,7 +3180,7 @@ func (p *CloudClient) ListEnvironmentReferrers_preview_environments_versions(
 	version string,
 	allRevisions *bool,
 	continuationToken *string,
-	count *int,
+	count *uint,
 	latestStackVersionOnly *bool,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentReferrersResponse, error) {
@@ -3244,7 +3244,7 @@ type InterceptorForListEnvironmentRevisions_esc_environments struct {
 	ProjectName  string
 	EnvName      string
 	Before       *int
-	Count        *int
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -3254,7 +3254,7 @@ func (p *CloudClient) ListEnvironmentRevisions_esc_environments(
 	projectName string,
 	envName string,
 	before *int,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*[]apitype.EnvironmentRevision, error) {
 	if p.Interceptor != nil {
@@ -3312,7 +3312,7 @@ type InterceptorForListEnvironmentRevisions_preview_environments struct {
 	OrgName      string
 	EnvName      string
 	Before       *int
-	Count        *int
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -3321,7 +3321,7 @@ func (p *CloudClient) ListEnvironmentRevisions_preview_environments(
 	orgName string,
 	envName string,
 	before *int,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*[]apitype.EnvironmentRevision, error) {
 	if p.Interceptor != nil {
@@ -3561,8 +3561,8 @@ type InterceptorForListEnvironmentTags_esc_environments struct {
 	OrgName      string
 	ProjectName  string
 	EnvName      string
-	After        *int
-	Count        *int
+	After        *uint
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -3571,8 +3571,8 @@ func (p *CloudClient) ListEnvironmentTags_esc_environments(
 	orgName string,
 	projectName string,
 	envName string,
-	after *int,
-	count *int,
+	after *uint,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentTagsResponse, error) {
 	if p.Interceptor != nil {
@@ -3629,8 +3629,8 @@ func (p *CloudClient) ListEnvironmentTags_esc_environments(
 type InterceptorForListEnvironmentTags_preview_environments struct {
 	OrgName      string
 	EnvName      string
-	After        *int
-	Count        *int
+	After        *uint
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -3638,8 +3638,8 @@ func (p *CloudClient) ListEnvironmentTags_preview_environments(
 	ctx context.Context,
 	orgName string,
 	envName string,
-	after *int,
-	count *int,
+	after *uint,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentTagsResponse, error) {
 	if p.Interceptor != nil {
@@ -4066,7 +4066,7 @@ type InterceptorForListRevisionTags_esc_environments_versions struct {
 	ProjectName  string
 	EnvName      string
 	After        *string
-	Count        *int
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -4076,7 +4076,7 @@ func (p *CloudClient) ListRevisionTags_esc_environments_versions(
 	projectName string,
 	envName string,
 	after *string,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentRevisionTagsResponse, error) {
 	if p.Interceptor != nil {
@@ -4136,7 +4136,7 @@ type InterceptorForListRevisionTags_esc_environments_versions2 struct {
 	EnvName      string
 	Version      string
 	After        *string
-	Count        *int
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -4147,7 +4147,7 @@ func (p *CloudClient) ListRevisionTags_esc_environments_versions2(
 	envName string,
 	version string,
 	after *string,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentRevisionTagsResponse, error) {
 	if p.Interceptor != nil {
@@ -4207,7 +4207,7 @@ type InterceptorForListRevisionTags_preview_environments_versions struct {
 	OrgName      string
 	EnvName      string
 	After        *string
-	Count        *int
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -4216,7 +4216,7 @@ func (p *CloudClient) ListRevisionTags_preview_environments_versions(
 	orgName string,
 	envName string,
 	after *string,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentRevisionTagsResponse, error) {
 	if p.Interceptor != nil {
@@ -4273,7 +4273,7 @@ type InterceptorForListRevisionTags_preview_environments_versions2 struct {
 	EnvName      string
 	Version      string
 	After        *string
-	Count        *int
+	Count        *uint
 	ExtraHeaders []http.Header
 }
 
@@ -4283,7 +4283,7 @@ func (p *CloudClient) ListRevisionTags_preview_environments_versions2(
 	envName string,
 	version string,
 	after *string,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListEnvironmentRevisionTagsResponse, error) {
 	if p.Interceptor != nil {

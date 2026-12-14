@@ -15,7 +15,9 @@ public enum AppUpdateResult {
     // The update completed successfully.
     Succeeded("succeeded"),
     // The update has failed.
-    Failed("failed");
+    Failed("failed"),
+    // The update ended with only awaiting resources.
+    Awaiting("awaiting");
 
     private final String value;
 

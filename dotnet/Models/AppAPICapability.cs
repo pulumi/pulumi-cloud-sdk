@@ -87,5 +87,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [EnumMember(Value = "email-delivery")]
         EmailDelivery,
+
+        /// <summary>
+        /// Indicates that completing an update accepts the `awaiting` status.
+        /// </summary>
+        [EnumMember(Value = "update-status-awaiting")]
+        UpdateStatusAwaiting,
     }
 }

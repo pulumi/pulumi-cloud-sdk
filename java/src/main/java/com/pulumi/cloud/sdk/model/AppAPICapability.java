@@ -33,7 +33,9 @@ public enum AppAPICapability {
     // Indicates that the service supports stack update coherence windows.
     CoherenceWindows("coherence-windows"),
     // Indicates that the service can send email, such as organization invitations.
-    EmailDelivery("email-delivery");
+    EmailDelivery("email-delivery"),
+    // Indicates that completing an update accepts the `awaiting` status.
+    UpdateStatusAwaiting("update-status-awaiting");
 
     private final String value;
 

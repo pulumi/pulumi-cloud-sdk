@@ -45,5 +45,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [EnumMember(Value = "cancelled")]
         Cancelled,
+
+        /// <summary>
+        /// The update ended with only awaiting resources.
+        /// </summary>
+        [EnumMember(Value = "awaiting")]
+        Awaiting,
     }
 }

@@ -18,4 +18,5 @@ export enum AppUpdateResult {
     InProgress = "in-progress",
     Succeeded = "succeeded",
     Failed = "failed",
+    Awaiting = "awaiting",
 }

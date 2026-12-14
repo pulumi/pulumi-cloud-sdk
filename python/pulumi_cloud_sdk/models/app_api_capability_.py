@@ -23,6 +23,7 @@ class AppAPICapability(AutoEnumEncoder):
     StackOutputs = "stack-outputs"
     CoherenceWindows = "coherence-windows"
     EmailDelivery = "email-delivery"
+    UpdateStatusAwaiting = "update-status-awaiting"
 
     @staticmethod
     def keys() -> list['AppAPICapability']:
@@ -39,7 +40,8 @@ class AppAPICapability(AutoEnumEncoder):
             AppAPICapability.BeginUpdate,
             AppAPICapability.StackOutputs,
             AppAPICapability.CoherenceWindows,
-            AppAPICapability.EmailDelivery
+            AppAPICapability.EmailDelivery,
+            AppAPICapability.UpdateStatusAwaiting
         ]
 
     @staticmethod
@@ -57,7 +59,8 @@ class AppAPICapability(AutoEnumEncoder):
             AppAPICapability.BeginUpdate.value,
             AppAPICapability.StackOutputs.value,
             AppAPICapability.CoherenceWindows.value,
-            AppAPICapability.EmailDelivery.value
+            AppAPICapability.EmailDelivery.value,
+            AppAPICapability.UpdateStatusAwaiting.value
         ]
 
     @staticmethod

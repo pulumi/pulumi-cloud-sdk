@@ -20,4 +20,5 @@ export enum AppUpdateStatus {
     Failed = "failed",
     Succeeded = "succeeded",
     Cancelled = "cancelled",
+    Awaiting = "awaiting",
 }

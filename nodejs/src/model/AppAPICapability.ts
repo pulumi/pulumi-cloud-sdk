@@ -27,4 +27,5 @@ export enum AppAPICapability {
     StackOutputs = "stack-outputs",
     CoherenceWindows = "coherence-windows",
     EmailDelivery = "email-delivery",
+    UpdateStatusAwaiting = "update-status-awaiting",
 }

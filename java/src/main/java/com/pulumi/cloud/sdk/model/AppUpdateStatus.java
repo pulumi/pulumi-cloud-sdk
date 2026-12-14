@@ -19,7 +19,9 @@ public enum AppUpdateStatus {
     // StatusSucceeded is returned when the update has succeeded.
     Succeeded("succeeded"),
     // UpdateStatusCancelled indicates that an update completed due to cancellation.
-    Cancelled("cancelled");
+    Cancelled("cancelled"),
+    // The update ended with only awaiting resources.
+    Awaiting("awaiting");
 
     private final String value;
 

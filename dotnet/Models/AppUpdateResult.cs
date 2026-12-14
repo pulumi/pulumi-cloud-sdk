@@ -33,5 +33,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [EnumMember(Value = "failed")]
         Failed,
+
+        /// <summary>
+        /// The update ended with only awaiting resources.
+        /// </summary>
+        [EnumMember(Value = "awaiting")]
+        Awaiting,
     }
 }

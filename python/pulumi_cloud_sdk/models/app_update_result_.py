@@ -14,6 +14,7 @@ class AppUpdateResult(AutoEnumEncoder):
     InProgress = "in-progress"
     Succeeded = "succeeded"
     Failed = "failed"
+    Awaiting = "awaiting"
 
     @staticmethod
     def keys() -> list['AppUpdateResult']:
@@ -21,7 +22,8 @@ class AppUpdateResult(AutoEnumEncoder):
             AppUpdateResult.NotStarted,
             AppUpdateResult.InProgress,
             AppUpdateResult.Succeeded,
-            AppUpdateResult.Failed
+            AppUpdateResult.Failed,
+            AppUpdateResult.Awaiting
         ]
 
     @staticmethod
@@ -30,7 +32,8 @@ class AppUpdateResult(AutoEnumEncoder):
             AppUpdateResult.NotStarted.value,
             AppUpdateResult.InProgress.value,
             AppUpdateResult.Succeeded.value,
-            AppUpdateResult.Failed.value
+            AppUpdateResult.Failed.value,
+            AppUpdateResult.Awaiting.value
         ]
 
     @staticmethod

@@ -16,6 +16,7 @@ class AppUpdateStatus(AutoEnumEncoder):
     Failed = "failed"
     Succeeded = "succeeded"
     Cancelled = "cancelled"
+    Awaiting = "awaiting"
 
     @staticmethod
     def keys() -> list['AppUpdateStatus']:
@@ -25,7 +26,8 @@ class AppUpdateStatus(AutoEnumEncoder):
             AppUpdateStatus.Running,
             AppUpdateStatus.Failed,
             AppUpdateStatus.Succeeded,
-            AppUpdateStatus.Cancelled
+            AppUpdateStatus.Cancelled,
+            AppUpdateStatus.Awaiting
         ]
 
     @staticmethod
@@ -36,7 +38,8 @@ class AppUpdateStatus(AutoEnumEncoder):
             AppUpdateStatus.Running.value,
             AppUpdateStatus.Failed.value,
             AppUpdateStatus.Succeeded.value,
-            AppUpdateStatus.Cancelled.value
+            AppUpdateStatus.Cancelled.value,
+            AppUpdateStatus.Awaiting.value
         ]
 
     @staticmethod
