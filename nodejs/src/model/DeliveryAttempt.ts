@@ -14,6 +14,7 @@
 /* eslint-disable unused-imports/no-unused-imports */
 
 import type { AppUpdateKind } from "./AppUpdateKind";
+import type { DeliveryAttemptRunner } from "./DeliveryAttemptRunner";
 import type { DeliveryAttemptStatus } from "./DeliveryAttemptStatus";
 
 
@@ -23,6 +24,7 @@ export class DeliveryAttempt {
     updateId?: string;
     updateVersion?: number;
     updateKind?: AppUpdateKind;
+    runner?: DeliveryAttemptRunner;
     failureReason?: string;
     createdAt: Date;
     startedAt?: Date;
@@ -63,6 +65,11 @@ export class DeliveryAttempt {
     fixupFields() {
         if (this.number === undefined) {
             this.number = 0;
+        }
+        if (this.runner) {
+            // Lazy import - only evaluated when called
+            const { DeliveryAttemptRunner } = require("./DeliveryAttemptRunner");
+            DeliveryAttemptRunner.fixupPrototype(this.runner);
         }
         if (typeof this.createdAt === "string") {
             this.createdAt = new Date(this.createdAt);

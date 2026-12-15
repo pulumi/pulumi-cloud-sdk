@@ -395,6 +395,8 @@ from .delivery_approval_ import DeliveryApproval
 from .delivery_approval_list_ import DeliveryApprovalList
 from .delivery_approval_status_filter_ import DeliveryApprovalStatusFilter
 from .delivery_attempt_ import DeliveryAttempt
+from .delivery_attempt_hosting_ import DeliveryAttemptHosting
+from .delivery_attempt_runner_ import DeliveryAttemptRunner
 from .delivery_attempt_status_ import DeliveryAttemptStatus
 from .delivery_change_entry_ import DeliveryChangeEntry
 from .delivery_change_entry_kind_ import DeliveryChangeEntryKind

@@ -407,6 +407,8 @@ export * from "./DeliveryApproval";
 export * from "./DeliveryApprovalList";
 export * from "./DeliveryApprovalStatusFilter";
 export * from "./DeliveryAttempt";
+export * from "./DeliveryAttemptHosting";
+export * from "./DeliveryAttemptRunner";
 export * from "./DeliveryAttemptStatus";
 export * from "./DeliveryChangeEntry";
 export * from "./DeliveryChangeEntryKind";

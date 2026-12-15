@@ -21,6 +21,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
     :var update_id: str - declared
     :var update_version: int - declared
     :var update_kind: AppUpdateKind - declared
+    :var runner: DeliveryAttemptRunner - declared
     :var failure_reason: str - declared
     :var created_at: datetime - declared
     :var started_at: datetime - declared
@@ -32,6 +33,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
         'update_id': 'str',
         'update_version': 'int',
         'update_kind': 'AppUpdateKind',
+        'runner': 'DeliveryAttemptRunner',
         'failure_reason': 'str',
         'created_at': 'datetime',
         'started_at': 'datetime',
@@ -44,6 +46,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
         'update_id': 'updateId',
         'update_version': 'updateVersion',
         'update_kind': 'updateKind',
+        'runner': 'runner',
         'failure_reason': 'failureReason',
         'created_at': 'createdAt',
         'started_at': 'startedAt',
@@ -55,6 +58,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
     FIELDS_update_id = 'updateId'
     FIELDS_update_version = 'updateVersion'
     FIELDS_update_kind = 'updateKind'
+    FIELDS_runner = 'runner'
     FIELDS_failure_reason = 'failureReason'
     FIELDS_created_at = 'createdAt'
     FIELDS_started_at = 'startedAt'
@@ -65,6 +69,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
     _update_id: 'str'
     _update_version: 'int'
     _update_kind: 'AppUpdateKind'
+    _runner: 'DeliveryAttemptRunner'
     _failure_reason: 'str'
     _created_at: 'datetime'
     _started_at: 'datetime'
@@ -78,6 +83,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
         update_id: 'str' = None,
         update_version: 'int' = 0,
         update_kind: 'AppUpdateKind' = None,
+        runner: 'DeliveryAttemptRunner' = None,
         failure_reason: 'str' = None,
         started_at: 'datetime' = None,
         finished_at: 'datetime' = None,
@@ -89,6 +95,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
         self.update_id = update_id
         self.update_version = update_version
         self.update_kind = update_kind
+        self.runner = runner
         self.failure_reason = failure_reason
         self.created_at = created_at
         self.started_at = started_at
@@ -101,6 +108,7 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
             self._update_id = source._update_id
             self._update_version = source._update_version
             self._update_kind = source._update_kind
+            self._runner = source._runner
             self._failure_reason = source._failure_reason
             self._created_at = source._created_at
             self._started_at = source._started_at
@@ -151,6 +159,41 @@ class DeliveryAttempt(PulumiAutoModelEncoder):
     @update_kind.setter
     def update_kind(self, update_kind: 'AppUpdateKind'):
         self._update_kind = update_kind
+
+    @property
+    def runner(self) -> 'DeliveryAttemptRunner':
+        return self._runner
+
+    @runner.setter
+    def runner(self, runner: 'DeliveryAttemptRunner'):
+        self._runner = runner
+
+    @property
+    def runner__autoinit(self) -> 'DeliveryAttemptRunner':
+        """Return ``runner``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._runner``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``runner__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._runner is None:
+            self._runner = self.runner__safederef
+
+        return self._runner
+
+    @property
+    def runner__safederef(self) -> 'DeliveryAttemptRunner':
+        """Return ``runner``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``runner`` stays unset and each
+        call returns a new default. Use ``runner__autoinit`` to persist the default on
+        first access.
+        """
+        if self._runner is None:
+            from .. import models
+            return models.DeliveryAttemptRunner._new_empty()
+
+        return self._runner
 
     @property
     def failure_reason(self) -> 'str':

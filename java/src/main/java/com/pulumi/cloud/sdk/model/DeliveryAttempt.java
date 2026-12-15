@@ -26,6 +26,9 @@ public class DeliveryAttempt {
     // The kind of that update. Not set when no update is bound.
     public AppUpdateKind updateKind;
 
+    // The runner pool that took the job of the attempt, recorded when the pool takes the job. An attempt whose job failed before it started to run still has it. Not set until a pool takes the job, and for attempts that were made before Delivery recorded it.
+    public DeliveryAttemptRunner runner;
+
     // Why the attempt failed.
     public String failureReason;
 
