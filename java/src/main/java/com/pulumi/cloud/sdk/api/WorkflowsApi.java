@@ -65,6 +65,22 @@ public final class WorkflowsApi {
         return this.client.call($request, new TypeReference<AgentPoolDetail>() {});
     }
 
+    public ListAgentPoolStacksResponse listAgentPoolStacks(String orgName, String poolId, String continuationToken, Long count) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listAgentPoolStacks");
+        }
+        if (poolId == null) {
+            throw new IllegalArgumentException("Missing required parameter 'poolId' when calling listAgentPoolStacks");
+        }
+        ApiRequest $request = new ApiRequest("GET", "/api/orgs/{orgName}/agent-pools/{poolId}/stacks");
+        $request.pathParam("orgName", orgName);
+        $request.pathParam("poolId", poolId);
+        $request.queryParam("continuationToken", continuationToken);
+        $request.queryParam("count", count);
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<ListAgentPoolStacksResponse>() {});
+    }
+
     public ListAgentPoolsResponse listOrgAgentPool(String orgName) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listOrgAgentPool");

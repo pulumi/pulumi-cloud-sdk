@@ -177,6 +177,71 @@ func (p *CloudClient) GetAgentPool(
 	return &result, nil
 }
 
+type InterceptorForListAgentPoolStacks struct {
+	OrgName           string
+	PoolId            string
+	ContinuationToken *string
+	Count             *uint
+	ExtraHeaders      []http.Header
+}
+
+func (p *CloudClient) ListAgentPoolStacks(
+	ctx context.Context,
+	orgName string,
+	poolId string,
+	continuationToken *string,
+	count *uint,
+	extraHeaders ...http.Header,
+) (*apitype.ListAgentPoolStacksResponse, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForListAgentPoolStacks{
+			OrgName:           orgName,
+			PoolId:            poolId,
+			ContinuationToken: continuationToken,
+			Count:             count,
+			ExtraHeaders:      extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.ListAgentPoolStacksResponse)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for ListAgentPoolStacks: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequest(
+		ctx,
+		"GET",
+		"/api/orgs/{orgName}/agent-pools/{poolId}/stacks",
+		map[string]any{
+			"orgName": orgName,
+			"poolId":  poolId,
+		},
+		map[string]any{
+			"continuationToken": continuationToken,
+			"count":             count,
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.ListAgentPoolStacksResponse
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 type InterceptorForListOrgAgentPool struct {
 	OrgName      string
 	ExtraHeaders []http.Header

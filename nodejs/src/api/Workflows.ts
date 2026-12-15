@@ -18,6 +18,7 @@ import { ApiClient, ApiRequest, ServerSentEventsStream, ResponseWithHeaders } fr
 import { AgentPoolDetail } from "../model/AgentPoolDetail";
 import { CreateAccessTokenResponse } from "../model/CreateAccessTokenResponse";
 import { CreateOrgAgentPoolRequest } from "../model/CreateOrgAgentPoolRequest";
+import { ListAgentPoolStacksResponse } from "../model/ListAgentPoolStacksResponse";
 import { ListAgentPoolsResponse } from "../model/ListAgentPoolsResponse";
 import { PatchOrgAgentPoolResponse } from "../model/PatchOrgAgentPoolResponse";
 
@@ -156,6 +157,58 @@ export class Workflows {
         return this.client.callWithOptions<AgentPoolDetail>(__path, __requestOptions, (__res0) => {
             if (__res0) {
                 AgentPoolDetail.fixupPrototype(__res0);
+            }
+        });
+    }
+
+    public ListAgentPoolStacks__generateUrl(
+        orgName: string,
+        poolId: string,
+    ): string {
+        let url = this.basePath + "orgs/{orgName}/agent-pools/{poolId}/stacks";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        url = url.replace("{poolId}", encodeURIComponent(String(poolId)));
+        return url;
+    }
+
+    public ListAgentPoolStacks(
+        params: {
+            orgName: string,
+            poolId: string,
+            continuationToken?: string,
+            count?: number,
+        },
+    ): Promise<ListAgentPoolStacksResponse> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling ListAgentPoolStacks.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling ListAgentPoolStacks.");
+        }
+
+        // verify required parameter 'poolId' is not null or undefined
+        if (params.poolId === null || params.poolId === undefined) {
+            throw new Error("Required parameter poolId was null or undefined when calling ListAgentPoolStacks.");
+        }
+
+        const __path = this.ListAgentPoolStacks__generateUrl(params.orgName, params.poolId);
+
+        let __requestOptions = new ApiRequest();
+
+        if (params.continuationToken !== undefined) {
+            __requestOptions.setQueryParam("continuationToken", params.continuationToken);
+        }
+        if (params.count !== undefined) {
+            __requestOptions.setQueryParam("count", params.count);
+        }
+        __requestOptions.setProduce("application/json");
+        __requestOptions.method = "GET";
+
+        return this.client.callWithOptions<ListAgentPoolStacksResponse>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                ListAgentPoolStacksResponse.fixupPrototype(__res0);
             }
         });
     }

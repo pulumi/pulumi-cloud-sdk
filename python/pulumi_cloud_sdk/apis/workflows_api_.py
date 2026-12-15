@@ -176,6 +176,63 @@ class WorkflowsApi(object):
             _request_timeout=_request_timeout,
             collection_formats=collection_formats)
 
+    def list_agent_pool_stacks(
+        self,
+        org_name: 'str',
+        pool_id: 'str',
+        continuation_token: 'str' = None,
+        count: 'int' = None,
+        _request_timeout: int = None,
+    ) -> 'ListAgentPoolStacksResponse':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `list_agent_pool_stacks`")
+        # verify the required parameter 'pool_id' is set
+        if pool_id is None:
+            raise ValueError("Missing the required parameter `pool_id` when calling `list_agent_pool_stacks`")
+
+        collection_formats = {}
+        resource_path = '/api/orgs/{orgName}/agent-pools/{poolId}/stacks'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+        if pool_id is not None:
+            path_params['poolId'] = pool_id
+
+        query_params = {}
+        if continuation_token is not None:
+            query_params['continuationToken'] = continuation_token
+        if count is not None:
+            query_params['count'] = count
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='ListAgentPoolStacksResponse',
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
     def list_org_agent_pool(
         self,
         org_name: 'str',

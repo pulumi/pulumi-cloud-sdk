@@ -92,7 +92,7 @@ public class OrganizationFeatures {
     // Whether restoring deleted environments is enabled.
     public boolean environmentsRestoreEnabled;
 
-    // Whether the Pangea accounts scan page is enabled.
+    // Deprecated. True unless the organization is a single-user organization.
     public boolean pangeaAccountsScanPageEnabled;
 
     // Whether custom RBAC roles are enabled.
@@ -134,7 +134,7 @@ public class OrganizationFeatures {
     // Whether the GCP OAuth client for ESC onboarding is enabled.
     public boolean escOnboardingGcpOAuthClientEnabled;
 
-    // Whether policy management v2 is enabled.
+    // Deprecated. Always true.
     public boolean policyManagementV2Enabled;
 
     // Whether policy issue management is enabled.

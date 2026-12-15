@@ -1028,7 +1028,7 @@ func (p *CloudClient) HeadAccount(
 type InterceptorForListAccounts struct {
 	OrgName           string
 	ContinuationToken *string
-	Count             *int
+	Count             *uint
 	Parent            *string
 	RoleID            *string
 	ExtraHeaders      []http.Header
@@ -1038,7 +1038,7 @@ func (p *CloudClient) ListAccounts(
 	ctx context.Context,
 	orgName string,
 	continuationToken *string,
-	count *int,
+	count *uint,
 	parent *string,
 	roleID *string,
 	extraHeaders ...http.Header,
@@ -1341,7 +1341,7 @@ type InterceptorForListResourceVersionEdges struct {
 	AccountName       string
 	ResourceTypeAndId string
 	ContinuationToken *string
-	Count             *int
+	Count             *uint
 	ExtraHeaders      []http.Header
 }
 
@@ -1351,7 +1351,7 @@ func (p *CloudClient) ListResourceVersionEdges(
 	accountName string,
 	resourceTypeAndId string,
 	continuationToken *string,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListInsightsResourceVersionEdgesResponse, error) {
 	if p.Interceptor != nil {
@@ -1411,7 +1411,7 @@ type InterceptorForListResourceVersionEdges_versions struct {
 	ResourceTypeAndId string
 	ResourceVersion   int
 	ContinuationToken *string
-	Count             *int
+	Count             *uint
 	ExtraHeaders      []http.Header
 }
 
@@ -1422,7 +1422,7 @@ func (p *CloudClient) ListResourceVersionEdges_versions(
 	resourceTypeAndId string,
 	resourceVersion int,
 	continuationToken *string,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListInsightsResourceVersionEdgesResponse, error) {
 	if p.Interceptor != nil {
@@ -1483,7 +1483,7 @@ type InterceptorForListResourceVersions struct {
 	AccountName       string
 	ResourceTypeAndId string
 	ContinuationToken *string
-	Count             *int
+	Count             *uint
 	ExtraHeaders      []http.Header
 }
 
@@ -1493,7 +1493,7 @@ func (p *CloudClient) ListResourceVersions(
 	accountName string,
 	resourceTypeAndId string,
 	continuationToken *string,
-	count *int,
+	count *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListInsightsResourceVersionsResponse, error) {
 	if p.Interceptor != nil {
@@ -1611,7 +1611,7 @@ type InterceptorForListScanStatus struct {
 	OrgName           string
 	AccountName       string
 	ContinuationToken *string
-	PageSize          *int
+	PageSize          *uint
 	ExtraHeaders      []http.Header
 }
 
@@ -1620,7 +1620,7 @@ func (p *CloudClient) ListScanStatus(
 	orgName string,
 	accountName string,
 	continuationToken *string,
-	pageSize *int,
+	pageSize *uint,
 	extraHeaders ...http.Header,
 ) (*apitype.ListScanStatusResponse, error) {
 	if p.Interceptor != nil {

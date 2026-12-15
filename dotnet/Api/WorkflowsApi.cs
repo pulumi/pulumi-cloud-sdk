@@ -59,6 +59,22 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<AgentPoolDetail>(request);
         }
 
+        public ListAgentPoolStacksResponse ListAgentPoolStacks(string orgName, string poolId, string continuationToken, long? count) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling ListAgentPoolStacks");
+            }
+            if (poolId == null) {
+                throw new ArgumentNullException(nameof(poolId), "Missing required parameter 'poolId' when calling ListAgentPoolStacks");
+            }
+            var request = new ApiRequest("GET", "/api/orgs/{orgName}/agent-pools/{poolId}/stacks");
+            request.PathParam("orgName", orgName);
+            request.PathParam("poolId", poolId);
+            request.QueryParam("continuationToken", continuationToken);
+            request.QueryParam("count", count);
+            request.Produces("application/json");
+            return this.client.Call<ListAgentPoolStacksResponse>(request);
+        }
+
         public ListAgentPoolsResponse ListOrgAgentPool(string orgName) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling ListOrgAgentPool");

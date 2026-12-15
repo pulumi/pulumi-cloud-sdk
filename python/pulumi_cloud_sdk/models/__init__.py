@@ -66,6 +66,7 @@ from .agent_entity_stack_ import AgentEntityStack
 from .agent_integration_response_ import AgentIntegrationResponse
 from .agent_pool_ import AgentPool
 from .agent_pool_detail_ import AgentPoolDetail
+from .agent_pool_stack_ import AgentPoolStack
 from .agent_respond_to_task_request_ import AgentRespondToTaskRequest
 from .agent_signup_challenge_ import AgentSignupChallenge
 from .agent_signup_request_ import AgentSignupRequest
@@ -682,6 +683,7 @@ from .list_agent_automations_v2_response_ import ListAgentAutomationsV2Response
 from .list_agent_cli_integrations_response_ import ListAgentCLIIntegrationsResponse
 from .list_agent_definitions_response_ import ListAgentDefinitionsResponse
 from .list_agent_integrations_response_ import ListAgentIntegrationsResponse
+from .list_agent_pool_stacks_response_ import ListAgentPoolStacksResponse
 from .list_agent_pools_response_ import ListAgentPoolsResponse
 from .list_agent_task_events_response_ import ListAgentTaskEventsResponse
 from .list_agent_tasks_response_ import ListAgentTasksResponse

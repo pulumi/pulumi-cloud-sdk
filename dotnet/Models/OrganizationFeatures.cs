@@ -173,7 +173,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public bool EnvironmentsRestoreEnabled { get; set; }
 
         /// <summary>
-        /// Whether the Pangea accounts scan page is enabled.
+        /// Deprecated. True unless the organization is a single-user organization.
         /// </summary>
         [JsonProperty("pangeaAccountsScanPageEnabled")]
         public bool PangeaAccountsScanPageEnabled { get; set; }
@@ -257,7 +257,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public bool EscOnboardingGcpOAuthClientEnabled { get; set; }
 
         /// <summary>
-        /// Whether policy management v2 is enabled.
+        /// Deprecated. Always true.
         /// </summary>
         [JsonProperty("policyManagementV2Enabled")]
         public bool PolicyManagementV2Enabled { get; set; }

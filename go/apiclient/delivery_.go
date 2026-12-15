@@ -463,7 +463,7 @@ func (p *CloudClient) GetDeliveryRunDetail(
 type InterceptorForListDeliveryApprovals struct {
 	OrgName           string
 	ContinuationToken *string
-	MaxResults        *int
+	MaxResults        *uint
 	Project           *string
 	Stack             *string
 	Status            *apitype.DeliveryApprovalStatusFilter
@@ -474,7 +474,7 @@ func (p *CloudClient) ListDeliveryApprovals(
 	ctx context.Context,
 	orgName string,
 	continuationToken *string,
-	maxResults *int,
+	maxResults *uint,
 	project *string,
 	stack *string,
 	status *apitype.DeliveryApprovalStatusFilter,
@@ -537,7 +537,7 @@ type InterceptorForListDeliveryPrograms struct {
 	OrgName           string
 	ContinuationToken *string
 	Kind              *apitype.DeliveryProgramKind
-	MaxResults        *int
+	MaxResults        *uint
 	Query             *string
 	Status            *apitype.DeliveryRunStatus
 	WaitKind          *apitype.DeliveryWaitKindFilter
@@ -549,7 +549,7 @@ func (p *CloudClient) ListDeliveryPrograms(
 	orgName string,
 	continuationToken *string,
 	kind *apitype.DeliveryProgramKind,
-	maxResults *int,
+	maxResults *uint,
 	query *string,
 	status *apitype.DeliveryRunStatus,
 	waitKind *apitype.DeliveryWaitKindFilter,
@@ -615,7 +615,7 @@ type InterceptorForListDeliveryReleases struct {
 	ProjectName       string
 	StackName         string
 	ContinuationToken *string
-	MaxResults        *int
+	MaxResults        *uint
 	Ready             *bool
 	RollbackStage     *string
 	ExtraHeaders      []http.Header
@@ -627,7 +627,7 @@ func (p *CloudClient) ListDeliveryReleases(
 	projectName string,
 	stackName string,
 	continuationToken *string,
-	maxResults *int,
+	maxResults *uint,
 	ready *bool,
 	rollbackStage *string,
 	extraHeaders ...http.Header,
@@ -692,7 +692,7 @@ type InterceptorForListDeliveryRuns struct {
 	ProjectName       string
 	StackName         string
 	ContinuationToken *string
-	MaxResults        *int
+	MaxResults        *uint
 	Queued            *bool
 	Release           *int
 	Stage             *string
@@ -706,7 +706,7 @@ func (p *CloudClient) ListDeliveryRuns(
 	projectName string,
 	stackName string,
 	continuationToken *string,
-	maxResults *int,
+	maxResults *uint,
 	queued *bool,
 	release *int,
 	stage *string,
