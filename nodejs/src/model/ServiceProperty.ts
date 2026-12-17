@@ -17,7 +17,9 @@ import type { ServicePropertyType } from "./ServicePropertyType";
 
 
 export class ServiceProperty {
+    /** Constraints: maxLength 80 */
     key: string;
+    /** Constraints: maxLength 2048 */
     value: string;
     type: ServicePropertyType;
     order: number;

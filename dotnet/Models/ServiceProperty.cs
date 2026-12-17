@@ -13,12 +13,14 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// <summary>
         /// the name of the property
         /// </summary>
+        /// <remarks>Constraints: maxLength 80</remarks>
         [JsonProperty("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// the value of the property
         /// </summary>
+        /// <remarks>Constraints: maxLength 2048</remarks>
         [JsonProperty("value")]
         public string Value { get; set; }
 

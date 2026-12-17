@@ -23,7 +23,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string Label { get; set; }
 
         /// <summary>
-        /// Input type: 'text', 'secret', or 'textarea'.
+        /// Input type: 'text', 'secret', 'textarea', or 'select'.
         /// </summary>
         [JsonProperty("type")]
         public string Type { get; set; }
@@ -45,5 +45,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("helpText")]
         public string HelpText { get; set; }
+
+        /// <summary>
+        /// The choices of a 'select' field. Empty for other field types.
+        /// </summary>
+        [JsonProperty("options")]
+        public System.Collections.Generic.List<CredentialFieldOption> Options { get; set; }
     }
 }

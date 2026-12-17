@@ -794,8 +794,11 @@ export class AI_Agents {
             archived?: boolean,
             continuationToken?: string,
             pageSize?: number,
+            query?: string,
             sortBy?: AgentTaskSortField,
             sortDirection?: AgentTaskSortDirection,
+            status?: AgentTaskStatus,
+            waitingOn?: boolean,
         },
     ): Promise<ListAgentTasksResponse> {
         if (params === undefined) {
@@ -825,11 +828,20 @@ export class AI_Agents {
         if (params.pageSize !== undefined) {
             __requestOptions.setQueryParam("pageSize", params.pageSize);
         }
+        if (params.query !== undefined) {
+            __requestOptions.setQueryParam("query", params.query);
+        }
         if (params.sortBy !== undefined) {
             __requestOptions.setQueryParam("sortBy", params.sortBy);
         }
         if (params.sortDirection !== undefined) {
             __requestOptions.setQueryParam("sortDirection", params.sortDirection);
+        }
+        if (params.status !== undefined) {
+            __requestOptions.setQueryParam("status", params.status);
+        }
+        if (params.waitingOn !== undefined) {
+            __requestOptions.setQueryParam("waitingOn", params.waitingOn);
         }
         __requestOptions.setProduce("application/json");
         __requestOptions.method = "GET";
@@ -895,6 +907,7 @@ export class AI_Agents {
             sortDirection?: AgentTaskSortDirection,
             status?: AgentTaskStatus,
             taskType?: AgentTaskType,
+            waitingOn?: boolean,
         },
     ): Promise<ListAgentTasksResponse> {
         if (params === undefined) {
@@ -942,6 +955,9 @@ export class AI_Agents {
         }
         if (params.taskType !== undefined) {
             __requestOptions.setQueryParam("taskType", params.taskType);
+        }
+        if (params.waitingOn !== undefined) {
+            __requestOptions.setQueryParam("waitingOn", params.waitingOn);
         }
         __requestOptions.setProduce("application/json");
         __requestOptions.method = "GET";

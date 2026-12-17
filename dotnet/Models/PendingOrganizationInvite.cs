@@ -11,7 +11,7 @@ using Newtonsoft.Json.Linq;
 namespace Pulumi.Cloud.Sdk.Models {
     public class PendingOrganizationInvite {
         /// <summary>
-        /// ID is the internal ID of the invite. Used to refer to this invite later to accept/cancel.
+        /// ID is the internal ID of the invite. Used to refer to this invite later to accept/cancel. Empty when the caller cannot create invites.
         /// </summary>
         [JsonProperty("id")]
         public string ID { get; set; }
@@ -41,7 +41,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public long SentAt { get; set; }
 
         /// <summary>
-        /// AcceptInviteURL is the url where a user would go to accept an invite to an organization.
+        /// AcceptInviteURL is the url where a user would go to accept an invite to an organization. Empty when the caller cannot create invites.
         /// </summary>
         [JsonProperty("acceptInviteUrl")]
         public string AcceptInviteUrl { get; set; }

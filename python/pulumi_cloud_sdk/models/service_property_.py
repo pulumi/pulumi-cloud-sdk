@@ -66,6 +66,7 @@ class ServiceProperty(PulumiAutoModelEncoder):
             self._type = source._type
             self._order = source._order
 
+    # Constraints: maxLength 80
     @property
     def key(self) -> 'str':
         return self._key
@@ -77,6 +78,7 @@ class ServiceProperty(PulumiAutoModelEncoder):
 
         self._key = key
 
+    # Constraints: maxLength 2048
     @property
     def value(self) -> 'str':
         return self._value

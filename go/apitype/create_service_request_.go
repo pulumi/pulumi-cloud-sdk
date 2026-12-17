@@ -14,7 +14,8 @@ type CreateServiceRequest struct {
 	// The name of the service. Between 1 and 80 characters.
 	// Constraints: minLength 1, maxLength 80
 	Name string `json:"name" yaml:"name"`
-	// an optional description of the service
+	// an optional description of the service, at most 255 bytes in UTF-8
+	// Constraints: maxLength 255
 	Description string `json:"description" yaml:"description"`
 	// an optional list of items to add during service creation
 	Items []*AddServiceItem `json:"items" yaml:"items"`

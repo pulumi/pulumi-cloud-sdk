@@ -21,7 +21,8 @@ public class CreateServiceRequest {
     // Constraints: minLength 1, maxLength 80
     public String name;
 
-    // an optional description of the service
+    // an optional description of the service, at most 255 bytes in UTF-8
+    // Constraints: maxLength 255
     public String description;
 
     // an optional list of items to add during service creation

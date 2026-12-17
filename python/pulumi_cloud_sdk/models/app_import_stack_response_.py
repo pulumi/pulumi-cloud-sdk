@@ -17,30 +17,38 @@ from . import *
 class AppImportStackResponse(PulumiAutoModelEncoder):
     """
     :var update_id: str - declared
+    :var warnings: list[str] - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'update_id': 'str',
+        'warnings': 'list[str]',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
         'update_id': 'updateId',
+        'warnings': 'warnings',
     }
 
     FIELDS_update_id = 'updateId'
+    FIELDS_warnings = 'warnings'
 
     _update_id: 'str'
+    _warnings: 'list[str]'
 
     def __init__(
         self,
         update_id: 'str',
+        warnings: 'list[str]' = None,
     ) -> None:
         super().__init__()
 
         self.update_id = update_id
+        self.warnings = warnings
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, AppImportStackResponse):
             self._update_id = source._update_id
+            self._warnings = source._warnings
 
     @property
     def update_id(self) -> 'str':
@@ -52,6 +60,40 @@ class AppImportStackResponse(PulumiAutoModelEncoder):
             raise ValueError("Invalid value for `update_id`, must not be `None`")
 
         self._update_id = update_id
+
+    @property
+    def warnings(self) -> 'list[str]':
+        return self._warnings
+
+    @warnings.setter
+    def warnings(self, warnings: 'list[str]'):
+        self._warnings = warnings
+
+    @property
+    def warnings__autoinit(self) -> 'list[str]':
+        """Return ``warnings``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._warnings``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``warnings__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._warnings is None:
+            self._warnings = self.warnings__safederef
+
+        return self._warnings
+
+    @property
+    def warnings__safederef(self) -> 'list[str]':
+        """Return ``warnings``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``warnings`` stays unset and each
+        call returns a new default. Use ``warnings__autoinit`` to persist the default on
+        first access.
+        """
+        if self._warnings is None:
+            return []
+
+        return self._warnings
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, AppImportStackResponse):

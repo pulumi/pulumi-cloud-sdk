@@ -22,6 +22,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
     :var required: bool - declared
     :var placeholder: str - declared
     :var help_text: str - declared
+    :var options: list[CredentialFieldOption] - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'key': 'str',
@@ -30,6 +31,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
         'required': 'bool',
         'placeholder': 'str',
         'help_text': 'str',
+        'options': 'list[CredentialFieldOption]',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
@@ -39,6 +41,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
         'required': 'required',
         'placeholder': 'placeholder',
         'help_text': 'helpText',
+        'options': 'options',
     }
 
     FIELDS_key = 'key'
@@ -47,6 +50,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
     FIELDS_required = 'required'
     FIELDS_placeholder = 'placeholder'
     FIELDS_help_text = 'helpText'
+    FIELDS_options = 'options'
 
     _key: 'str'
     _label: 'str'
@@ -54,6 +58,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
     _required: 'bool'
     _placeholder: 'str'
     _help_text: 'str'
+    _options: 'list[CredentialFieldOption]'
 
     def __init__(
         self,
@@ -63,6 +68,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
         required: 'bool',
         placeholder: 'str' = None,
         help_text: 'str' = None,
+        options: 'list[CredentialFieldOption]' = None,
     ) -> None:
         super().__init__()
 
@@ -72,6 +78,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
         self.required = required
         self.placeholder = placeholder
         self.help_text = help_text
+        self.options = options
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, CredentialFieldResponse):
@@ -81,6 +88,7 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
             self._required = source._required
             self._placeholder = source._placeholder
             self._help_text = source._help_text
+            self._options = source._options
 
     @property
     def key(self) -> 'str':
@@ -141,6 +149,40 @@ class CredentialFieldResponse(PulumiAutoModelEncoder):
     @help_text.setter
     def help_text(self, help_text: 'str'):
         self._help_text = help_text
+
+    @property
+    def options(self) -> 'list[CredentialFieldOption]':
+        return self._options
+
+    @options.setter
+    def options(self, options: 'list[CredentialFieldOption]'):
+        self._options = options
+
+    @property
+    def options__autoinit(self) -> 'list[CredentialFieldOption]':
+        """Return ``options``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._options``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``options__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._options is None:
+            self._options = self.options__safederef
+
+        return self._options
+
+    @property
+    def options__safederef(self) -> 'list[CredentialFieldOption]':
+        """Return ``options``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``options`` stays unset and each
+        call returns a new default. Use ``options__autoinit`` to persist the default on
+        first access.
+        """
+        if self._options is None:
+            return []
+
+        return self._options
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, CredentialFieldResponse):

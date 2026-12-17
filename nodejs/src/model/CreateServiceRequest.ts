@@ -23,6 +23,7 @@ export class CreateServiceRequest {
     ownerName: string;
     /** Constraints: minLength 1, maxLength 80 */
     name: string;
+    /** Constraints: maxLength 255 */
     description: string;
     items: AddServiceItem[];
     properties: ServiceProperty[];

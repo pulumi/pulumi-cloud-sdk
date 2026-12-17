@@ -12,6 +12,7 @@ from .._support import AutoEnumEncoder
 class DeliveryMemberType(AutoEnumEncoder):
     Job = "job"
     Stacks = "stacks"
+    TerraformWorkspace = "terraform_workspace"
     Artifact = "artifact"
     Agent = "agent"
 
@@ -20,6 +21,7 @@ class DeliveryMemberType(AutoEnumEncoder):
         return [
             DeliveryMemberType.Job,
             DeliveryMemberType.Stacks,
+            DeliveryMemberType.TerraformWorkspace,
             DeliveryMemberType.Artifact,
             DeliveryMemberType.Agent
         ]
@@ -29,6 +31,7 @@ class DeliveryMemberType(AutoEnumEncoder):
         return [
             DeliveryMemberType.Job.value,
             DeliveryMemberType.Stacks.value,
+            DeliveryMemberType.TerraformWorkspace.value,
             DeliveryMemberType.Artifact.value,
             DeliveryMemberType.Agent.value
         ]

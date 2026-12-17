@@ -14,7 +14,7 @@
 /* eslint-disable unused-imports/no-unused-imports */
 
 export class CreateCoherenceWindowSubgroupRequest {
-    /** Constraints: minimum 1 */
+    /** Constraints: minimum 1, maximum 65535 */
     size: number;
 
     getFixupPrototypeFunction() {

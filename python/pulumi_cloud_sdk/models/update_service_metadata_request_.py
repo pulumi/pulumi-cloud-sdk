@@ -67,6 +67,7 @@ class UpdateServiceMetadataRequest(PulumiAutoModelEncoder):
     def name(self, name: 'str'):
         self._name = name
 
+    # Constraints: maxLength 255
     @property
     def description(self) -> 'str':
         return self._description

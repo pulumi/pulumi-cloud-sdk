@@ -12,6 +12,8 @@ public enum DeliveryMemberType {
     Job("job"),
     // A group of stacks.
     Stacks("stacks"),
+    // A Terraform workspace.
+    TerraformWorkspace("terraform_workspace"),
     // An artifact.
     Artifact("artifact"),
     // A structured Neo agent invocation.

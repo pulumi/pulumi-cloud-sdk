@@ -15,9 +15,10 @@ public class UpdateServiceMetadataRequest {
     // Constraints: minLength 1, maxLength 80
     public String name;
 
-    // an optional description of the service
+    // an optional description of the service, at most 255 bytes in UTF-8
+    // Constraints: maxLength 255
     public String description;
 
-    // an optional list of properties to set on the service
+    // The properties of the service, replacing the existing ones. Omit it to keep them, or send an empty list to remove them.
     public List<ServiceProperty> properties;
 }

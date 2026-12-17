@@ -141,7 +141,7 @@ class AppPolicy(PulumiAutoModelEncoder):
 
         self._name = name
 
-    # Constraints: minLength 1, maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
+    # Constraints: maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
     @property
     def id(self) -> 'str':
         return self._id

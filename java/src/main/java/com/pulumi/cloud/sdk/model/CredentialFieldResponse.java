@@ -17,7 +17,7 @@ public class CredentialFieldResponse {
     // Human-readable label for the input field.
     public String label;
 
-    // Input type: 'text', 'secret', or 'textarea'.
+    // Input type: 'text', 'secret', 'textarea', or 'select'.
     @JsonProperty("type")
     public String type_;
 
@@ -29,4 +29,7 @@ public class CredentialFieldResponse {
 
     // Guidance text shown below the input to help the user.
     public String helpText;
+
+    // The choices of a 'select' field. Empty for other field types.
+    public List<CredentialFieldOption> options;
 }

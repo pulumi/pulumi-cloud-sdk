@@ -26,7 +26,7 @@ class Webhook(PulumiAutoModelEncoder):
     :var secret: str - declared
     :var active: bool - declared
     :var format: str - declared
-    :var filters: list[str] - declared
+    :var filters: list[WebhookFilter] - declared
     :var groups: list[str] - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
@@ -40,7 +40,7 @@ class Webhook(PulumiAutoModelEncoder):
         'secret': 'str',
         'active': 'bool',
         'format': 'str',
-        'filters': 'list[str]',
+        'filters': 'list[WebhookFilter]',
         'groups': 'list[str]',
     }
 
@@ -82,7 +82,7 @@ class Webhook(PulumiAutoModelEncoder):
     _secret: 'str'
     _active: 'bool'
     _format: 'str'
-    _filters: 'list[str]'
+    _filters: 'list[WebhookFilter]'
     _groups: 'list[str]'
 
     def __init__(
@@ -97,7 +97,7 @@ class Webhook(PulumiAutoModelEncoder):
         name: 'str' = None,
         secret: 'str' = None,
         format: 'str' = None,
-        filters: 'list[str]' = None,
+        filters: 'list[WebhookFilter]' = None,
         groups: 'list[str]' = None,
     ) -> None:
         super().__init__()
@@ -224,15 +224,15 @@ class Webhook(PulumiAutoModelEncoder):
         self._format = format
 
     @property
-    def filters(self) -> 'list[str]':
+    def filters(self) -> 'list[WebhookFilter]':
         return self._filters
 
     @filters.setter
-    def filters(self, filters: 'list[str]'):
+    def filters(self, filters: 'list[WebhookFilter]'):
         self._filters = filters
 
     @property
-    def filters__autoinit(self) -> 'list[str]':
+    def filters__autoinit(self) -> 'list[WebhookFilter]':
         """Return ``filters``, creating and storing an empty default when it is unset.
 
         Side effect: the created default is written back to ``self._filters``, so it
@@ -245,7 +245,7 @@ class Webhook(PulumiAutoModelEncoder):
         return self._filters
 
     @property
-    def filters__safederef(self) -> 'list[str]':
+    def filters__safederef(self) -> 'list[WebhookFilter]':
         """Return ``filters``, or a freshly built empty default when it is unset.
 
         No side effect: the default is not stored, so ``filters`` stays unset and each

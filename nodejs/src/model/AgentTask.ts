@@ -20,6 +20,7 @@ import type { AgentTaskRuntimePhase } from "./AgentTaskRuntimePhase";
 import type { AgentTaskSource } from "./AgentTaskSource";
 import type { AgentTaskStatus } from "./AgentTaskStatus";
 import type { AgentTaskType } from "./AgentTaskType";
+import type { AgentTaskWaitingOn } from "./AgentTaskWaitingOn";
 import type { NeoApprovalMode } from "./NeoApprovalMode";
 import type { NeoPermissionMode } from "./NeoPermissionMode";
 import type { ToolExecutionMode } from "./ToolExecutionMode";
@@ -54,6 +55,7 @@ export class AgentTask {
     sourceAutomationID?: string;
     agentDefinitionId?: string;
     pendingInputCount?: number;
+    waitingOn?: AgentTaskWaitingOn;
     source?: AgentTaskSource;
     vcsProvider?: VCSProvider;
     modelProvider?: string;
@@ -119,6 +121,11 @@ export class AgentTask {
         }
         if (this.tokensUsed === undefined) {
             this.tokensUsed = 0;
+        }
+        if (this.waitingOn) {
+            // Lazy import - only evaluated when called
+            const { AgentTaskWaitingOn } = require("./AgentTaskWaitingOn");
+            AgentTaskWaitingOn.fixupPrototype(this.waitingOn);
         }
         if (typeof this.archivedAt === "string") {
             this.archivedAt = new Date(this.archivedAt);

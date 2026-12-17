@@ -89,6 +89,9 @@ public class AgentTask {
     // The number of pending inputs waiting behind this task. Present for tasks that can receive asynchronous inputs.
     public int pendingInputCount;
 
+    // Set while the task is waiting on a person rather than on the agent, saying what for. Null when nothing is asked of anybody. Today the one kind is an unanswered approval request; clients wanting "does this task need me" should test for the object, not for a kind. Distinct from pendingInputCount, which counts inputs waiting to reach the runtime.
+    public AgentTaskWaitingOn waitingOn;
+
     // The origin that triggered this task. Valid values: 'console', 'cli', 'slack', 'schedule', 'api', 'github', 'code-review'.
     public AgentTaskSource source;
 

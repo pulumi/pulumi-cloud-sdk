@@ -15,6 +15,7 @@
 
 export class AppImportStackResponse {
     updateId: string;
+    warnings?: string[];
 
     getFixupPrototypeFunction() {
         return AppImportStackResponse.fixupPrototype;

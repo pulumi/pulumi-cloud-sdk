@@ -13,6 +13,9 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { CredentialFieldOption } from "./CredentialFieldOption";
+
+
 export class CredentialFieldResponse {
     key: string;
     label: string;
@@ -20,6 +23,7 @@ export class CredentialFieldResponse {
     required: boolean;
     placeholder?: string;
     helpText?: string;
+    options?: CredentialFieldOption[];
 
     getFixupPrototypeFunction() {
         return CredentialFieldResponse.fixupPrototype;
@@ -54,6 +58,15 @@ export class CredentialFieldResponse {
     }
 
     fixupFields() {
-        // Nothing to do.
+        if (this.options) {
+            for (let i0 = 0; i0 < this.options.length; i0++) {
+                let val0 = this.options[i0];
+                if (val0) {
+                    // Lazy import - only evaluated when called
+                    const { CredentialFieldOption } = require("./CredentialFieldOption");
+                    CredentialFieldOption.fixupPrototype(val0);
+                }
+            }
+        }
     }
 }

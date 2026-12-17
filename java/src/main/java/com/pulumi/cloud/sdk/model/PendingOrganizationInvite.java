@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class PendingOrganizationInvite {
-    // ID is the internal ID of the invite. Used to refer to this invite later to accept/cancel.
+    // ID is the internal ID of the invite. Used to refer to this invite later to accept/cancel. Empty when the caller cannot create invites.
     public String id;
 
     // The email address the invite was sent to.
@@ -26,7 +26,7 @@ public class PendingOrganizationInvite {
     // SentAt is the timestamp when the invite was first sent.
     public long sentAt;
 
-    // AcceptInviteURL is the url where a user would go to accept an invite to an organization.
+    // AcceptInviteURL is the url where a user would go to accept an invite to an organization. Empty when the caller cannot create invites.
     public String acceptInviteUrl;
 
     // AcceptError is the most recent error a user has hit while trying to accept an organization invite.  By default it is null.

@@ -167,6 +167,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         public int PendingInputCount { get; set; }
 
         /// <summary>
+        /// Set while the task is waiting on a person rather than on the agent, saying what for. Null when nothing is asked of anybody. Today the one kind is an unanswered approval request; clients wanting "does this task need me" should test for the object, not for a kind. Distinct from pendingInputCount, which counts inputs waiting to reach the runtime.
+        /// </summary>
+        [JsonProperty("waitingOn")]
+        public AgentTaskWaitingOn WaitingOn { get; set; }
+
+        /// <summary>
         /// The origin that triggered this task. Valid values: 'console', 'cli', 'slack', 'schedule', 'api', 'github', 'code-review'.
         /// </summary>
         [JsonProperty("source")]

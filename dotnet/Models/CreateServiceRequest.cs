@@ -30,8 +30,9 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string Name { get; set; }
 
         /// <summary>
-        /// an optional description of the service
+        /// an optional description of the service, at most 255 bytes in UTF-8
         /// </summary>
+        /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("description")]
         public string Description { get; set; }
 

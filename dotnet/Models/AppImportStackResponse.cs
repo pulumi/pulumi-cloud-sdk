@@ -15,5 +15,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("updateId")]
         public string UpdateID { get; set; }
+
+        /// <summary>
+        /// Warnings about the operation. An import returns one when the deployment contains secret values in plaintext form, which are stored without encryption.
+        /// </summary>
+        [JsonProperty("warnings")]
+        public System.Collections.Generic.List<string> Warnings { get; set; }
     }
 }

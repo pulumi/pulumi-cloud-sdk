@@ -75,7 +75,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// Specific event types this webhook subscribes to. If empty, all events are delivered.
         /// </summary>
         [JsonProperty("filters")]
-        public System.Collections.Generic.List<string> Filters { get; set; }
+        public System.Collections.Generic.List<WebhookFilter> Filters { get; set; }
 
         /// <summary>
         /// Event groups this webhook subscribes to (e.g., 'stacks', 'deployments').

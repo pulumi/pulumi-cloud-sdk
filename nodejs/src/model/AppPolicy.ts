@@ -21,7 +21,7 @@ import type { AppPolicySeverity } from "./AppPolicySeverity";
 
 export class AppPolicy {
     name: string;
-    /** Constraints: minLength 1, maxLength 128, pattern ^[a-zA-Z0-9-_.]*$ */
+    /** Constraints: maxLength 128, pattern ^[a-zA-Z0-9-_.]*$ */
     id?: string;
     displayName: string;
     description: string;

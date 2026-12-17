@@ -16,6 +16,7 @@
 export enum DeliveryMemberType {
     Job = "job",
     Stacks = "stacks",
+    TerraformWorkspace = "terraform_workspace",
     Artifact = "artifact",
     Agent = "agent",
 }

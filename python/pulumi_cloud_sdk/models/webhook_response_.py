@@ -28,7 +28,7 @@ class WebhookResponse(Webhook):
     :var secret: str - inherited
     :var active: bool - inherited
     :var format: str - inherited
-    :var filters: list[str] - inherited
+    :var filters: list[WebhookFilter] - inherited
     :var groups: list[str] - inherited
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
@@ -42,7 +42,7 @@ class WebhookResponse(Webhook):
         'secret': 'str',
         'active': 'bool',
         'format': 'str',
-        'filters': 'list[str]',
+        'filters': 'list[WebhookFilter]',
         'groups': 'list[str]',
         'has_secret': 'bool',
         'secret_ciphertext': 'str',
@@ -85,7 +85,7 @@ class WebhookResponse(Webhook):
         name: 'str' = None,
         secret: 'str' = None,
         format: 'str' = None,
-        filters: 'list[str]' = None,
+        filters: 'list[WebhookFilter]' = None,
         groups: 'list[str]' = None,
     ) -> None:
         super().__init__(organization_name=organization_name, project_name=project_name, stack_name=stack_name, env_name=env_name, name=name, display_name=display_name, payload_url=payload_url, secret=secret, active=active, format=format, filters=filters, groups=groups)

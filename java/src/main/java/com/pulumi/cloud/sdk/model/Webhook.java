@@ -46,7 +46,7 @@ public class Webhook {
     public String format;
 
     // Specific event types this webhook subscribes to. If empty, all events are delivered.
-    public List<String> filters;
+    public List<WebhookFilter> filters;
 
     // Event groups this webhook subscribes to (e.g., 'stacks', 'deployments').
     public List<String> groups;

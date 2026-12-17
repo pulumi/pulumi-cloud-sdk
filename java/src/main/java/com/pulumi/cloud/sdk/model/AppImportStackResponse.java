@@ -13,4 +13,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 public class AppImportStackResponse {
     // The update identifier
     public String updateId;
+
+    // Warnings about the operation. An import returns one when the deployment contains secret values in plaintext form, which are stored without encryption.
+    public List<String> warnings;
 }

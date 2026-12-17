@@ -257,7 +257,7 @@ public final class AI_AgentsApi {
         return this.client.call($request, new TypeReference<ListAgentAutomationsV2Response>() {});
     }
 
-    public ListAgentTasksResponse listAgentDefinitionTasks(String orgName, String definitionID, Boolean archived, String continuationToken, Long pageSize, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection) {
+    public ListAgentTasksResponse listAgentDefinitionTasks(String orgName, String definitionID, Boolean archived, String continuationToken, Long pageSize, String query, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection, AgentTaskStatus status, Boolean waitingOn) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listAgentDefinitionTasks");
         }
@@ -270,8 +270,11 @@ public final class AI_AgentsApi {
         $request.queryParam("archived", archived);
         $request.queryParam("continuationToken", continuationToken);
         $request.queryParam("pageSize", pageSize);
+        $request.queryParam("query", query);
         $request.queryParam("sortBy", sortBy);
         $request.queryParam("sortDirection", sortDirection);
+        $request.queryParam("status", status);
+        $request.queryParam("waitingOn", waitingOn);
         $request.produces("application/json");
         return this.client.call($request, new TypeReference<ListAgentTasksResponse>() {});
     }
@@ -286,7 +289,7 @@ public final class AI_AgentsApi {
         return this.client.call($request, new TypeReference<ListAgentDefinitionsResponse>() {});
     }
 
-    public ListAgentTasksResponse listTasks(String orgName, String agentDefinitionId, Boolean archived, String continuationToken, List<AgentTaskSource> excludeSources, Long pageSize, String policyIssueId, String query, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection, AgentTaskStatus status, AgentTaskType taskType) {
+    public ListAgentTasksResponse listTasks(String orgName, String agentDefinitionId, Boolean archived, String continuationToken, List<AgentTaskSource> excludeSources, Long pageSize, String policyIssueId, String query, AgentTaskSortField sortBy, AgentTaskSortDirection sortDirection, AgentTaskStatus status, AgentTaskType taskType, Boolean waitingOn) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling listTasks");
         }
@@ -303,6 +306,7 @@ public final class AI_AgentsApi {
         $request.queryParam("sortDirection", sortDirection);
         $request.queryParam("status", status);
         $request.queryParam("taskType", taskType);
+        $request.queryParam("waitingOn", waitingOn);
         $request.produces("application/json");
         return this.client.call($request, new TypeReference<ListAgentTasksResponse>() {});
     }

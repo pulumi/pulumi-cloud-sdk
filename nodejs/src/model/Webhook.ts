@@ -13,6 +13,9 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { WebhookFilter } from "./WebhookFilter";
+
+
 export class Webhook {
     organizationName: string;
     projectName?: string;
@@ -25,7 +28,7 @@ export class Webhook {
     secret?: string;
     active: boolean;
     format?: string;
-    filters?: string[];
+    filters?: WebhookFilter[];
     groups?: string[];
 
     getFixupPrototypeFunction() {

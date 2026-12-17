@@ -936,8 +936,11 @@ type InterceptorForListAgentDefinitionTasks struct {
 	Archived          *bool
 	ContinuationToken *string
 	PageSize          *int
+	Query             *string
 	SortBy            *apitype.AgentTaskSortField
 	SortDirection     *apitype.AgentTaskSortDirection
+	Status            *apitype.AgentTaskStatus
+	WaitingOn         *bool
 	ExtraHeaders      []http.Header
 }
 
@@ -948,8 +951,11 @@ func (p *CloudClient) ListAgentDefinitionTasks(
 	archived *bool,
 	continuationToken *string,
 	pageSize *int,
+	query *string,
 	sortBy *apitype.AgentTaskSortField,
 	sortDirection *apitype.AgentTaskSortDirection,
+	status *apitype.AgentTaskStatus,
+	waitingOn *bool,
 	extraHeaders ...http.Header,
 ) (*apitype.ListAgentTasksResponse, error) {
 	if p.Interceptor != nil {
@@ -959,8 +965,11 @@ func (p *CloudClient) ListAgentDefinitionTasks(
 			Archived:          archived,
 			ContinuationToken: continuationToken,
 			PageSize:          pageSize,
+			Query:             query,
 			SortBy:            sortBy,
 			SortDirection:     sortDirection,
+			Status:            status,
+			WaitingOn:         waitingOn,
 			ExtraHeaders:      extraHeaders,
 		}
 		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
@@ -988,8 +997,11 @@ func (p *CloudClient) ListAgentDefinitionTasks(
 			"archived":          archived,
 			"continuationToken": continuationToken,
 			"pageSize":          pageSize,
+			"query":             query,
 			"sortBy":            sortBy,
 			"sortDirection":     sortDirection,
+			"status":            status,
+			"waitingOn":         waitingOn,
 		},
 	)
 	if err != nil {
@@ -1072,6 +1084,7 @@ type InterceptorForListTasks struct {
 	SortDirection     *apitype.AgentTaskSortDirection
 	Status            *apitype.AgentTaskStatus
 	TaskType          *apitype.AgentTaskType
+	WaitingOn         *bool
 	ExtraHeaders      []http.Header
 }
 
@@ -1089,6 +1102,7 @@ func (p *CloudClient) ListTasks(
 	sortDirection *apitype.AgentTaskSortDirection,
 	status *apitype.AgentTaskStatus,
 	taskType *apitype.AgentTaskType,
+	waitingOn *bool,
 	extraHeaders ...http.Header,
 ) (*apitype.ListAgentTasksResponse, error) {
 	if p.Interceptor != nil {
@@ -1105,6 +1119,7 @@ func (p *CloudClient) ListTasks(
 			SortDirection:     sortDirection,
 			Status:            status,
 			TaskType:          taskType,
+			WaitingOn:         waitingOn,
 			ExtraHeaders:      extraHeaders,
 		}
 		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
@@ -1139,6 +1154,7 @@ func (p *CloudClient) ListTasks(
 			"sortDirection":     sortDirection,
 			"status":            status,
 			"taskType":          taskType,
+			"waitingOn":         waitingOn,
 		},
 	)
 	if err != nil {

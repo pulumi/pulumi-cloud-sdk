@@ -42,6 +42,7 @@ class AgentTask(PulumiAutoModelEncoder):
     :var source_automation_id: str - declared
     :var agent_definition_id: str - declared
     :var pending_input_count: int - declared
+    :var waiting_on: AgentTaskWaitingOn - declared
     :var source: AgentTaskSource - declared
     :var vcs_provider: VCSProvider - declared
     :var model_provider: str - declared
@@ -75,6 +76,7 @@ class AgentTask(PulumiAutoModelEncoder):
         'source_automation_id': 'str',
         'agent_definition_id': 'str',
         'pending_input_count': 'int',
+        'waiting_on': 'AgentTaskWaitingOn',
         'source': 'AgentTaskSource',
         'vcs_provider': 'VCSProvider',
         'model_provider': 'str',
@@ -109,6 +111,7 @@ class AgentTask(PulumiAutoModelEncoder):
         'source_automation_id': 'sourceAutomationID',
         'agent_definition_id': 'agentDefinitionId',
         'pending_input_count': 'pendingInputCount',
+        'waiting_on': 'waitingOn',
         'source': 'source',
         'vcs_provider': 'vcsProvider',
         'model_provider': 'modelProvider',
@@ -142,6 +145,7 @@ class AgentTask(PulumiAutoModelEncoder):
     FIELDS_source_automation_id = 'sourceAutomationID'
     FIELDS_agent_definition_id = 'agentDefinitionId'
     FIELDS_pending_input_count = 'pendingInputCount'
+    FIELDS_waiting_on = 'waitingOn'
     FIELDS_source = 'source'
     FIELDS_vcs_provider = 'vcsProvider'
     FIELDS_model_provider = 'modelProvider'
@@ -174,6 +178,7 @@ class AgentTask(PulumiAutoModelEncoder):
     _source_automation_id: 'str'
     _agent_definition_id: 'str'
     _pending_input_count: 'int'
+    _waiting_on: 'AgentTaskWaitingOn'
     _source: 'AgentTaskSource'
     _vcs_provider: 'VCSProvider'
     _model_provider: 'str'
@@ -208,6 +213,7 @@ class AgentTask(PulumiAutoModelEncoder):
         source_automation_id: 'str' = None,
         agent_definition_id: 'str' = None,
         pending_input_count: 'int' = 0,
+        waiting_on: 'AgentTaskWaitingOn' = None,
         source: 'AgentTaskSource' = None,
         vcs_provider: 'VCSProvider' = None,
         model_provider: 'str' = None,
@@ -242,6 +248,7 @@ class AgentTask(PulumiAutoModelEncoder):
         self.source_automation_id = source_automation_id
         self.agent_definition_id = agent_definition_id
         self.pending_input_count = pending_input_count
+        self.waiting_on = waiting_on
         self.source = source
         self.vcs_provider = vcs_provider
         self.model_provider = model_provider
@@ -276,6 +283,7 @@ class AgentTask(PulumiAutoModelEncoder):
             self._source_automation_id = source._source_automation_id
             self._agent_definition_id = source._agent_definition_id
             self._pending_input_count = source._pending_input_count
+            self._waiting_on = source._waiting_on
             self._source = source._source
             self._vcs_provider = source._vcs_provider
             self._model_provider = source._model_provider
@@ -575,6 +583,41 @@ class AgentTask(PulumiAutoModelEncoder):
     @pending_input_count.setter
     def pending_input_count(self, pending_input_count: 'int'):
         self._pending_input_count = pending_input_count
+
+    @property
+    def waiting_on(self) -> 'AgentTaskWaitingOn':
+        return self._waiting_on
+
+    @waiting_on.setter
+    def waiting_on(self, waiting_on: 'AgentTaskWaitingOn'):
+        self._waiting_on = waiting_on
+
+    @property
+    def waiting_on__autoinit(self) -> 'AgentTaskWaitingOn':
+        """Return ``waiting_on``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._waiting_on``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``waiting_on__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._waiting_on is None:
+            self._waiting_on = self.waiting_on__safederef
+
+        return self._waiting_on
+
+    @property
+    def waiting_on__safederef(self) -> 'AgentTaskWaitingOn':
+        """Return ``waiting_on``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``waiting_on`` stays unset and each
+        call returns a new default. Use ``waiting_on__autoinit`` to persist the default on
+        first access.
+        """
+        if self._waiting_on is None:
+            from .. import models
+            return models.AgentTaskWaitingOn._new_empty()
+
+        return self._waiting_on
 
     @property
     def source(self) -> 'AgentTaskSource':

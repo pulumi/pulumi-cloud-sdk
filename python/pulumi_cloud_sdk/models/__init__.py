@@ -81,6 +81,8 @@ from .agent_task_sort_field_ import AgentTaskSortField
 from .agent_task_source_ import AgentTaskSource
 from .agent_task_status_ import AgentTaskStatus
 from .agent_task_type_ import AgentTaskType
+from .agent_task_waiting_on_ import AgentTaskWaitingOn
+from .agent_task_waiting_on_kind_ import AgentTaskWaitingOnKind
 from .agent_trigger_event_ import AgentTriggerEvent
 from .agent_trigger_event_detail_ import AgentTriggerEventDetail
 from .agent_user_event_ import AgentUserEvent
@@ -379,6 +381,7 @@ from .create_service_principal_token_request_ import CreateServicePrincipalToken
 from .create_service_request_ import CreateServiceRequest
 from .create_team_access_token_request_ import CreateTeamAccessTokenRequest
 from .create_triggered_agent_automation_v2_request_ import CreateTriggeredAgentAutomationV2Request
+from .credential_field_option_ import CredentialFieldOption
 from .credential_field_response_ import CredentialFieldResponse
 from .custom_vcs_integration_response_ import CustomVCSIntegrationResponse
 from .custom_vcs_repository_ import CustomVCSRepository
@@ -1115,6 +1118,17 @@ from .vcs_type_ import VCSType
 from .visibility_ import Visibility
 from .webhook_ import Webhook
 from .webhook_delivery_ import WebhookDelivery
+from .webhook_filter_ import WebhookFilter
+from .webhook_filter_catalog_ import WebhookFilterCatalog
+from .webhook_filter_for_change_requests_ import WebhookFilterForChangeRequests
+from .webhook_filter_for_deployments_ import WebhookFilterForDeployments
+from .webhook_filter_for_environment_webhooks_ import WebhookFilterForEnvironmentWebhooks
+from .webhook_filter_for_environments_ import WebhookFilterForEnvironments
+from .webhook_filter_for_organization_webhooks_ import WebhookFilterForOrganizationWebhooks
+from .webhook_filter_for_policies_ import WebhookFilterForPolicies
+from .webhook_filter_for_policy_findings_ import WebhookFilterForPolicyFindings
+from .webhook_filter_for_stack_webhooks_ import WebhookFilterForStackWebhooks
+from .webhook_filter_for_stacks_ import WebhookFilterForStacks
 from .webhook_response_ import WebhookResponse
 from .workflow_run_ import WorkflowRun
 from .workflow_run_status_ import WorkflowRunStatus

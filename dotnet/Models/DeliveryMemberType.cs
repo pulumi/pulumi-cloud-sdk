@@ -23,6 +23,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         Stacks,
 
         /// <summary>
+        /// A Terraform workspace.
+        /// </summary>
+        [EnumMember(Value = "terraform_workspace")]
+        TerraformWorkspace,
+
+        /// <summary>
         /// An artifact.
         /// </summary>
         [EnumMember(Value = "artifact")]

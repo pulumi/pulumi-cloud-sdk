@@ -31,7 +31,7 @@ type Webhook struct {
 	// The format of the webhook payload (e.g., 'raw', 'slack', 'ms_teams').
 	Format *string `json:"format,omitempty" yaml:"format,omitempty"`
 	// Specific event types this webhook subscribes to. If empty, all events are delivered.
-	Filters []string `json:"filters,omitempty" yaml:"filters,omitempty"`
+	Filters []WebhookFilter `json:"filters,omitempty" yaml:"filters,omitempty"`
 	// Event groups this webhook subscribes to (e.g., 'stacks', 'deployments').
 	Groups []string `json:"groups,omitempty" yaml:"groups,omitempty"`
 }
