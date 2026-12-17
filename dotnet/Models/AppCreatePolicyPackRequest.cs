@@ -13,12 +13,14 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// <summary>
         /// Name is a unique URL-safe identifier (at the org level) for the package. If the name has already been used by the organization, then the request will create a new version of the Policy Pack (incremented by one). This is supplied by the CLI.
         /// </summary>
+        /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// A pretty name for the Policy Pack that is supplied by the package.
         /// </summary>
+        /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("displayName")]
         public string DisplayName { get; set; }
 
@@ -35,13 +37,13 @@ namespace Pulumi.Cloud.Sdk.Models {
         public System.Collections.Generic.List<AppPolicy> Policies { get; set; }
 
         /// <summary>
-        /// A brief description of the policy pack.
+        /// A brief description of the policy pack. At most 65,535 bytes.
         /// </summary>
         [JsonProperty("description")]
         public string Description { get; set; }
 
         /// <summary>
-        /// README text about the policy pack.
+        /// README text about the policy pack. At most 65,535 bytes.
         /// </summary>
         [JsonProperty("readme")]
         public string Readme { get; set; }
@@ -49,6 +51,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// <summary>
         /// The cloud provider/platform this policy pack is associated with, e.g. AWS, Azure, etc.
         /// </summary>
+        /// <remarks>Constraints: maxLength 100</remarks>
         [JsonProperty("provider")]
         public string Provider { get; set; }
 
@@ -61,12 +64,14 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// <summary>
         /// A URL to the repository where the policy pack is defined.
         /// </summary>
+        /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("repository")]
         public string Repository { get; set; }
 
         /// <summary>
         /// Analyzer SDK runtime that produced the pack (e.g. "nodejs", "python", "opa"). When both the existing pack and the incoming request specify a runtime, publishing a new version with a different runtime is rejected to avoid overwriting behavior. If either side is omitted (older CLIs that do not report a runtime, or packs published before this field existed), the runtime check is skipped.
         /// </summary>
+        /// <remarks>Constraints: maxLength 64</remarks>
         [JsonProperty("runtime")]
         public string Runtime { get; set; }
 

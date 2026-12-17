@@ -13,6 +13,7 @@ class DeliveryWaitKind(AutoEnumEncoder):
     Approval = "approval"
     Decision = "decision"
     Http = "http"
+    Schedule = "schedule"
     Manual = "manual"
     Queue = "queue"
     Stage = "stage"
@@ -29,6 +30,7 @@ class DeliveryWaitKind(AutoEnumEncoder):
             DeliveryWaitKind.Approval,
             DeliveryWaitKind.Decision,
             DeliveryWaitKind.Http,
+            DeliveryWaitKind.Schedule,
             DeliveryWaitKind.Manual,
             DeliveryWaitKind.Queue,
             DeliveryWaitKind.Stage,
@@ -46,6 +48,7 @@ class DeliveryWaitKind(AutoEnumEncoder):
             DeliveryWaitKind.Approval.value,
             DeliveryWaitKind.Decision.value,
             DeliveryWaitKind.Http.value,
+            DeliveryWaitKind.Schedule.value,
             DeliveryWaitKind.Manual.value,
             DeliveryWaitKind.Queue.value,
             DeliveryWaitKind.Stage.value,

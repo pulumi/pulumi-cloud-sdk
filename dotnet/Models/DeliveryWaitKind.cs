@@ -29,6 +29,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         Http,
 
         /// <summary>
+        /// A tick of a cron schedule.
+        /// </summary>
+        [EnumMember(Value = "schedule")]
+        Schedule,
+
+        /// <summary>
         /// A person to continue it.
         /// </summary>
         [EnumMember(Value = "manual")]

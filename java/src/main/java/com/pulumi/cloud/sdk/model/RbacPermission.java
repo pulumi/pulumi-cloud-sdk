@@ -9,229 +9,435 @@ import com.fasterxml.jackson.annotation.*;
 @javax.annotation.processing.Generated("pulumi-codegen")
 public enum RbacPermission {
     NoPermission(""),
+    // Deprecated and no longer checked. Every organization member can list stacks, and the list includes only the stacks they have access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
     StackList("stack:list"),
+    // Encrypt project
     ProjectEncrypt("project:encrypt"),
+    // Decrypt project
     ProjectDecrypt("project:decrypt"),
+    // Read project annotations
     ProjectAnnotationRead("project_annotations:read"),
+    // Create and update project annotations
     ProjectAnnotationUpdate("project_annotations:update"),
+    // Read stack
     StackRead("stack:read"),
+    // Run updates, refreshes, and destroys on a stack, and change its configuration
     StackWrite("stack:write"),
+    // Replace a stack's state with an imported deployment
     StackImport("stack:import"),
+    // Export stack
     StackExport("stack:export"),
+    // Encrypt stack
     StackEncrypt("stack:encrypt"),
+    // Decrypt stack
     StackDecrypt("stack:decrypt"),
+    // Create stack
     StackCreate("stack:create"),
+    // Rename stack
     StackRename("stack:rename"),
+    // Delete stack
     StackDelete("stack:delete"),
+    // Cancel stack update
     StackCancelUpdate("stack:cancel_update"),
+    // Transfer stack
     StackTransfer("stack:transfer"),
+    // List deleted stacks
     StackListDeleted("stack:list_deleted"),
+    // Restore deleted stack
     StackRestoreDeleted("stack:restore_deleted"),
+    // Create deployment
     StackDeploymentCreate("stack_deployment:create"),
+    // Read deployment
     StackDeploymentRead("stack_deployment:read"),
+    // Write deployment settings
     StackDeploymentSettingsWrite("stack_deployment_settings:write"),
+    // Read deployment settings
     StackDeploymentSettingsRead("stack_deployment_settings:read"),
+    // Encrypt deployment settings
     StackDeploymentSettingsEncrypt("stack_deployment_settings:encrypt"),
+    // Deprecated and no longer checked. Access to the deployment cache now comes with `stack_deployment:create`. Roles that still grant it keep working.
     StackDeploymentCacheRead("stack_deployment_cache:read"),
+    // Read stack webhook
     StackWebhookRead("stack_webhook:read"),
+    // Create stack webhook
     StackWebhookCreate("stack_webhook:create"),
+    // Update stack webhook
     StackWebhookUpdate("stack_webhook:update"),
+    // Delete stack webhook
     StackWebhookDelete("stack_webhook:delete"),
+    // Read which teams can access a stack
     StackAccessRead("stack_access:read"),
+    // Change which teams and users can access a stack, and reassign its owner
     StackAccessUpdate("stack_access:update"),
+    // Update stack tags
     StackTagsUpdate("stack_tags:update"),
+    // Read stack annotations
     StackAnnotationRead("stack_annotations:read"),
+    // Create and update stack annotations
     StackAnnotationUpdate("stack_annotations:update"),
+    // Create stack schedule
     StackScheduleCreate("stack_schedule:create"),
+    // Update stack schedule
     StackScheduleUpdate("stack_schedule:update"),
+    // Read stack schedule
     StackScheduleRead("stack_schedule:read"),
+    // Delete stack schedule
     StackScheduleDelete("stack_schedule:delete"),
+    // Pause stack schedule
     StackSchedulePause("stack_schedule:pause"),
+    // Resume stack schedule
     StackScheduleResume("stack_schedule:resume"),
-    // Start a run of a Delivery pipeline.
+    // Start a run of a Delivery pipeline
     PipelineDispatch("pipeline:dispatch"),
-    // Cancel a run of a Delivery pipeline.
+    // Cancel a run of a Delivery pipeline
     PipelineCancel("pipeline:cancel"),
-    // Retry a failed run of a Delivery pipeline.
+    // Retry a failed run of a Delivery pipeline
     PipelineRetry("pipeline:retry"),
-    // Deploy the current release of a Delivery pipeline stage again.
+    // Deploy the current release of a Delivery pipeline stage again
     PipelineRedeploy("pipeline:redeploy"),
-    // Roll a Delivery pipeline stage back to an earlier release.
+    // Roll a Delivery pipeline stage back to an earlier release
     PipelineRollback("pipeline:rollback"),
-    // Deploy a ready release to a Delivery pipeline stage without waiting for its gate.
+    // Deploy a ready release to a Delivery pipeline stage without waiting for its gate
     PipelineForcePromote("pipeline:force_promote"),
-    // Continue the manual condition of a Delivery gate, and approve or reject Delivery approvals that name no approvers.
+    // Continue the manual condition of a Delivery gate, and approve or reject Delivery approvals that name no approvers
     PipelineApprove("pipeline:approve"),
-    // Pause and resume a Delivery pipeline stage.
+    // Pause and resume a Delivery pipeline stage
     PipelinePause("pipeline:pause"),
+    // Read organization usage
     OrganizationReadUsage("organization:read_usage"),
+    // Update organization
     OrganizationUpdate("organization:update"),
+    // Rename organization
     OrganizationRename("organization:rename"),
+    // Delete organization
     OrganizationDelete("organization:delete"),
+    // Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML
     OrganizationChangeBackend("organization:change_backend"),
+    // Manage organization billing
     OrganizationBilling("organization:billing"),
+    // Identifies users who can join the organization but aren't members yet. Roles can't grant it.
     OrganizationPotential("organization:potential"),
-    // OrganizationTransferStacks differs from Stack Transfer as it enables transferring all stacks within the organization, rather than being tied to an individual stack.
+    // Transfer any of the organization's stacks to another organization. `stack:transfer` grants this for individual stacks.
     OrganizationTransferStacks("organization:transfer_stacks"),
+    // Read SAML
     SAMLRead("saml:read"),
+    // Update SAML
     SAMLUpdate("saml:update"),
+    // Read audit logs
     AuditLogsRead("audit_logs:read"),
+    // Export audit logs
     AuditLogsExport("audit_logs:export"),
+    // Read SCIM
     SCIMRead("scim:read"),
+    // Update SCIM
     SCIMUpdate("scim:update"),
+    // Delete SCIM
     SCIMDelete("scim:delete"),
+    // List the tags used across the organization's projects and stacks
     TagsRead("tags:read"),
+    // Read organization-level integration settings, such as Neo model providers
     OrgIntegrationsRead("org_integrations:read"),
+    // Set up, change, and remove the organization's integrations, such as version control and Neo integrations
     OrgIntegrationsUpdate("org_integrations:update"),
+    // Install the Pulumi app on a self-hosted version control instance
     IntegrationsUpdate("integrations:update"),
+    // Read the organization's version control integrations and the repositories and branches they can access
     IntegrationsRead("integrations:read"),
+    // Read invites
     InvitesRead("invites:read"),
+    // Create invites
     InvitesCreate("invites:create"),
+    // Read organization requests
     OrgRequestsRead("org_requests:read"),
+    // Update organization requests
     OrgRequestsUpdate("org_requests:update"),
+    // Read which stacks, environments, and other entities a member can access
     OrgMemberAccessRead("org_member_access:read"),
+    // Read organization member
     OrgMemberRead("org_member:read"),
+    // Delete organization member
     OrgMemberDelete("org_member:delete"),
+    // Add organization member
     OrgMemberAdd("org_member:add"),
+    // Update organization member
     OrgMemberUpdate("org_member:update"),
+    // Set organization member admin
     OrgMemberSetAdmin("org_member:set_admin"),
+    // Read organization access token
     OrgTokenRead("org_token:read"),
+    // Create organization access token
     OrgTokenCreate("org_token:create"),
+    // Delete organization access token
     OrgTokenDelete("org_token:delete"),
+    // Create service principal
     ServicePrincipalCreate("service_principal:create"),
+    // Read authentication policies
     AuthPoliciesRead("auth_policies:read"),
+    // Update authentication policies
     AuthPoliciesUpdate("auth_policies:update"),
+    // Read OIDC issuers
     OidcIssuersRead("oidc_issuers:read"),
+    // Update OIDC issuers
     OidcIssuersUpdate("oidc_issuers:update"),
+    // Regenerate OIDC issuer thumbprints
     OidcIssuersRegenerateThumbprints("oidc_issuers:regenerate_thumbprints"),
+    // Create OIDC issuer
     OidcIssuersCreate("oidc_issuers:create"),
+    // Delete OIDC issuer
     OidcIssuersDelete("oidc_issuers:delete"),
+    // Read agent pool
     AgentPoolRead("agent_pool:read"),
+    // Create agent pool
     AgentPoolCreate("agent_pool:create"),
+    // Update agent pool
     AgentPoolUpdate("agent_pool:update"),
+    // Delete agent pool
     AgentPoolDelete("agent_pool:delete"),
+    // Create Neo tasks
     AgentTaskCreate("agent_task:create"),
+    // View a Neo task
     AgentTaskRead("agent_task:read"),
+    // View and reply to a Neo task
     AgentTaskContribute("agent_task:contribute"),
+    // View a Neo task and respond to its approval requests
     AgentTaskApprove("agent_task:approve"),
+    // View, reply to, approve, and rename a Neo task
     AgentTaskManage("agent_task:manage"),
+    // Read org-owned Neo automations
     AgentAutomationsRead("agent_automations:read"),
+    // Create org-owned Neo automations
     AgentAutomationsCreate("agent_automations:create"),
+    // Update org-owned Neo automations
     AgentAutomationsUpdate("agent_automations:update"),
+    // Delete org-owned Neo automations
     AgentAutomationsDelete("agent_automations:delete"),
+    // Create custom agents
     AgentDefinitionsCreate("agent_definitions:create"),
+    // Update custom agents
     AgentDefinitionsUpdate("agent_definitions:update"),
+    // Delete custom agents
     AgentDefinitionsDelete("agent_definitions:delete"),
+    // Read organization webhook
     OrganizationWebhookRead("organization_webhook:read"),
+    // Create organization webhook
     OrganizationWebhookCreate("organization_webhook:create"),
+    // Update organization webhook
     OrganizationWebhookUpdate("organization_webhook:update"),
+    // Delete organization webhook
     OrganizationWebhookDelete("organization_webhook:delete"),
+    // Index resources
     ResourcesIndex("resources:index"),
+    // Search resources
     ResourcesSearch("resources:search"),
+    // View resources dashboard
     ResourcesDashboard("resources:dashboard"),
+    // Read templates
     TemplatesRead("templates:read"),
+    // Read template sources
     TemplatesSourceRead("templates_source:read"),
+    // Update template sources
     TemplatesSourceUpdate("templates_source:update"),
+    // Delete template sources
     TemplatesSourceDelete("templates_source:delete"),
+    // Create template sources
     TemplatesSourceCreate("templates_source:create"),
+    // Create services
     ServicesCreate("services:create"),
+    // Read services
     ServicesRead("services:read"),
+    // Add items to and remove items from services
     ServicesWrite("services:write"),
+    // Update and delete services
     ServicesAdmin("services:admin"),
+    // Read deployments
     DeploymentsRead("deployments:read"),
+    // Pause deployments
     DeploymentsPause("deployments:pause"),
+    // Resume deployments
     DeploymentsResume("deployments:resume"),
+    // Read deployment usage
     DeploymentsReadUsage("deployments:read_usage"),
+    // Read organization annotations
     OrganizationAnnotationsRead("organization_annotations:read"),
+    // Create and update organization annotations
     OrganizationAnnotationsUpdate("organization_annotations:update"),
+    // Create policy groups
     InsightsPolicyGroupsCreate("policy_groups:create"),
+    // Read policy groups
     InsightsPolicyGroupsRead("policy_groups:read"),
+    // Update policy groups
     InsightsPolicyGroupsUpdate("policy_groups:update"),
+    // Delete policy groups
     InsightsPolicyGroupsDelete("policy_groups:delete"),
+    // Create policy packs
     InsightsPolicyPackCreate("policy_pack:create"),
+    // Read policy packs
     InsightsPolicyPackRead("policy_pack:read"),
+    // Update policy packs
     InsightsPolicyPackUpdate("policy_pack:update"),
+    // Delete policy packs
     InsightsPolicyPackDelete("policy_pack:delete"),
+    // Read policy results
     InsightsPolicyResultsRead("policy_results:read"),
+    // Update policy results
     InsightsPolicyResultsUpdate("policy_results:update"),
+    // Read policy exceptions
     PolicyExceptionsRead("policy_exceptions:read"),
+    // Create or request policy exceptions
     PolicyExceptionsCreate("policy_exceptions:create"),
+    // Remove policy exceptions
     PolicyExceptionsDelete("policy_exceptions:delete"),
+    // Create environment
     EnvironmentCreate("environment:create"),
+    // Deprecated and no longer checked. Every organization member can list environments, and the list includes only the environments they have access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
     EnvironmentList("environment:list"),
+    // Read environment
     EnvironmentRead("environment:read"),
+    // Open an environment, resolving its values and secrets
     EnvironmentOpen("environment:open"),
+    // Write environment
     EnvironmentWrite("environment:write"),
+    // Delete environment
     EnvironmentDelete("environment:delete"),
+    // Read environment settings
     EnvironmentSettingsRead("environment_settings:read"),
+    // Update environment settings
     EnvironmentSettingsUpdate("environment_settings:update"),
+    // Clone environment
     EnvironmentClone("environment:clone"),
+    // Rotate secrets in an environment
     EnvironmentRotate("environment:rotate"),
+    // List an environment's secret rotation history
     EnvironmentRotateHistory("environment:rotate_history"),
+    // List deleted environments
     EnvironmentListDeleted("environment:list_deleted"),
+    // Restore deleted environment
     EnvironmentRestoreDeleted("environment:restore_deleted"),
+    // Deprecated and no longer checked. It used to gate checking and opening environment YAML that isn't saved as an environment (the `yaml/check` and `yaml/open` endpoints), which every organization member can now do. Imported environments still need open access. Roles that still grant it keep working.
     EnvironmentYamlOpen("environment_yaml:open"),
+    // Create environment schedule
     EnvironmentScheduleCreate("environment_schedule:create"),
+    // Read environment schedule
     EnvironmentScheduleRead("environment_schedule:read"),
+    // Update environment schedule
     EnvironmentScheduleUpdate("environment_schedule:update"),
+    // Pause environment schedule
     EnvironmentSchedulePause("environment_schedule:pause"),
+    // Resume environment schedule
     EnvironmentScheduleResume("environment_schedule:resume"),
+    // Delete environment schedule
     EnvironmentScheduleDelete("environment_schedule:delete"),
+    // List tags across all environments
     EnvironmentTagsList("environment_tags:list"),
+    // Read an environment's tags
     EnvironmentTagRead("environment_tag:read"),
+    // Add a tag to an environment
     EnvironmentTagCreate("environment_tag:create"),
+    // Change the value of an environment tag
     EnvironmentTagUpdate("environment_tag:update"),
+    // Remove a tag from an environment
     EnvironmentTagDelete("environment_tag:delete"),
+    // Create version tag
     EnvironmentVersionCreate("environment_version:create"),
+    // Read version tag
     EnvironmentVersionRead("environment_version:read"),
+    // Update version tag
     EnvironmentVersionUpdate("environment_version:update"),
+    // Delete version tag
     EnvironmentVersionDelete("environment_version:delete"),
+    // Retract a specific version of an environment
     EnvironmentVersionRetract("environment_version:retract"),
+    // Open a version tag, resolving its values and secrets
     EnvironmentVersionOpen("environment_version:open"),
+    // Read environment webhook
     EnvironmentWebhookRead("environment_webhook:read"),
+    // Create environment webhook
     EnvironmentWebhookCreate("environment_webhook:create"),
+    // Update environment webhook
     EnvironmentWebhookUpdate("environment_webhook:update"),
+    // Delete environment webhook
     EnvironmentWebhookDelete("environment_webhook:delete"),
+    // Read environment access
     EnvironmentAccessRead("environment_access:read"),
+    // Update environment access
     EnvironmentAccessUpdate("environment_access:update"),
+    // List teams
     TeamList("team:list"),
+    // Read team
     TeamRead("team:read"),
+    // Create team
     TeamCreate("team:create"),
+    // Update team
     TeamUpdate("team:update"),
+    // Delete team
     TeamDelete("team:delete"),
+    // Create team access token
     TeamCreateToken("team:create_token"),
+    // List team access tokens
     TeamListTokens("team:list_tokens"),
+    // Delete team access token
     TeamDeleteToken("team:delete_token"),
+    // Create GitHub team
     GithubTeamCreate("github_team:create"),
+    // Deprecated and no longer checked. Every organization member can list Discovery accounts, and the list includes only the accounts they have access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
     InsightsAccountList("insights_account:list"),
+    // Read Discovery account
     InsightsAccountRead("insights_account:read"),
+    // Create Discovery account
     InsightsAccountCreate("insights_account:create"),
+    // Update Discovery account
     InsightsAccountUpdate("insights_account:update"),
+    // Delete Discovery account
     InsightsAccountDelete("insights_account:delete"),
+    // Update the policy results of a Discovery account's resources
     InsightsAccountUpdatePolicyResults("insights_account:update_policy_results"),
+    // Read Discovery account access
     InsightsAccountAccessRead("insights_account_access:read"),
+    // Update Discovery account access
     InsightsAccountAccessUpdate("insights_account_access:update"),
+    // Scan Discovery account
     InsightsAccountScan("insights_account:scan"),
+    // Read Discovery account scan
     InsightsAccountScanRead("insights_account_scan:read"),
+    // Update Discovery account scan
     InsightsAccountScanUpdate("insights_account_scan:update"),
+    // Cancel Discovery account scan
     InsightsAccountScanCancel("insights_account_scan:cancel"),
+    // Pause Discovery account scan
     InsightsAccountScanPause("insights_account_scan:pause"),
+    // Resume Discovery account scan
     InsightsAccountScanResume("insights_account_scan:resume"),
+    // Read and take items from the organization's Discovery policy evaluation queue
     InsightsPolicyQueueRead("insights_policy_queue:read"),
+    // Read the organization's Discovery policy evaluator
     InsightsPolicyEvaluatorRead("insights_policy_evaluator:read"),
+    // Delete a Discovery policy evaluator
     InsightsPolicyEvaluatorDelete("insights_policy_evaluator:delete"),
+    // Register a Discovery policy evaluator for the organization
     InsightsPolicyEvaluatorEnsure("insights_policy_evaluator:ensure"),
+    // Report heartbeats and policy evaluation results from a Discovery policy evaluator
     InsightsPolicyEvaluatorUpdate("insights_policy_evaluator:update"),
+    // List every member's Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
     AIConversationsListAll("ai_conversations:list_all"),
+    // Read your Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
     AIConversationsRead("ai_conversations:read"),
+    // Start Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
     AIConversationsCreate("ai_conversations:create"),
+    // Continue Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
     AIConversationsUpdate("ai_conversations:update"),
+    // Create role
     RoleCreate("role:create"),
+    // Read role
     RoleRead("role:read"),
+    // Update role
     RoleUpdate("role:update"),
+    // Delete role
     RoleDelete("role:delete"),
+    // Create approval rules
     ChangeGateCreate("change_gate:create"),
+    // Update approval rules
     ChangeGateUpdate("change_gate:update"),
+    // Delete approval rules
     ChangeGateDelete("change_gate:delete");
 
     private final String value;

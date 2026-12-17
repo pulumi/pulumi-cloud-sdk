@@ -13,6 +13,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// <summary>
         /// Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.
         /// </summary>
+        /// <remarks>Constraints: maxLength 300</remarks>
         [JsonProperty("name")]
         public string Name { get; set; }
 
@@ -26,11 +27,12 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// <summary>
         /// The display name
         /// </summary>
+        /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("displayName")]
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// Description is used to provide more context about the purpose of the policy.
+        /// Description is used to provide more context about the purpose of the policy. At most 65,535 bytes.
         /// </summary>
         [JsonProperty("description")]
         public string Description { get; set; }
@@ -42,7 +44,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public AppEnforcementLevel EnforcementLevel { get; set; }
 
         /// <summary>
-        /// Message is the message that will be displayed to end users when they violate this policy.
+        /// Message is the message that will be displayed to end users when they violate this policy. At most 65,535 bytes.
         /// </summary>
         [JsonProperty("message")]
         public string Message { get; set; }
@@ -72,7 +74,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public System.Collections.Generic.List<string> Tags { get; set; }
 
         /// <summary>
-        /// A description of the steps to take to remediate a policy violation.
+        /// A description of the steps to take to remediate a policy violation. At most 65,535 bytes.
         /// </summary>
         [JsonProperty("remediationSteps")]
         public string RemediationSteps { get; set; }
@@ -80,6 +82,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// <summary>
         /// A URL to more information about the policy.
         /// </summary>
+        /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("url")]
         public string Url { get; set; }
     }

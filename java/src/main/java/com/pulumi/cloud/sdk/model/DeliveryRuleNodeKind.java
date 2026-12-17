@@ -18,6 +18,8 @@ public enum DeliveryRuleNodeKind {
     Decision("decision"),
     // The node polls an HTTP endpoint.
     Http("http"),
+    // The node waits for a cron schedule to tick.
+    Schedule("schedule"),
     // The node needs a person to continue it.
     Manual("manual");
 

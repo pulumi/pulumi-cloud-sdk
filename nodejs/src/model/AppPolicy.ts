@@ -20,9 +20,11 @@ import type { AppPolicySeverity } from "./AppPolicySeverity";
 
 
 export class AppPolicy {
+    /** Constraints: maxLength 300 */
     name: string;
     /** Constraints: maxLength 128, pattern ^[a-zA-Z0-9-_.]*$ */
     id?: string;
+    /** Constraints: maxLength 255 */
     displayName: string;
     description: string;
     enforcementLevel: AppEnforcementLevel;
@@ -32,6 +34,7 @@ export class AppPolicy {
     framework?: AppPolicyComplianceFramework;
     tags?: string[];
     remediationSteps?: string;
+    /** Constraints: maxLength 255 */
     url?: string;
 
     getFixupPrototypeFunction() {

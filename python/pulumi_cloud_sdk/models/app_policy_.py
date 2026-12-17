@@ -130,6 +130,7 @@ class AppPolicy(PulumiAutoModelEncoder):
             self._remediation_steps = source._remediation_steps
             self._url = source._url
 
+    # Constraints: maxLength 300
     @property
     def name(self) -> 'str':
         return self._name
@@ -150,6 +151,7 @@ class AppPolicy(PulumiAutoModelEncoder):
     def id(self, id: 'str'):
         self._id = id
 
+    # Constraints: maxLength 255
     @property
     def display_name(self) -> 'str':
         return self._display_name
@@ -314,6 +316,7 @@ class AppPolicy(PulumiAutoModelEncoder):
     def remediation_steps(self, remediation_steps: 'str'):
         self._remediation_steps = remediation_steps
 
+    # Constraints: maxLength 255
     @property
     def url(self) -> 'str':
         return self._url

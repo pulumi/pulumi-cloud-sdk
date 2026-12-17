@@ -122,6 +122,7 @@ class AppCreatePolicyPackRequest(PulumiAutoModelEncoder):
             self._runtime = source._runtime
             self._metadata = source._metadata
 
+    # Constraints: maxLength 255
     @property
     def name(self) -> 'str':
         return self._name
@@ -133,6 +134,7 @@ class AppCreatePolicyPackRequest(PulumiAutoModelEncoder):
 
         self._name = name
 
+    # Constraints: maxLength 255
     @property
     def display_name(self) -> 'str':
         return self._display_name
@@ -205,6 +207,7 @@ class AppCreatePolicyPackRequest(PulumiAutoModelEncoder):
     def readme(self, readme: 'str'):
         self._readme = readme
 
+    # Constraints: maxLength 100
     @property
     def provider(self) -> 'str':
         return self._provider
@@ -247,6 +250,7 @@ class AppCreatePolicyPackRequest(PulumiAutoModelEncoder):
 
         return self._tags
 
+    # Constraints: maxLength 255
     @property
     def repository(self) -> 'str':
         return self._repository
@@ -255,6 +259,7 @@ class AppCreatePolicyPackRequest(PulumiAutoModelEncoder):
     def repository(self, repository: 'str'):
         self._repository = repository
 
+    # Constraints: maxLength 64
     @property
     def runtime(self) -> 'str':
         return self._runtime

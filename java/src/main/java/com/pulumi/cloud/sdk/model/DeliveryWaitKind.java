@@ -14,6 +14,8 @@ public enum DeliveryWaitKind {
     Decision("decision"),
     // An HTTP endpoint to report success.
     Http("http"),
+    // A tick of a cron schedule.
+    Schedule("schedule"),
     // A person to continue it.
     Manual("manual"),
     // A place in the queue.

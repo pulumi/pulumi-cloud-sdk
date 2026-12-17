@@ -13,675 +13,1293 @@ namespace Pulumi.Cloud.Sdk.Models {
         [EnumMember(Value = "")]
         NoPermission,
 
+        /// <summary>
+        /// Deprecated and no longer checked. Every organization member can list stacks, and the list includes only the stacks they have access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
+        /// </summary>
         [EnumMember(Value = "stack:list")]
         StackList,
 
+        /// <summary>
+        /// Encrypt project
+        /// </summary>
         [EnumMember(Value = "project:encrypt")]
         ProjectEncrypt,
 
+        /// <summary>
+        /// Decrypt project
+        /// </summary>
         [EnumMember(Value = "project:decrypt")]
         ProjectDecrypt,
 
+        /// <summary>
+        /// Read project annotations
+        /// </summary>
         [EnumMember(Value = "project_annotations:read")]
         ProjectAnnotationRead,
 
+        /// <summary>
+        /// Create and update project annotations
+        /// </summary>
         [EnumMember(Value = "project_annotations:update")]
         ProjectAnnotationUpdate,
 
+        /// <summary>
+        /// Read stack
+        /// </summary>
         [EnumMember(Value = "stack:read")]
         StackRead,
 
+        /// <summary>
+        /// Run updates, refreshes, and destroys on a stack, and change its configuration
+        /// </summary>
         [EnumMember(Value = "stack:write")]
         StackWrite,
 
+        /// <summary>
+        /// Replace a stack's state with an imported deployment
+        /// </summary>
         [EnumMember(Value = "stack:import")]
         StackImport,
 
+        /// <summary>
+        /// Export stack
+        /// </summary>
         [EnumMember(Value = "stack:export")]
         StackExport,
 
+        /// <summary>
+        /// Encrypt stack
+        /// </summary>
         [EnumMember(Value = "stack:encrypt")]
         StackEncrypt,
 
+        /// <summary>
+        /// Decrypt stack
+        /// </summary>
         [EnumMember(Value = "stack:decrypt")]
         StackDecrypt,
 
+        /// <summary>
+        /// Create stack
+        /// </summary>
         [EnumMember(Value = "stack:create")]
         StackCreate,
 
+        /// <summary>
+        /// Rename stack
+        /// </summary>
         [EnumMember(Value = "stack:rename")]
         StackRename,
 
+        /// <summary>
+        /// Delete stack
+        /// </summary>
         [EnumMember(Value = "stack:delete")]
         StackDelete,
 
+        /// <summary>
+        /// Cancel stack update
+        /// </summary>
         [EnumMember(Value = "stack:cancel_update")]
         StackCancelUpdate,
 
+        /// <summary>
+        /// Transfer stack
+        /// </summary>
         [EnumMember(Value = "stack:transfer")]
         StackTransfer,
 
+        /// <summary>
+        /// List deleted stacks
+        /// </summary>
         [EnumMember(Value = "stack:list_deleted")]
         StackListDeleted,
 
+        /// <summary>
+        /// Restore deleted stack
+        /// </summary>
         [EnumMember(Value = "stack:restore_deleted")]
         StackRestoreDeleted,
 
+        /// <summary>
+        /// Create deployment
+        /// </summary>
         [EnumMember(Value = "stack_deployment:create")]
         StackDeploymentCreate,
 
+        /// <summary>
+        /// Read deployment
+        /// </summary>
         [EnumMember(Value = "stack_deployment:read")]
         StackDeploymentRead,
 
+        /// <summary>
+        /// Write deployment settings
+        /// </summary>
         [EnumMember(Value = "stack_deployment_settings:write")]
         StackDeploymentSettingsWrite,
 
+        /// <summary>
+        /// Read deployment settings
+        /// </summary>
         [EnumMember(Value = "stack_deployment_settings:read")]
         StackDeploymentSettingsRead,
 
+        /// <summary>
+        /// Encrypt deployment settings
+        /// </summary>
         [EnumMember(Value = "stack_deployment_settings:encrypt")]
         StackDeploymentSettingsEncrypt,
 
+        /// <summary>
+        /// Deprecated and no longer checked. Access to the deployment cache now comes with `stack_deployment:create`. Roles that still grant it keep working.
+        /// </summary>
         [EnumMember(Value = "stack_deployment_cache:read")]
         StackDeploymentCacheRead,
 
+        /// <summary>
+        /// Read stack webhook
+        /// </summary>
         [EnumMember(Value = "stack_webhook:read")]
         StackWebhookRead,
 
+        /// <summary>
+        /// Create stack webhook
+        /// </summary>
         [EnumMember(Value = "stack_webhook:create")]
         StackWebhookCreate,
 
+        /// <summary>
+        /// Update stack webhook
+        /// </summary>
         [EnumMember(Value = "stack_webhook:update")]
         StackWebhookUpdate,
 
+        /// <summary>
+        /// Delete stack webhook
+        /// </summary>
         [EnumMember(Value = "stack_webhook:delete")]
         StackWebhookDelete,
 
+        /// <summary>
+        /// Read which teams can access a stack
+        /// </summary>
         [EnumMember(Value = "stack_access:read")]
         StackAccessRead,
 
+        /// <summary>
+        /// Change which teams and users can access a stack, and reassign its owner
+        /// </summary>
         [EnumMember(Value = "stack_access:update")]
         StackAccessUpdate,
 
+        /// <summary>
+        /// Update stack tags
+        /// </summary>
         [EnumMember(Value = "stack_tags:update")]
         StackTagsUpdate,
 
+        /// <summary>
+        /// Read stack annotations
+        /// </summary>
         [EnumMember(Value = "stack_annotations:read")]
         StackAnnotationRead,
 
+        /// <summary>
+        /// Create and update stack annotations
+        /// </summary>
         [EnumMember(Value = "stack_annotations:update")]
         StackAnnotationUpdate,
 
+        /// <summary>
+        /// Create stack schedule
+        /// </summary>
         [EnumMember(Value = "stack_schedule:create")]
         StackScheduleCreate,
 
+        /// <summary>
+        /// Update stack schedule
+        /// </summary>
         [EnumMember(Value = "stack_schedule:update")]
         StackScheduleUpdate,
 
+        /// <summary>
+        /// Read stack schedule
+        /// </summary>
         [EnumMember(Value = "stack_schedule:read")]
         StackScheduleRead,
 
+        /// <summary>
+        /// Delete stack schedule
+        /// </summary>
         [EnumMember(Value = "stack_schedule:delete")]
         StackScheduleDelete,
 
+        /// <summary>
+        /// Pause stack schedule
+        /// </summary>
         [EnumMember(Value = "stack_schedule:pause")]
         StackSchedulePause,
 
+        /// <summary>
+        /// Resume stack schedule
+        /// </summary>
         [EnumMember(Value = "stack_schedule:resume")]
         StackScheduleResume,
 
         /// <summary>
-        /// Start a run of a Delivery pipeline.
+        /// Start a run of a Delivery pipeline
         /// </summary>
         [EnumMember(Value = "pipeline:dispatch")]
         PipelineDispatch,
 
         /// <summary>
-        /// Cancel a run of a Delivery pipeline.
+        /// Cancel a run of a Delivery pipeline
         /// </summary>
         [EnumMember(Value = "pipeline:cancel")]
         PipelineCancel,
 
         /// <summary>
-        /// Retry a failed run of a Delivery pipeline.
+        /// Retry a failed run of a Delivery pipeline
         /// </summary>
         [EnumMember(Value = "pipeline:retry")]
         PipelineRetry,
 
         /// <summary>
-        /// Deploy the current release of a Delivery pipeline stage again.
+        /// Deploy the current release of a Delivery pipeline stage again
         /// </summary>
         [EnumMember(Value = "pipeline:redeploy")]
         PipelineRedeploy,
 
         /// <summary>
-        /// Roll a Delivery pipeline stage back to an earlier release.
+        /// Roll a Delivery pipeline stage back to an earlier release
         /// </summary>
         [EnumMember(Value = "pipeline:rollback")]
         PipelineRollback,
 
         /// <summary>
-        /// Deploy a ready release to a Delivery pipeline stage without waiting for its gate.
+        /// Deploy a ready release to a Delivery pipeline stage without waiting for its gate
         /// </summary>
         [EnumMember(Value = "pipeline:force_promote")]
         PipelineForcePromote,
 
         /// <summary>
-        /// Continue the manual condition of a Delivery gate, and approve or reject Delivery approvals that name no approvers.
+        /// Continue the manual condition of a Delivery gate, and approve or reject Delivery approvals that name no approvers
         /// </summary>
         [EnumMember(Value = "pipeline:approve")]
         PipelineApprove,
 
         /// <summary>
-        /// Pause and resume a Delivery pipeline stage.
+        /// Pause and resume a Delivery pipeline stage
         /// </summary>
         [EnumMember(Value = "pipeline:pause")]
         PipelinePause,
 
+        /// <summary>
+        /// Read organization usage
+        /// </summary>
         [EnumMember(Value = "organization:read_usage")]
         OrganizationReadUsage,
 
+        /// <summary>
+        /// Update organization
+        /// </summary>
         [EnumMember(Value = "organization:update")]
         OrganizationUpdate,
 
+        /// <summary>
+        /// Rename organization
+        /// </summary>
         [EnumMember(Value = "organization:rename")]
         OrganizationRename,
 
+        /// <summary>
+        /// Delete organization
+        /// </summary>
         [EnumMember(Value = "organization:delete")]
         OrganizationDelete,
 
+        /// <summary>
+        /// Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML
+        /// </summary>
         [EnumMember(Value = "organization:change_backend")]
         OrganizationChangeBackend,
 
+        /// <summary>
+        /// Manage organization billing
+        /// </summary>
         [EnumMember(Value = "organization:billing")]
         OrganizationBilling,
 
+        /// <summary>
+        /// Identifies users who can join the organization but aren't members yet. Roles can't grant it.
+        /// </summary>
         [EnumMember(Value = "organization:potential")]
         OrganizationPotential,
 
         /// <summary>
-        /// OrganizationTransferStacks differs from Stack Transfer as it enables transferring all stacks within the organization, rather than being tied to an individual stack.
+        /// Transfer any of the organization's stacks to another organization. `stack:transfer` grants this for individual stacks.
         /// </summary>
         [EnumMember(Value = "organization:transfer_stacks")]
         OrganizationTransferStacks,
 
+        /// <summary>
+        /// Read SAML
+        /// </summary>
         [EnumMember(Value = "saml:read")]
         SAMLRead,
 
+        /// <summary>
+        /// Update SAML
+        /// </summary>
         [EnumMember(Value = "saml:update")]
         SAMLUpdate,
 
+        /// <summary>
+        /// Read audit logs
+        /// </summary>
         [EnumMember(Value = "audit_logs:read")]
         AuditLogsRead,
 
+        /// <summary>
+        /// Export audit logs
+        /// </summary>
         [EnumMember(Value = "audit_logs:export")]
         AuditLogsExport,
 
+        /// <summary>
+        /// Read SCIM
+        /// </summary>
         [EnumMember(Value = "scim:read")]
         SCIMRead,
 
+        /// <summary>
+        /// Update SCIM
+        /// </summary>
         [EnumMember(Value = "scim:update")]
         SCIMUpdate,
 
+        /// <summary>
+        /// Delete SCIM
+        /// </summary>
         [EnumMember(Value = "scim:delete")]
         SCIMDelete,
 
+        /// <summary>
+        /// List the tags used across the organization's projects and stacks
+        /// </summary>
         [EnumMember(Value = "tags:read")]
         TagsRead,
 
+        /// <summary>
+        /// Read organization-level integration settings, such as Neo model providers
+        /// </summary>
         [EnumMember(Value = "org_integrations:read")]
         OrgIntegrationsRead,
 
+        /// <summary>
+        /// Set up, change, and remove the organization's integrations, such as version control and Neo integrations
+        /// </summary>
         [EnumMember(Value = "org_integrations:update")]
         OrgIntegrationsUpdate,
 
+        /// <summary>
+        /// Install the Pulumi app on a self-hosted version control instance
+        /// </summary>
         [EnumMember(Value = "integrations:update")]
         IntegrationsUpdate,
 
+        /// <summary>
+        /// Read the organization's version control integrations and the repositories and branches they can access
+        /// </summary>
         [EnumMember(Value = "integrations:read")]
         IntegrationsRead,
 
+        /// <summary>
+        /// Read invites
+        /// </summary>
         [EnumMember(Value = "invites:read")]
         InvitesRead,
 
+        /// <summary>
+        /// Create invites
+        /// </summary>
         [EnumMember(Value = "invites:create")]
         InvitesCreate,
 
+        /// <summary>
+        /// Read organization requests
+        /// </summary>
         [EnumMember(Value = "org_requests:read")]
         OrgRequestsRead,
 
+        /// <summary>
+        /// Update organization requests
+        /// </summary>
         [EnumMember(Value = "org_requests:update")]
         OrgRequestsUpdate,
 
+        /// <summary>
+        /// Read which stacks, environments, and other entities a member can access
+        /// </summary>
         [EnumMember(Value = "org_member_access:read")]
         OrgMemberAccessRead,
 
+        /// <summary>
+        /// Read organization member
+        /// </summary>
         [EnumMember(Value = "org_member:read")]
         OrgMemberRead,
 
+        /// <summary>
+        /// Delete organization member
+        /// </summary>
         [EnumMember(Value = "org_member:delete")]
         OrgMemberDelete,
 
+        /// <summary>
+        /// Add organization member
+        /// </summary>
         [EnumMember(Value = "org_member:add")]
         OrgMemberAdd,
 
+        /// <summary>
+        /// Update organization member
+        /// </summary>
         [EnumMember(Value = "org_member:update")]
         OrgMemberUpdate,
 
+        /// <summary>
+        /// Set organization member admin
+        /// </summary>
         [EnumMember(Value = "org_member:set_admin")]
         OrgMemberSetAdmin,
 
+        /// <summary>
+        /// Read organization access token
+        /// </summary>
         [EnumMember(Value = "org_token:read")]
         OrgTokenRead,
 
+        /// <summary>
+        /// Create organization access token
+        /// </summary>
         [EnumMember(Value = "org_token:create")]
         OrgTokenCreate,
 
+        /// <summary>
+        /// Delete organization access token
+        /// </summary>
         [EnumMember(Value = "org_token:delete")]
         OrgTokenDelete,
 
+        /// <summary>
+        /// Create service principal
+        /// </summary>
         [EnumMember(Value = "service_principal:create")]
         ServicePrincipalCreate,
 
+        /// <summary>
+        /// Read authentication policies
+        /// </summary>
         [EnumMember(Value = "auth_policies:read")]
         AuthPoliciesRead,
 
+        /// <summary>
+        /// Update authentication policies
+        /// </summary>
         [EnumMember(Value = "auth_policies:update")]
         AuthPoliciesUpdate,
 
+        /// <summary>
+        /// Read OIDC issuers
+        /// </summary>
         [EnumMember(Value = "oidc_issuers:read")]
         OidcIssuersRead,
 
+        /// <summary>
+        /// Update OIDC issuers
+        /// </summary>
         [EnumMember(Value = "oidc_issuers:update")]
         OidcIssuersUpdate,
 
+        /// <summary>
+        /// Regenerate OIDC issuer thumbprints
+        /// </summary>
         [EnumMember(Value = "oidc_issuers:regenerate_thumbprints")]
         OidcIssuersRegenerateThumbprints,
 
+        /// <summary>
+        /// Create OIDC issuer
+        /// </summary>
         [EnumMember(Value = "oidc_issuers:create")]
         OidcIssuersCreate,
 
+        /// <summary>
+        /// Delete OIDC issuer
+        /// </summary>
         [EnumMember(Value = "oidc_issuers:delete")]
         OidcIssuersDelete,
 
+        /// <summary>
+        /// Read agent pool
+        /// </summary>
         [EnumMember(Value = "agent_pool:read")]
         AgentPoolRead,
 
+        /// <summary>
+        /// Create agent pool
+        /// </summary>
         [EnumMember(Value = "agent_pool:create")]
         AgentPoolCreate,
 
+        /// <summary>
+        /// Update agent pool
+        /// </summary>
         [EnumMember(Value = "agent_pool:update")]
         AgentPoolUpdate,
 
+        /// <summary>
+        /// Delete agent pool
+        /// </summary>
         [EnumMember(Value = "agent_pool:delete")]
         AgentPoolDelete,
 
+        /// <summary>
+        /// Create Neo tasks
+        /// </summary>
         [EnumMember(Value = "agent_task:create")]
         AgentTaskCreate,
 
+        /// <summary>
+        /// View a Neo task
+        /// </summary>
         [EnumMember(Value = "agent_task:read")]
         AgentTaskRead,
 
+        /// <summary>
+        /// View and reply to a Neo task
+        /// </summary>
         [EnumMember(Value = "agent_task:contribute")]
         AgentTaskContribute,
 
+        /// <summary>
+        /// View a Neo task and respond to its approval requests
+        /// </summary>
         [EnumMember(Value = "agent_task:approve")]
         AgentTaskApprove,
 
+        /// <summary>
+        /// View, reply to, approve, and rename a Neo task
+        /// </summary>
         [EnumMember(Value = "agent_task:manage")]
         AgentTaskManage,
 
+        /// <summary>
+        /// Read org-owned Neo automations
+        /// </summary>
         [EnumMember(Value = "agent_automations:read")]
         AgentAutomationsRead,
 
+        /// <summary>
+        /// Create org-owned Neo automations
+        /// </summary>
         [EnumMember(Value = "agent_automations:create")]
         AgentAutomationsCreate,
 
+        /// <summary>
+        /// Update org-owned Neo automations
+        /// </summary>
         [EnumMember(Value = "agent_automations:update")]
         AgentAutomationsUpdate,
 
+        /// <summary>
+        /// Delete org-owned Neo automations
+        /// </summary>
         [EnumMember(Value = "agent_automations:delete")]
         AgentAutomationsDelete,
 
+        /// <summary>
+        /// Create custom agents
+        /// </summary>
         [EnumMember(Value = "agent_definitions:create")]
         AgentDefinitionsCreate,
 
+        /// <summary>
+        /// Update custom agents
+        /// </summary>
         [EnumMember(Value = "agent_definitions:update")]
         AgentDefinitionsUpdate,
 
+        /// <summary>
+        /// Delete custom agents
+        /// </summary>
         [EnumMember(Value = "agent_definitions:delete")]
         AgentDefinitionsDelete,
 
+        /// <summary>
+        /// Read organization webhook
+        /// </summary>
         [EnumMember(Value = "organization_webhook:read")]
         OrganizationWebhookRead,
 
+        /// <summary>
+        /// Create organization webhook
+        /// </summary>
         [EnumMember(Value = "organization_webhook:create")]
         OrganizationWebhookCreate,
 
+        /// <summary>
+        /// Update organization webhook
+        /// </summary>
         [EnumMember(Value = "organization_webhook:update")]
         OrganizationWebhookUpdate,
 
+        /// <summary>
+        /// Delete organization webhook
+        /// </summary>
         [EnumMember(Value = "organization_webhook:delete")]
         OrganizationWebhookDelete,
 
+        /// <summary>
+        /// Index resources
+        /// </summary>
         [EnumMember(Value = "resources:index")]
         ResourcesIndex,
 
+        /// <summary>
+        /// Search resources
+        /// </summary>
         [EnumMember(Value = "resources:search")]
         ResourcesSearch,
 
+        /// <summary>
+        /// View resources dashboard
+        /// </summary>
         [EnumMember(Value = "resources:dashboard")]
         ResourcesDashboard,
 
+        /// <summary>
+        /// Read templates
+        /// </summary>
         [EnumMember(Value = "templates:read")]
         TemplatesRead,
 
+        /// <summary>
+        /// Read template sources
+        /// </summary>
         [EnumMember(Value = "templates_source:read")]
         TemplatesSourceRead,
 
+        /// <summary>
+        /// Update template sources
+        /// </summary>
         [EnumMember(Value = "templates_source:update")]
         TemplatesSourceUpdate,
 
+        /// <summary>
+        /// Delete template sources
+        /// </summary>
         [EnumMember(Value = "templates_source:delete")]
         TemplatesSourceDelete,
 
+        /// <summary>
+        /// Create template sources
+        /// </summary>
         [EnumMember(Value = "templates_source:create")]
         TemplatesSourceCreate,
 
+        /// <summary>
+        /// Create services
+        /// </summary>
         [EnumMember(Value = "services:create")]
         ServicesCreate,
 
+        /// <summary>
+        /// Read services
+        /// </summary>
         [EnumMember(Value = "services:read")]
         ServicesRead,
 
+        /// <summary>
+        /// Add items to and remove items from services
+        /// </summary>
         [EnumMember(Value = "services:write")]
         ServicesWrite,
 
+        /// <summary>
+        /// Update and delete services
+        /// </summary>
         [EnumMember(Value = "services:admin")]
         ServicesAdmin,
 
+        /// <summary>
+        /// Read deployments
+        /// </summary>
         [EnumMember(Value = "deployments:read")]
         DeploymentsRead,
 
+        /// <summary>
+        /// Pause deployments
+        /// </summary>
         [EnumMember(Value = "deployments:pause")]
         DeploymentsPause,
 
+        /// <summary>
+        /// Resume deployments
+        /// </summary>
         [EnumMember(Value = "deployments:resume")]
         DeploymentsResume,
 
+        /// <summary>
+        /// Read deployment usage
+        /// </summary>
         [EnumMember(Value = "deployments:read_usage")]
         DeploymentsReadUsage,
 
+        /// <summary>
+        /// Read organization annotations
+        /// </summary>
         [EnumMember(Value = "organization_annotations:read")]
         OrganizationAnnotationsRead,
 
+        /// <summary>
+        /// Create and update organization annotations
+        /// </summary>
         [EnumMember(Value = "organization_annotations:update")]
         OrganizationAnnotationsUpdate,
 
+        /// <summary>
+        /// Create policy groups
+        /// </summary>
         [EnumMember(Value = "policy_groups:create")]
         InsightsPolicyGroupsCreate,
 
+        /// <summary>
+        /// Read policy groups
+        /// </summary>
         [EnumMember(Value = "policy_groups:read")]
         InsightsPolicyGroupsRead,
 
+        /// <summary>
+        /// Update policy groups
+        /// </summary>
         [EnumMember(Value = "policy_groups:update")]
         InsightsPolicyGroupsUpdate,
 
+        /// <summary>
+        /// Delete policy groups
+        /// </summary>
         [EnumMember(Value = "policy_groups:delete")]
         InsightsPolicyGroupsDelete,
 
+        /// <summary>
+        /// Create policy packs
+        /// </summary>
         [EnumMember(Value = "policy_pack:create")]
         InsightsPolicyPackCreate,
 
+        /// <summary>
+        /// Read policy packs
+        /// </summary>
         [EnumMember(Value = "policy_pack:read")]
         InsightsPolicyPackRead,
 
+        /// <summary>
+        /// Update policy packs
+        /// </summary>
         [EnumMember(Value = "policy_pack:update")]
         InsightsPolicyPackUpdate,
 
+        /// <summary>
+        /// Delete policy packs
+        /// </summary>
         [EnumMember(Value = "policy_pack:delete")]
         InsightsPolicyPackDelete,
 
+        /// <summary>
+        /// Read policy results
+        /// </summary>
         [EnumMember(Value = "policy_results:read")]
         InsightsPolicyResultsRead,
 
+        /// <summary>
+        /// Update policy results
+        /// </summary>
         [EnumMember(Value = "policy_results:update")]
         InsightsPolicyResultsUpdate,
 
+        /// <summary>
+        /// Read policy exceptions
+        /// </summary>
         [EnumMember(Value = "policy_exceptions:read")]
         PolicyExceptionsRead,
 
+        /// <summary>
+        /// Create or request policy exceptions
+        /// </summary>
         [EnumMember(Value = "policy_exceptions:create")]
         PolicyExceptionsCreate,
 
+        /// <summary>
+        /// Remove policy exceptions
+        /// </summary>
         [EnumMember(Value = "policy_exceptions:delete")]
         PolicyExceptionsDelete,
 
+        /// <summary>
+        /// Create environment
+        /// </summary>
         [EnumMember(Value = "environment:create")]
         EnvironmentCreate,
 
+        /// <summary>
+        /// Deprecated and no longer checked. Every organization member can list environments, and the list includes only the environments they have access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
+        /// </summary>
         [EnumMember(Value = "environment:list")]
         EnvironmentList,
 
+        /// <summary>
+        /// Read environment
+        /// </summary>
         [EnumMember(Value = "environment:read")]
         EnvironmentRead,
 
+        /// <summary>
+        /// Open an environment, resolving its values and secrets
+        /// </summary>
         [EnumMember(Value = "environment:open")]
         EnvironmentOpen,
 
+        /// <summary>
+        /// Write environment
+        /// </summary>
         [EnumMember(Value = "environment:write")]
         EnvironmentWrite,
 
+        /// <summary>
+        /// Delete environment
+        /// </summary>
         [EnumMember(Value = "environment:delete")]
         EnvironmentDelete,
 
+        /// <summary>
+        /// Read environment settings
+        /// </summary>
         [EnumMember(Value = "environment_settings:read")]
         EnvironmentSettingsRead,
 
+        /// <summary>
+        /// Update environment settings
+        /// </summary>
         [EnumMember(Value = "environment_settings:update")]
         EnvironmentSettingsUpdate,
 
+        /// <summary>
+        /// Clone environment
+        /// </summary>
         [EnumMember(Value = "environment:clone")]
         EnvironmentClone,
 
+        /// <summary>
+        /// Rotate secrets in an environment
+        /// </summary>
         [EnumMember(Value = "environment:rotate")]
         EnvironmentRotate,
 
+        /// <summary>
+        /// List an environment's secret rotation history
+        /// </summary>
         [EnumMember(Value = "environment:rotate_history")]
         EnvironmentRotateHistory,
 
+        /// <summary>
+        /// List deleted environments
+        /// </summary>
         [EnumMember(Value = "environment:list_deleted")]
         EnvironmentListDeleted,
 
+        /// <summary>
+        /// Restore deleted environment
+        /// </summary>
         [EnumMember(Value = "environment:restore_deleted")]
         EnvironmentRestoreDeleted,
 
+        /// <summary>
+        /// Deprecated and no longer checked. It used to gate checking and opening environment YAML that isn't saved as an environment (the `yaml/check` and `yaml/open` endpoints), which every organization member can now do. Imported environments still need open access. Roles that still grant it keep working.
+        /// </summary>
         [EnumMember(Value = "environment_yaml:open")]
         EnvironmentYamlOpen,
 
+        /// <summary>
+        /// Create environment schedule
+        /// </summary>
         [EnumMember(Value = "environment_schedule:create")]
         EnvironmentScheduleCreate,
 
+        /// <summary>
+        /// Read environment schedule
+        /// </summary>
         [EnumMember(Value = "environment_schedule:read")]
         EnvironmentScheduleRead,
 
+        /// <summary>
+        /// Update environment schedule
+        /// </summary>
         [EnumMember(Value = "environment_schedule:update")]
         EnvironmentScheduleUpdate,
 
+        /// <summary>
+        /// Pause environment schedule
+        /// </summary>
         [EnumMember(Value = "environment_schedule:pause")]
         EnvironmentSchedulePause,
 
+        /// <summary>
+        /// Resume environment schedule
+        /// </summary>
         [EnumMember(Value = "environment_schedule:resume")]
         EnvironmentScheduleResume,
 
+        /// <summary>
+        /// Delete environment schedule
+        /// </summary>
         [EnumMember(Value = "environment_schedule:delete")]
         EnvironmentScheduleDelete,
 
+        /// <summary>
+        /// List tags across all environments
+        /// </summary>
         [EnumMember(Value = "environment_tags:list")]
         EnvironmentTagsList,
 
+        /// <summary>
+        /// Read an environment's tags
+        /// </summary>
         [EnumMember(Value = "environment_tag:read")]
         EnvironmentTagRead,
 
+        /// <summary>
+        /// Add a tag to an environment
+        /// </summary>
         [EnumMember(Value = "environment_tag:create")]
         EnvironmentTagCreate,
 
+        /// <summary>
+        /// Change the value of an environment tag
+        /// </summary>
         [EnumMember(Value = "environment_tag:update")]
         EnvironmentTagUpdate,
 
+        /// <summary>
+        /// Remove a tag from an environment
+        /// </summary>
         [EnumMember(Value = "environment_tag:delete")]
         EnvironmentTagDelete,
 
+        /// <summary>
+        /// Create version tag
+        /// </summary>
         [EnumMember(Value = "environment_version:create")]
         EnvironmentVersionCreate,
 
+        /// <summary>
+        /// Read version tag
+        /// </summary>
         [EnumMember(Value = "environment_version:read")]
         EnvironmentVersionRead,
 
+        /// <summary>
+        /// Update version tag
+        /// </summary>
         [EnumMember(Value = "environment_version:update")]
         EnvironmentVersionUpdate,
 
+        /// <summary>
+        /// Delete version tag
+        /// </summary>
         [EnumMember(Value = "environment_version:delete")]
         EnvironmentVersionDelete,
 
+        /// <summary>
+        /// Retract a specific version of an environment
+        /// </summary>
         [EnumMember(Value = "environment_version:retract")]
         EnvironmentVersionRetract,
 
+        /// <summary>
+        /// Open a version tag, resolving its values and secrets
+        /// </summary>
         [EnumMember(Value = "environment_version:open")]
         EnvironmentVersionOpen,
 
+        /// <summary>
+        /// Read environment webhook
+        /// </summary>
         [EnumMember(Value = "environment_webhook:read")]
         EnvironmentWebhookRead,
 
+        /// <summary>
+        /// Create environment webhook
+        /// </summary>
         [EnumMember(Value = "environment_webhook:create")]
         EnvironmentWebhookCreate,
 
+        /// <summary>
+        /// Update environment webhook
+        /// </summary>
         [EnumMember(Value = "environment_webhook:update")]
         EnvironmentWebhookUpdate,
 
+        /// <summary>
+        /// Delete environment webhook
+        /// </summary>
         [EnumMember(Value = "environment_webhook:delete")]
         EnvironmentWebhookDelete,
 
+        /// <summary>
+        /// Read environment access
+        /// </summary>
         [EnumMember(Value = "environment_access:read")]
         EnvironmentAccessRead,
 
+        /// <summary>
+        /// Update environment access
+        /// </summary>
         [EnumMember(Value = "environment_access:update")]
         EnvironmentAccessUpdate,
 
+        /// <summary>
+        /// List teams
+        /// </summary>
         [EnumMember(Value = "team:list")]
         TeamList,
 
+        /// <summary>
+        /// Read team
+        /// </summary>
         [EnumMember(Value = "team:read")]
         TeamRead,
 
+        /// <summary>
+        /// Create team
+        /// </summary>
         [EnumMember(Value = "team:create")]
         TeamCreate,
 
+        /// <summary>
+        /// Update team
+        /// </summary>
         [EnumMember(Value = "team:update")]
         TeamUpdate,
 
+        /// <summary>
+        /// Delete team
+        /// </summary>
         [EnumMember(Value = "team:delete")]
         TeamDelete,
 
+        /// <summary>
+        /// Create team access token
+        /// </summary>
         [EnumMember(Value = "team:create_token")]
         TeamCreateToken,
 
+        /// <summary>
+        /// List team access tokens
+        /// </summary>
         [EnumMember(Value = "team:list_tokens")]
         TeamListTokens,
 
+        /// <summary>
+        /// Delete team access token
+        /// </summary>
         [EnumMember(Value = "team:delete_token")]
         TeamDeleteToken,
 
+        /// <summary>
+        /// Create GitHub team
+        /// </summary>
         [EnumMember(Value = "github_team:create")]
         GithubTeamCreate,
 
+        /// <summary>
+        /// Deprecated and no longer checked. Every organization member can list Discovery accounts, and the list includes only the accounts they have access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
+        /// </summary>
         [EnumMember(Value = "insights_account:list")]
         InsightsAccountList,
 
+        /// <summary>
+        /// Read Discovery account
+        /// </summary>
         [EnumMember(Value = "insights_account:read")]
         InsightsAccountRead,
 
+        /// <summary>
+        /// Create Discovery account
+        /// </summary>
         [EnumMember(Value = "insights_account:create")]
         InsightsAccountCreate,
 
+        /// <summary>
+        /// Update Discovery account
+        /// </summary>
         [EnumMember(Value = "insights_account:update")]
         InsightsAccountUpdate,
 
+        /// <summary>
+        /// Delete Discovery account
+        /// </summary>
         [EnumMember(Value = "insights_account:delete")]
         InsightsAccountDelete,
 
+        /// <summary>
+        /// Update the policy results of a Discovery account's resources
+        /// </summary>
         [EnumMember(Value = "insights_account:update_policy_results")]
         InsightsAccountUpdatePolicyResults,
 
+        /// <summary>
+        /// Read Discovery account access
+        /// </summary>
         [EnumMember(Value = "insights_account_access:read")]
         InsightsAccountAccessRead,
 
+        /// <summary>
+        /// Update Discovery account access
+        /// </summary>
         [EnumMember(Value = "insights_account_access:update")]
         InsightsAccountAccessUpdate,
 
+        /// <summary>
+        /// Scan Discovery account
+        /// </summary>
         [EnumMember(Value = "insights_account:scan")]
         InsightsAccountScan,
 
+        /// <summary>
+        /// Read Discovery account scan
+        /// </summary>
         [EnumMember(Value = "insights_account_scan:read")]
         InsightsAccountScanRead,
 
+        /// <summary>
+        /// Update Discovery account scan
+        /// </summary>
         [EnumMember(Value = "insights_account_scan:update")]
         InsightsAccountScanUpdate,
 
+        /// <summary>
+        /// Cancel Discovery account scan
+        /// </summary>
         [EnumMember(Value = "insights_account_scan:cancel")]
         InsightsAccountScanCancel,
 
+        /// <summary>
+        /// Pause Discovery account scan
+        /// </summary>
         [EnumMember(Value = "insights_account_scan:pause")]
         InsightsAccountScanPause,
 
+        /// <summary>
+        /// Resume Discovery account scan
+        /// </summary>
         [EnumMember(Value = "insights_account_scan:resume")]
         InsightsAccountScanResume,
 
+        /// <summary>
+        /// Read and take items from the organization's Discovery policy evaluation queue
+        /// </summary>
         [EnumMember(Value = "insights_policy_queue:read")]
         InsightsPolicyQueueRead,
 
+        /// <summary>
+        /// Read the organization's Discovery policy evaluator
+        /// </summary>
         [EnumMember(Value = "insights_policy_evaluator:read")]
         InsightsPolicyEvaluatorRead,
 
+        /// <summary>
+        /// Delete a Discovery policy evaluator
+        /// </summary>
         [EnumMember(Value = "insights_policy_evaluator:delete")]
         InsightsPolicyEvaluatorDelete,
 
+        /// <summary>
+        /// Register a Discovery policy evaluator for the organization
+        /// </summary>
         [EnumMember(Value = "insights_policy_evaluator:ensure")]
         InsightsPolicyEvaluatorEnsure,
 
+        /// <summary>
+        /// Report heartbeats and policy evaluation results from a Discovery policy evaluator
+        /// </summary>
         [EnumMember(Value = "insights_policy_evaluator:update")]
         InsightsPolicyEvaluatorUpdate,
 
+        /// <summary>
+        /// List every member's Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+        /// </summary>
         [EnumMember(Value = "ai_conversations:list_all")]
         AIConversationsListAll,
 
+        /// <summary>
+        /// Read your Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+        /// </summary>
         [EnumMember(Value = "ai_conversations:read")]
         AIConversationsRead,
 
+        /// <summary>
+        /// Start Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+        /// </summary>
         [EnumMember(Value = "ai_conversations:create")]
         AIConversationsCreate,
 
+        /// <summary>
+        /// Continue Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+        /// </summary>
         [EnumMember(Value = "ai_conversations:update")]
         AIConversationsUpdate,
 
+        /// <summary>
+        /// Create role
+        /// </summary>
         [EnumMember(Value = "role:create")]
         RoleCreate,
 
+        /// <summary>
+        /// Read role
+        /// </summary>
         [EnumMember(Value = "role:read")]
         RoleRead,
 
+        /// <summary>
+        /// Update role
+        /// </summary>
         [EnumMember(Value = "role:update")]
         RoleUpdate,
 
+        /// <summary>
+        /// Delete role
+        /// </summary>
         [EnumMember(Value = "role:delete")]
         RoleDelete,
 
+        /// <summary>
+        /// Create approval rules
+        /// </summary>
         [EnumMember(Value = "change_gate:create")]
         ChangeGateCreate,
 
+        /// <summary>
+        /// Update approval rules
+        /// </summary>
         [EnumMember(Value = "change_gate:update")]
         ChangeGateUpdate,
 
+        /// <summary>
+        /// Delete approval rules
+        /// </summary>
         [EnumMember(Value = "change_gate:delete")]
         ChangeGateDelete,
     }

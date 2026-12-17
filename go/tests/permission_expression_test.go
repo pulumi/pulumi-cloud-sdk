@@ -39,7 +39,7 @@ func boolean(v bool) apitype.PermissionLiteralExpressionBool {
 	return apitype.PermissionLiteralExpressionBoolBuilder{Value: v}.Build()
 }
 
-func eq(left, right apitype.PermissionExpression) apitype.PermissionExpressionEqual {
+func eq(left apitype.PermissionExpression, right apitype.PermissionExpression) apitype.PermissionExpressionEqual {
 	return apitype.PermissionExpressionEqualBuilder{
 		Left:  left,
 		Right: right,

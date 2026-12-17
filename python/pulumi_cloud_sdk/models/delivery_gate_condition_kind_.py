@@ -13,6 +13,7 @@ class DeliveryGateConditionKind(AutoEnumEncoder):
     Approval = "approval"
     Decision = "decision"
     Http = "http"
+    Schedule = "schedule"
     Manual = "manual"
 
     @staticmethod
@@ -21,6 +22,7 @@ class DeliveryGateConditionKind(AutoEnumEncoder):
             DeliveryGateConditionKind.Approval,
             DeliveryGateConditionKind.Decision,
             DeliveryGateConditionKind.Http,
+            DeliveryGateConditionKind.Schedule,
             DeliveryGateConditionKind.Manual
         ]
 
@@ -30,6 +32,7 @@ class DeliveryGateConditionKind(AutoEnumEncoder):
             DeliveryGateConditionKind.Approval.value,
             DeliveryGateConditionKind.Decision.value,
             DeliveryGateConditionKind.Http.value,
+            DeliveryGateConditionKind.Schedule.value,
             DeliveryGateConditionKind.Manual.value
         ]
 

@@ -14,6 +14,8 @@ public enum DeliveryGateConditionKind {
     Decision("decision"),
     // The condition polls an HTTP endpoint.
     Http("http"),
+    // The condition waits for a cron schedule to tick.
+    Schedule("schedule"),
     // The condition needs a person to continue it.
     Manual("manual");
 

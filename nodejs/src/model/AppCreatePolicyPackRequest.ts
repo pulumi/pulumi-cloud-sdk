@@ -17,15 +17,20 @@ import type { AppPolicy } from "./AppPolicy";
 
 
 export class AppCreatePolicyPackRequest {
+    /** Constraints: maxLength 255 */
     name: string;
+    /** Constraints: maxLength 255 */
     displayName: string;
     versionTag?: string;
     policies: AppPolicy[];
     description?: string;
     readme?: string;
+    /** Constraints: maxLength 100 */
     provider?: string;
     tags?: string[];
+    /** Constraints: maxLength 255 */
     repository?: string;
+    /** Constraints: maxLength 64 */
     runtime?: string;
     metadata?: { [key: string]: string };
 

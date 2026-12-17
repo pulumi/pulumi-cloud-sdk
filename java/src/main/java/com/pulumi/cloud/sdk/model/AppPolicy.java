@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class AppPolicy {
     // Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.
+    // Constraints: maxLength 300
     public String name;
 
     // Identifies the same check across a publisher's Policy Packs. An empty value is treated as no identifier.
@@ -19,15 +20,16 @@ public class AppPolicy {
     public String id;
 
     // The display name
+    // Constraints: maxLength 255
     public String displayName;
 
-    // Description is used to provide more context about the purpose of the policy.
+    // Description is used to provide more context about the purpose of the policy. At most 65,535 bytes.
     public String description;
 
     // The enforcement level
     public AppEnforcementLevel enforcementLevel;
 
-    // Message is the message that will be displayed to end users when they violate this policy.
+    // Message is the message that will be displayed to end users when they violate this policy. At most 65,535 bytes.
     public String message;
 
     // The JSON schema for the Policy's configuration.
@@ -42,9 +44,10 @@ public class AppPolicy {
     // Tags associated with the policy.
     public List<String> tags;
 
-    // A description of the steps to take to remediate a policy violation.
+    // A description of the steps to take to remediate a policy violation. At most 65,535 bytes.
     public String remediationSteps;
 
     // A URL to more information about the policy.
+    // Constraints: maxLength 255
     public String url;
 }
