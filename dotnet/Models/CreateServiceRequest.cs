@@ -23,14 +23,14 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string OwnerName { get; set; }
 
         /// <summary>
-        /// The name of the service. Between 1 and 80 characters.
+        /// The name of the service. Must not be empty. At most 80 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: minLength 1, maxLength 80</remarks>
         [JsonProperty("name")]
         public string Name { get; set; }
 
         /// <summary>
-        /// an optional description of the service, at most 255 bytes in UTF-8
+        /// An optional description of the service. At most 255 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("description")]

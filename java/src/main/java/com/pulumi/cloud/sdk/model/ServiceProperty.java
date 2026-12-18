@@ -11,11 +11,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class ServiceProperty {
-    // the name of the property
+    // the name of the property. At most 80 bytes in UTF-8.
     // Constraints: maxLength 80
     public String key;
 
-    // the value of the property
+    // the value of the property. At most 2,048 bytes in UTF-8.
     // Constraints: maxLength 2048
     public String value;
 

@@ -14,7 +14,8 @@ public class CreateServicePrincipalTokenRequest {
     // The name of the token, unique among the service principal's tokens, including deleted ones. At most 40 characters.
     public String name;
 
-    // What the token is for. May be empty; at most 255 characters.
+    // What the token is for. May be empty. At most 255 bytes in UTF-8.
+    // Constraints: maxLength 255
     public String description;
 
     // When the token expires: a time in the future, at most two years from now. Without it, the token does not expire, unless the organization sets a maximum token lifetime: then it is required and must fall within that limit.

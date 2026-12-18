@@ -11,25 +11,27 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class AppPolicy {
-    // Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.
+    // Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack. At most 300 bytes in UTF-8.
     // Constraints: maxLength 300
     public String name;
 
-    // Identifies the same check across a publisher's Policy Packs. An empty value is treated as no identifier.
+    // Identifies the same check across a publisher's Policy Packs. An empty value is treated as no identifier. At most 128 bytes in UTF-8.
     // Constraints: maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
     public String id;
 
-    // The display name
+    // The display name. At most 255 bytes in UTF-8.
     // Constraints: maxLength 255
     public String displayName;
 
-    // Description is used to provide more context about the purpose of the policy. At most 65,535 bytes.
+    // Description is used to provide more context about the purpose of the policy. At most 65,535 bytes in UTF-8.
+    // Constraints: maxLength 65535
     public String description;
 
     // The enforcement level
     public AppEnforcementLevel enforcementLevel;
 
-    // Message is the message that will be displayed to end users when they violate this policy. At most 65,535 bytes.
+    // Message is the message that will be displayed to end users when they violate this policy. At most 65,535 bytes in UTF-8.
+    // Constraints: maxLength 65535
     public String message;
 
     // The JSON schema for the Policy's configuration.
@@ -44,10 +46,11 @@ public class AppPolicy {
     // Tags associated with the policy.
     public List<String> tags;
 
-    // A description of the steps to take to remediate a policy violation. At most 65,535 bytes.
+    // A description of the steps to take to remediate a policy violation. At most 65,535 bytes in UTF-8.
+    // Constraints: maxLength 65535
     public String remediationSteps;
 
-    // A URL to more information about the policy.
+    // A URL to more information about the policy. At most 255 bytes in UTF-8.
     // Constraints: maxLength 255
     public String url;
 }

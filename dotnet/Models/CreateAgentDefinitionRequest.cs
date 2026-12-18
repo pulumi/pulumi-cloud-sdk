@@ -35,8 +35,9 @@ namespace Pulumi.Cloud.Sdk.Models {
         public NeoPermissionMode PermissionMode { get; set; }
 
         /// <summary>
-        /// Instructions that shape how the agent behaves in the team's environment.
+        /// Instructions that shape how the agent behaves in the team's environment. At most 65,535 bytes in UTF-8.
         /// </summary>
+        /// <remarks>Constraints: maxLength 65535</remarks>
         [JsonProperty("customInstructions")]
         public string CustomInstructions { get; set; }
 

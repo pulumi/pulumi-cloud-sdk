@@ -154,6 +154,7 @@ class CreateAgentDefinitionRequest(PulumiAutoModelEncoder):
     def permission_mode(self, permission_mode: 'NeoPermissionMode'):
         self._permission_mode = permission_mode
 
+    # Constraints: maxLength 65535
     @property
     def custom_instructions(self) -> 'str':
         return self._custom_instructions

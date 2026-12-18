@@ -11,29 +11,30 @@ using Newtonsoft.Json.Linq;
 namespace Pulumi.Cloud.Sdk.Models {
     public class AppPolicy {
         /// <summary>
-        /// Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.
+        /// Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack. At most 300 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 300</remarks>
         [JsonProperty("name")]
         public string Name { get; set; }
 
         /// <summary>
-        /// Identifies the same check across a publisher's Policy Packs. An empty value is treated as no identifier.
+        /// Identifies the same check across a publisher's Policy Packs. An empty value is treated as no identifier. At most 128 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 128, pattern ^[a-zA-Z0-9-_.]*$</remarks>
         [JsonProperty("id")]
         public string ID { get; set; }
 
         /// <summary>
-        /// The display name
+        /// The display name. At most 255 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("displayName")]
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// Description is used to provide more context about the purpose of the policy. At most 65,535 bytes.
+        /// Description is used to provide more context about the purpose of the policy. At most 65,535 bytes in UTF-8.
         /// </summary>
+        /// <remarks>Constraints: maxLength 65535</remarks>
         [JsonProperty("description")]
         public string Description { get; set; }
 
@@ -44,8 +45,9 @@ namespace Pulumi.Cloud.Sdk.Models {
         public AppEnforcementLevel EnforcementLevel { get; set; }
 
         /// <summary>
-        /// Message is the message that will be displayed to end users when they violate this policy. At most 65,535 bytes.
+        /// Message is the message that will be displayed to end users when they violate this policy. At most 65,535 bytes in UTF-8.
         /// </summary>
+        /// <remarks>Constraints: maxLength 65535</remarks>
         [JsonProperty("message")]
         public string Message { get; set; }
 
@@ -74,13 +76,14 @@ namespace Pulumi.Cloud.Sdk.Models {
         public System.Collections.Generic.List<string> Tags { get; set; }
 
         /// <summary>
-        /// A description of the steps to take to remediate a policy violation. At most 65,535 bytes.
+        /// A description of the steps to take to remediate a policy violation. At most 65,535 bytes in UTF-8.
         /// </summary>
+        /// <remarks>Constraints: maxLength 65535</remarks>
         [JsonProperty("remediationSteps")]
         public string RemediationSteps { get; set; }
 
         /// <summary>
-        /// A URL to more information about the policy.
+        /// A URL to more information about the policy. At most 255 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("url")]

@@ -23,6 +23,7 @@ export class CreateAgentDefinitionRequest {
     displayName?: string;
     roleId?: string;
     permissionMode?: NeoPermissionMode;
+    /** Constraints: maxLength 65535 */
     customInstructions?: string;
     enabledIntegrations?: AgentTaskIntegrationRef[];
     purpose?: string;

@@ -11,11 +11,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class UpdateServiceMetadataRequest {
-    // The new name of the service. Between 1 and 80 characters.
+    // The new name of the service. Must not be empty. At most 80 bytes in UTF-8.
     // Constraints: minLength 1, maxLength 80
     public String name;
 
-    // an optional description of the service, at most 255 bytes in UTF-8
+    // An optional description of the service. At most 255 bytes in UTF-8.
     // Constraints: maxLength 255
     public String description;
 

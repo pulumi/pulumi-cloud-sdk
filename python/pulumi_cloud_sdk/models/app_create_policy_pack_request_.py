@@ -191,6 +191,7 @@ class AppCreatePolicyPackRequest(PulumiAutoModelEncoder):
 
         return self._policies
 
+    # Constraints: maxLength 65535
     @property
     def description(self) -> 'str':
         return self._description
@@ -199,6 +200,7 @@ class AppCreatePolicyPackRequest(PulumiAutoModelEncoder):
     def description(self, description: 'str'):
         self._description = description
 
+    # Constraints: maxLength 65535
     @property
     def readme(self) -> 'str':
         return self._readme

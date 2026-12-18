@@ -17,8 +17,9 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string Name { get; set; }
 
         /// <summary>
-        /// What the token is for. May be empty; at most 255 characters.
+        /// What the token is for. May be empty. At most 255 bytes in UTF-8.
         /// </summary>
+        /// <remarks>Constraints: maxLength 255</remarks>
         [JsonProperty("description")]
         public string Description { get; set; }
 

@@ -35,7 +35,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string EnvName { get; set; }
 
         /// <summary>
-        /// The unique identifier name for the webhook within its scope. Optional on creation; if omitted, the service generates a short random name. Always populated in responses. Up to 32 characters of letters, numbers, hyphens, underscores, and periods. On update, the name comes from the URL and this field is ignored.
+        /// The unique identifier name for the webhook within its scope. Optional on creation; if omitted, the service generates a short random name. Always populated in responses. Made of letters, numbers, hyphens, underscores, and periods. On update, the name comes from the URL and this field is ignored. At most 32 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 32, pattern ^[a-zA-Z0-9-_.]*$</remarks>
         [JsonProperty("name")]

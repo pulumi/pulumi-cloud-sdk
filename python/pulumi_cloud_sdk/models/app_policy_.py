@@ -163,6 +163,7 @@ class AppPolicy(PulumiAutoModelEncoder):
 
         self._display_name = display_name
 
+    # Constraints: maxLength 65535
     @property
     def description(self) -> 'str':
         return self._description
@@ -185,6 +186,7 @@ class AppPolicy(PulumiAutoModelEncoder):
 
         self._enforcement_level = enforcement_level
 
+    # Constraints: maxLength 65535
     @property
     def message(self) -> 'str':
         return self._message
@@ -308,6 +310,7 @@ class AppPolicy(PulumiAutoModelEncoder):
 
         return self._tags
 
+    # Constraints: maxLength 65535
     @property
     def remediation_steps(self) -> 'str':
         return self._remediation_steps

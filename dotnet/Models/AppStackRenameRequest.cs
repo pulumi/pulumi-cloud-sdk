@@ -11,14 +11,14 @@ using Newtonsoft.Json.Linq;
 namespace Pulumi.Cloud.Sdk.Models {
     public class AppStackRenameRequest {
         /// <summary>
-        /// The new stack name. Up to 100 characters of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current name.
+        /// The new stack name, made of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current name. At most 100 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 100, pattern ^[a-zA-Z0-9-_.]*$</remarks>
         [JsonProperty("newName")]
         public string NewName { get; set; }
 
         /// <summary>
-        /// The new project name. Up to 100 characters of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current project.
+        /// The new project name, made of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current project. At most 100 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 100, pattern ^[a-zA-Z0-9-_.]*$</remarks>
         [JsonProperty("newProject")]

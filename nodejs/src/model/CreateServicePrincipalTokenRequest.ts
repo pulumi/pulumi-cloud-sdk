@@ -15,6 +15,7 @@
 
 export class CreateServicePrincipalTokenRequest {
     name: string;
+    /** Constraints: maxLength 255 */
     description: string;
     expires?: Date;
 

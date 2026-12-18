@@ -11,7 +11,7 @@ using Newtonsoft.Json.Linq;
 namespace Pulumi.Cloud.Sdk.Models {
     public class CreateTeamAccessTokenRequest : BaseCreateAccessTokenRequest {
         /// <summary>
-        /// The display name of the token. Must be between 1 and 40 characters.
+        /// The display name of the token. Must not be empty. At most 40 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: minLength 1, maxLength 40</remarks>
         [JsonProperty("name")]

@@ -26,13 +26,16 @@ export class AppPolicy {
     id?: string;
     /** Constraints: maxLength 255 */
     displayName: string;
+    /** Constraints: maxLength 65535 */
     description: string;
     enforcementLevel: AppEnforcementLevel;
+    /** Constraints: maxLength 65535 */
     message: string;
     configSchema?: AppPolicyConfigSchema;
     severity?: AppPolicySeverity;
     framework?: AppPolicyComplianceFramework;
     tags?: string[];
+    /** Constraints: maxLength 65535 */
     remediationSteps?: string;
     /** Constraints: maxLength 255 */
     url?: string;

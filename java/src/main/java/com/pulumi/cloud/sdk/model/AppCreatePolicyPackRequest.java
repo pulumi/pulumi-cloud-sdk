@@ -11,11 +11,11 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class AppCreatePolicyPackRequest {
-    // Name is a unique URL-safe identifier (at the org level) for the package. If the name has already been used by the organization, then the request will create a new version of the Policy Pack (incremented by one). This is supplied by the CLI.
+    // Name is a unique URL-safe identifier (at the org level) for the package. If the name has already been used by the organization, then the request will create a new version of the Policy Pack (incremented by one). This is supplied by the CLI. At most 255 bytes in UTF-8.
     // Constraints: maxLength 255
     public String name;
 
-    // A pretty name for the Policy Pack that is supplied by the package.
+    // A pretty name for the Policy Pack that is supplied by the package. At most 255 bytes in UTF-8.
     // Constraints: maxLength 255
     public String displayName;
 
@@ -25,24 +25,26 @@ public class AppCreatePolicyPackRequest {
     // The Policies outline the specific Policies in the package, and are derived from the package by the CLI.
     public List<AppPolicy> policies;
 
-    // A brief description of the policy pack. At most 65,535 bytes.
+    // A brief description of the policy pack. At most 65,535 bytes in UTF-8.
+    // Constraints: maxLength 65535
     public String description;
 
-    // README text about the policy pack. At most 65,535 bytes.
+    // README text about the policy pack. At most 65,535 bytes in UTF-8.
+    // Constraints: maxLength 65535
     public String readme;
 
-    // The cloud provider/platform this policy pack is associated with, e.g. AWS, Azure, etc.
+    // The cloud provider/platform this policy pack is associated with, e.g. AWS, Azure, etc. At most 100 bytes in UTF-8.
     // Constraints: maxLength 100
     public String provider;
 
     // Tags for this policy pack.
     public List<String> tags;
 
-    // A URL to the repository where the policy pack is defined.
+    // A URL to the repository where the policy pack is defined. At most 255 bytes in UTF-8.
     // Constraints: maxLength 255
     public String repository;
 
-    // Analyzer SDK runtime that produced the pack (e.g. "nodejs", "python", "opa"). When both the existing pack and the incoming request specify a runtime, publishing a new version with a different runtime is rejected to avoid overwriting behavior. If either side is omitted (older CLIs that do not report a runtime, or packs published before this field existed), the runtime check is skipped.
+    // Analyzer SDK runtime that produced the pack (e.g. "nodejs", "python", "opa"). When both the existing pack and the incoming request specify a runtime, publishing a new version with a different runtime is rejected to avoid overwriting behavior. If either side is omitted (older CLIs that do not report a runtime, or packs published before this field existed), the runtime check is skipped. At most 64 bytes in UTF-8.
     // Constraints: maxLength 64
     public String runtime;
 

@@ -11,14 +11,14 @@ using Newtonsoft.Json.Linq;
 namespace Pulumi.Cloud.Sdk.Models {
     public class ServiceProperty {
         /// <summary>
-        /// the name of the property
+        /// the name of the property. At most 80 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 80</remarks>
         [JsonProperty("key")]
         public string Key { get; set; }
 
         /// <summary>
-        /// the value of the property
+        /// the value of the property. At most 2,048 bytes in UTF-8.
         /// </summary>
         /// <remarks>Constraints: maxLength 2048</remarks>
         [JsonProperty("value")]

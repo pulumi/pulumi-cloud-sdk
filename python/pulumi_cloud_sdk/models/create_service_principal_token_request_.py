@@ -69,6 +69,7 @@ class CreateServicePrincipalTokenRequest(PulumiAutoModelEncoder):
 
         self._name = name
 
+    # Constraints: maxLength 255
     @property
     def description(self) -> 'str':
         return self._description

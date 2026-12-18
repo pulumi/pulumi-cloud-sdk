@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class CreateOrgAccessTokenRequest extends BaseCreateAccessTokenRequest {
-    // The display name of the token. Must be between 1 and 40 characters.
+    // The display name of the token. Must not be empty. At most 40 bytes in UTF-8.
     // Constraints: minLength 1, maxLength 40
     public String name;
 

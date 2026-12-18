@@ -23,7 +23,9 @@ export class AppCreatePolicyPackRequest {
     displayName: string;
     versionTag?: string;
     policies: AppPolicy[];
+    /** Constraints: maxLength 65535 */
     description?: string;
+    /** Constraints: maxLength 65535 */
     readme?: string;
     /** Constraints: maxLength 100 */
     provider?: string;
