@@ -23,8 +23,9 @@ namespace Pulumi.Cloud.Sdk.Models {
         public System.Collections.Generic.List<string> Thumbprints { get; set; }
 
         /// <summary>
-        /// The updated maximum token expiration time in seconds.
+        /// The updated maximum token expiration time in seconds. Between 1 and 90000 (25 hours).
         /// </summary>
+        /// <remarks>Constraints: minimum 1, maximum 90000</remarks>
         [JsonProperty("maxExpiration")]
         public long MaxExpiration { get; set; }
 

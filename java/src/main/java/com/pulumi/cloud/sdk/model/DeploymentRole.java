@@ -18,5 +18,5 @@ public class DeploymentRole {
     public String name;
 
     // The default identifier associated with this role.
-    public String defaultIdentifier;
+    public DefaultIdentifier defaultIdentifier;
 }

@@ -21,5 +21,5 @@ public class PermissionSet {
     public String resourceType;
 
     // For built-in permission sets, the stable identifier (e.g. environment-write). Absent for custom sets.
-    public String defaultIdentifier;
+    public DefaultIdentifier defaultIdentifier;
 }

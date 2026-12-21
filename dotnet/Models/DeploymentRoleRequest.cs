@@ -26,6 +26,6 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// The default identifier to assign to this role.
         /// </summary>
         [JsonProperty("defaultIdentifier")]
-        public string DefaultIdentifier { get; set; }
+        public DefaultIdentifier DefaultIdentifier { get; set; }
     }
 }

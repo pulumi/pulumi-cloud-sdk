@@ -20,7 +20,7 @@ class PermissionDescriptorRecord(PermissionDescriptorBase):
     :var modified: datetime - declared
     :var id: str - declared
     :var org_id: str - declared
-    :var default_identifier: str - declared
+    :var default_identifier: DefaultIdentifier - declared
     :var version: int - declared
     :var is_org_default: bool - declared
     :var is_compatibility_role: bool - declared
@@ -40,7 +40,7 @@ class PermissionDescriptorRecord(PermissionDescriptorBase):
         'modified': 'datetime',
         'id': 'str',
         'org_id': 'str',
-        'default_identifier': 'str',
+        'default_identifier': 'DefaultIdentifier',
         'version': 'int',
         'is_org_default': 'bool',
         'is_compatibility_role': 'bool',
@@ -75,7 +75,7 @@ class PermissionDescriptorRecord(PermissionDescriptorBase):
     _modified: 'datetime'
     _id: 'str'
     _org_id: 'str'
-    _default_identifier: 'str'
+    _default_identifier: 'DefaultIdentifier'
     _version: 'int'
     _is_org_default: 'bool'
     _is_compatibility_role: 'bool'
@@ -93,7 +93,7 @@ class PermissionDescriptorRecord(PermissionDescriptorBase):
         resource_type: 'str' = None,
         ux_purpose: 'PermissionDescriptorUXPurpose' = None,
         details: 'PermissionDescriptor' = None,
-        default_identifier: 'str' = None,
+        default_identifier: 'DefaultIdentifier' = None,
         is_compatibility_role: 'bool' = False,
     ) -> None:
         super().__init__(name=name, description=description, resource_type=resource_type, ux_purpose=ux_purpose, details=details)
@@ -164,11 +164,11 @@ class PermissionDescriptorRecord(PermissionDescriptorBase):
         self._org_id = org_id
 
     @property
-    def default_identifier(self) -> 'str':
+    def default_identifier(self) -> 'DefaultIdentifier':
         return self._default_identifier
 
     @default_identifier.setter
-    def default_identifier(self, default_identifier: 'str'):
+    def default_identifier(self, default_identifier: 'DefaultIdentifier'):
         self._default_identifier = default_identifier
 
     @property

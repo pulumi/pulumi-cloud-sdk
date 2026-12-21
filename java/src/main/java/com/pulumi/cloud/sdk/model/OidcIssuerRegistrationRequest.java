@@ -20,7 +20,8 @@ public class OidcIssuerRegistrationRequest {
     // SHA-1 certificate thumbprints used to verify the OIDC issuer's TLS certificate.
     public List<String> thumbprints;
 
-    // The maximum token expiration time in seconds.
+    // The maximum token expiration time in seconds. Between 1 and 90000 (25 hours).
+    // Constraints: minimum 1, maximum 90000
     public Long maxExpiration;
 
     // The JSON Web Key Set for the OIDC issuer.

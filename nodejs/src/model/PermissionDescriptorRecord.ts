@@ -13,6 +13,7 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { DefaultIdentifier } from "./DefaultIdentifier";
 import { PermissionDescriptorBase } from "./PermissionDescriptorBase";
 
 
@@ -21,7 +22,7 @@ export class PermissionDescriptorRecord extends PermissionDescriptorBase {
     modified: Date;
     id: string;
     orgId: string;
-    defaultIdentifier?: string;
+    defaultIdentifier?: DefaultIdentifier;
     version: number;
     isOrgDefault: boolean;
     isCompatibilityRole?: boolean;

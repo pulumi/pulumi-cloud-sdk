@@ -13,10 +13,13 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { DefaultIdentifier } from "./DefaultIdentifier";
+
+
 export class DeploymentRole {
     id: string;
     name?: string;
-    defaultIdentifier?: string;
+    defaultIdentifier?: DefaultIdentifier;
 
     getFixupPrototypeFunction() {
         return DeploymentRole.fixupPrototype;

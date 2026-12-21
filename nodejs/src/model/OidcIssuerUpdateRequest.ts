@@ -19,6 +19,7 @@ import type { JSONWebKeySet } from "./JSONWebKeySet";
 export class OidcIssuerUpdateRequest {
     name?: string;
     thumbprints?: string[];
+    /** Constraints: minimum 1, maximum 90000 */
     maxExpiration?: number;
     jwks?: JSONWebKeySet;
 

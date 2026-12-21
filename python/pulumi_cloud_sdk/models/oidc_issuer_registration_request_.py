@@ -130,6 +130,7 @@ class OidcIssuerRegistrationRequest(PulumiAutoModelEncoder):
 
         return self._thumbprints
 
+    # Constraints: minimum 1, maximum 90000
     @property
     def max_expiration(self) -> 'int':
         return self._max_expiration

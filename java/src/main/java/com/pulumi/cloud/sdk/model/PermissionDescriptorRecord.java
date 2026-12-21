@@ -23,8 +23,8 @@ public class PermissionDescriptorRecord extends PermissionDescriptorBase {
     // The ID of the organization this role belongs to.
     public String orgId;
 
-    // The identifier for default roles. Empty for custom roles.
-    public String defaultIdentifier;
+    // The identifier for default roles. Absent for custom roles.
+    public DefaultIdentifier defaultIdentifier;
 
     // The version of this role.
     public int version;

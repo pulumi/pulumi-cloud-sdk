@@ -35,10 +35,10 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string OrgID { get; set; }
 
         /// <summary>
-        /// The identifier for default roles. Empty for custom roles.
+        /// The identifier for default roles. Absent for custom roles.
         /// </summary>
         [JsonProperty("defaultIdentifier")]
-        public string DefaultIdentifier { get; set; }
+        public DefaultIdentifier? DefaultIdentifier { get; set; }
 
         /// <summary>
         /// The version of this role.

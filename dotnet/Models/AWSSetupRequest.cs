@@ -41,13 +41,13 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string OidcRoleName { get; set; }
 
         /// <summary>
-        /// ESC project name of the environment that will assume the role. When set together with environmentName, the role's trust policy only accepts tokens issued for that environment.
+        /// ESC project name of the environment that will assume the role. Setup needs both projectName and environmentName. The role's trust policy only accepts tokens issued for that environment.
         /// </summary>
         [JsonProperty("projectName")]
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// ESC environment name of the environment that will assume the role. When set together with projectName, the role's trust policy only accepts tokens issued for that environment.
+        /// ESC environment name of the environment that will assume the role. Setup needs both projectName and environmentName. The role's trust policy only accepts tokens issued for that environment.
         /// </summary>
         [JsonProperty("environmentName")]
         public string EnvironmentName { get; set; }

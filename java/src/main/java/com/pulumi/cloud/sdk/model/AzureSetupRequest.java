@@ -20,7 +20,7 @@ public class AzureSetupRequest {
     // List of Azure environment configurations to create
     public List<AzureEnvironmentInfo> azureEnvironmentInfos;
 
-    // Display name of the app registration to find-or-create.
+    // Display name of the app registration to find-or-create. Setup needs a non-empty name.
     public String appDisplayName;
 
     // Object ID of the app registration created by a prior AzureSetup call. When set, the app registration is resolved by ID instead of searched by display name, so batched setup calls cannot land on different app registrations.

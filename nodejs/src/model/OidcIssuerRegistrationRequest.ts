@@ -20,6 +20,7 @@ export class OidcIssuerRegistrationRequest {
     name: string;
     url: string;
     thumbprints?: string[];
+    /** Constraints: minimum 1, maximum 90000 */
     maxExpiration?: number;
     jwks?: JSONWebKeySet;
 

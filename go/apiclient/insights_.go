@@ -911,6 +911,9 @@ func (p *CloudClient) GetUsageSummaryInsightsScans(
 		return nil, err
 	}
 	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if IsNoContentErr(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -2227,6 +2230,9 @@ func (p *CloudClient) ScanAccount(
 		return nil, err
 	}
 	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if IsNoContentErr(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}

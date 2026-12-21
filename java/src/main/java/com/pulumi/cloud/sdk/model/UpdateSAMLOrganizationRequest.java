@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 @javax.annotation.processing.Generated("pulumi-codegen")
 public class UpdateSAMLOrganizationRequest {
-    // The new IDP SSO descriptor XML for the SAML configuration.
+    // The new IDP SSO descriptor XML for the SAML configuration. At most 1,048,576 bytes in UTF-8.
+    // Constraints: maxLength 1048576
     public String newIdpSsoDescriptor;
 }

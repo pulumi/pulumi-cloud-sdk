@@ -18,12 +18,12 @@ class DeploymentRole(PulumiAutoModelEncoder):
     """
     :var id: str - declared
     :var name: str - declared
-    :var default_identifier: str - declared
+    :var default_identifier: DefaultIdentifier - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'id': 'str',
         'name': 'str',
-        'default_identifier': 'str',
+        'default_identifier': 'DefaultIdentifier',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
@@ -38,13 +38,13 @@ class DeploymentRole(PulumiAutoModelEncoder):
 
     _id: 'str'
     _name: 'str'
-    _default_identifier: 'str'
+    _default_identifier: 'DefaultIdentifier'
 
     def __init__(
         self,
         id: 'str',
         name: 'str' = None,
-        default_identifier: 'str' = None,
+        default_identifier: 'DefaultIdentifier' = None,
     ) -> None:
         super().__init__()
 
@@ -78,11 +78,11 @@ class DeploymentRole(PulumiAutoModelEncoder):
         self._name = name
 
     @property
-    def default_identifier(self) -> 'str':
+    def default_identifier(self) -> 'DefaultIdentifier':
         return self._default_identifier
 
     @default_identifier.setter
-    def default_identifier(self, default_identifier: 'str'):
+    def default_identifier(self, default_identifier: 'DefaultIdentifier'):
         self._default_identifier = default_identifier
 
     def __eq__(self, other: Any) -> bool:

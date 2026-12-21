@@ -13,11 +13,14 @@
 /* eslint-disable sonarjs/prefer-single-boolean-return */
 /* eslint-disable unused-imports/no-unused-imports */
 
+import type { DefaultIdentifier } from "./DefaultIdentifier";
+
+
 export class PermissionSet {
     id: string;
     name: string;
     resourceType: string;
-    defaultIdentifier?: string;
+    defaultIdentifier?: DefaultIdentifier;
 
     getFixupPrototypeFunction() {
         return PermissionSet.fixupPrototype;

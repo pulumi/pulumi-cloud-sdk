@@ -26,9 +26,9 @@ public class AWSSetupRequest {
     // Name of IAM Role for OIDC
     public String oidcRoleName;
 
-    // ESC project name of the environment that will assume the role. When set together with environmentName, the role's trust policy only accepts tokens issued for that environment.
+    // ESC project name of the environment that will assume the role. Setup needs both projectName and environmentName. The role's trust policy only accepts tokens issued for that environment.
     public String projectName;
 
-    // ESC environment name of the environment that will assume the role. When set together with projectName, the role's trust policy only accepts tokens issued for that environment.
+    // ESC environment name of the environment that will assume the role. Setup needs both projectName and environmentName. The role's trust policy only accepts tokens issued for that environment.
     public String environmentName;
 }

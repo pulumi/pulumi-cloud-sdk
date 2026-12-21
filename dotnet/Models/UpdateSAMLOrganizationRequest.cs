@@ -11,8 +11,9 @@ using Newtonsoft.Json.Linq;
 namespace Pulumi.Cloud.Sdk.Models {
     public class UpdateSAMLOrganizationRequest {
         /// <summary>
-        /// The new IDP SSO descriptor XML for the SAML configuration.
+        /// The new IDP SSO descriptor XML for the SAML configuration. At most 1,048,576 bytes in UTF-8.
         /// </summary>
+        /// <remarks>Constraints: maxLength 1048576</remarks>
         [JsonProperty("newIdpSsoDescriptor")]
         public string NewIdpSsoDescriptor { get; set; }
     }

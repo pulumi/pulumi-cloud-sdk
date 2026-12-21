@@ -3,6 +3,7 @@
 package apiclient
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 )
@@ -23,6 +24,12 @@ func NewAPIError(statusCode int, message string, header http.Header) *APIError {
 		message:    message,
 		header:     header,
 	}
+}
+
+// IsNoContentErr reports whether err wraps a 204 *APIError.
+func IsNoContentErr(err error) bool {
+	apiErr, ok := errors.AsType[*APIError](err)
+	return ok && apiErr.IsNoContent()
 }
 
 func (e *APIError) Error() string {
@@ -66,8 +73,7 @@ func (e *APIError) IsConflict() bool {
 }
 
 // IsNoContent reports whether the response had HTTP 204 No Content status.
-// This is used by invokeWithStreamingResponse when a caller expected a body
-// but the server returned none.
+// A client method returns this error only for a 204 its operation does not declare.
 func (e *APIError) IsNoContent() bool {
 	return e.statusCode == http.StatusNoContent
 }

@@ -32,6 +32,6 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// For built-in permission sets, the stable identifier (e.g. environment-write). Absent for custom sets.
         /// </summary>
         [JsonProperty("defaultIdentifier")]
-        public string DefaultIdentifier { get; set; }
+        public DefaultIdentifier? DefaultIdentifier { get; set; }
     }
 }

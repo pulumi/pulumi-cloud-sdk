@@ -155,3 +155,28 @@ func TestAPIErrorAccessors(t *testing.T) {
 		t.Errorf("nil-receiver Error(): got %q, want %q", got, "<nil>")
 	}
 }
+
+func TestNoContent(t *testing.T) {
+	t.Parallel()
+
+	t.Run("declared", func(t *testing.T) {
+		t.Parallel()
+
+		usageCap, err := errorClient(http.StatusNoContent, "").GetNeoUsageCap(context.Background(), "acme")
+		if err != nil {
+			t.Fatalf("a 204 the operation declares should not be an error, got %v", err)
+		}
+		if usageCap != nil {
+			t.Errorf("result: got %+v, want nil", usageCap)
+		}
+	})
+
+	t.Run("undeclared", func(t *testing.T) {
+		t.Parallel()
+
+		_, err := errorClient(http.StatusNoContent, "").ListOrganizationMembers(context.Background(), "acme", nil, nil, nil)
+		if !apiclient.IsNoContentErr(err) {
+			t.Fatalf("a 204 the operation does not declare should be a no-content APIError, got %v", err)
+		}
+	})
+}

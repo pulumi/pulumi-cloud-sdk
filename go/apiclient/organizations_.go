@@ -5579,6 +5579,9 @@ func (p *CloudClient) GetUsageSummaryDiscoveredResourceHours(
 		return nil, err
 	}
 	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if IsNoContentErr(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -5644,6 +5647,9 @@ func (p *CloudClient) GetUsageSummaryEnvironmentSecrets(
 		return nil, err
 	}
 	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if IsNoContentErr(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -5713,6 +5719,9 @@ func (p *CloudClient) GetUsageSummaryNeoTokens(
 		return nil, err
 	}
 	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if IsNoContentErr(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -5778,6 +5787,9 @@ func (p *CloudClient) GetUsageSummaryResourceHours(
 		return nil, err
 	}
 	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if IsNoContentErr(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}

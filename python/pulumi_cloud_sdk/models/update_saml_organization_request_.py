@@ -42,6 +42,7 @@ class UpdateSAMLOrganizationRequest(PulumiAutoModelEncoder):
         if isinstance(source, UpdateSAMLOrganizationRequest):
             self._new_idp_sso_descriptor = source._new_idp_sso_descriptor
 
+    # Constraints: maxLength 1048576
     @property
     def new_idp_sso_descriptor(self) -> 'str':
         return self._new_idp_sso_descriptor

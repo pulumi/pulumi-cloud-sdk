@@ -29,7 +29,7 @@ namespace Pulumi.Cloud.Sdk.Models {
         public System.Collections.Generic.List<AzureEnvironmentInfo> AzureEnvironmentInfos { get; set; }
 
         /// <summary>
-        /// Display name of the app registration to find-or-create.
+        /// Display name of the app registration to find-or-create. Setup needs a non-empty name.
         /// </summary>
         [JsonProperty("appDisplayName")]
         public string AppDisplayName { get; set; }

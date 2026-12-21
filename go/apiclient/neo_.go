@@ -144,6 +144,9 @@ func (p *CloudClient) GetNeoUsageCap(
 		return nil, err
 	}
 	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if IsNoContentErr(err) {
+		return nil, nil
+	}
 	if err != nil {
 		return nil, err
 	}
