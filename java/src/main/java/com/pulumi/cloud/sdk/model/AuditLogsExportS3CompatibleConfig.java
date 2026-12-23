@@ -28,4 +28,7 @@ public class AuditLogsExportS3CompatibleConfig {
 
     // Secret access key used to authenticate with the service. Write-only: never returned. When updating a configuration that already has a secret, omit it to keep the stored value.
     public String secretAccessKey;
+
+    // Optional additional request header names to include in the Signature Version 4 (SigV4) signature when sent. The host and x-amz-* headers are always signed. Header names are case-insensitive.
+    public List<String> additionalSignedHeaders;
 }

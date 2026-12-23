@@ -3186,6 +3186,57 @@ class OrganizationsApi(object):
             _request_timeout=_request_timeout,
             collection_formats=collection_formats)
 
+    def get_audit_log_export_backfill(
+        self,
+        org_name: 'str',
+        backfill_id: 'str',
+        _request_timeout: int = None,
+    ) -> 'AuditLogExportBackfillStatus':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `get_audit_log_export_backfill`")
+        # verify the required parameter 'backfill_id' is set
+        if backfill_id is None:
+            raise ValueError("Missing the required parameter `backfill_id` when calling `get_audit_log_export_backfill`")
+
+        collection_formats = {}
+        resource_path = '/api/orgs/{orgName}/auditlogs/export/config/backfill/{backfillID}'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+        if backfill_id is not None:
+            path_params['backfillID'] = backfill_id
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'GET',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='AuditLogExportBackfillStatus',
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
     def get_audit_log_export_configuration(
         self,
         org_name: 'str',
@@ -8486,6 +8537,57 @@ class OrganizationsApi(object):
             post_params=form_params,
             files=local_var_files,
             response_type=None,
+            auth_settings=auth_settings,
+            _request_timeout=_request_timeout,
+            collection_formats=collection_formats)
+
+    def start_audit_log_export_backfill(
+        self,
+        org_name: 'str',
+        request: 'AuditLogExportBackfillRequest',
+        _request_timeout: int = None,
+    ) -> 'AuditLogExportBackfillResponse':
+        # verify the required parameter 'org_name' is set
+        if org_name is None:
+            raise ValueError("Missing the required parameter `org_name` when calling `start_audit_log_export_backfill`")
+        # verify the required parameter 'request' is set
+        if request is None:
+            raise ValueError("Missing the required parameter `request` when calling `start_audit_log_export_backfill`")
+
+        collection_formats = {}
+        resource_path = '/api/orgs/{orgName}/auditlogs/export/config/backfill'
+        path_params = {}
+        if org_name is not None:
+            path_params['orgName'] = org_name
+
+        query_params = {}
+
+        header_params = {}
+
+        form_params = []
+        local_var_files = {}
+
+        body_params = None
+        if request is not None:
+            body_params = request
+
+        # HTTP header `Accept`
+        header_params['Accept'] = self.api_client.select_header_accept(['application/json'])
+
+        # HTTP header `Content-Type`
+        header_params['Content-Type'] = self.api_client.select_header_content_type(['application/json'])
+
+        # Authentication setting
+        auth_settings = ['auth_token']
+
+        return self.api_client.call_api(resource_path, 'POST',
+            path_params,
+            query_params,
+            header_params,
+            body=body_params,
+            post_params=form_params,
+            files=local_var_files,
+            response_type='AuditLogExportBackfillResponse',
             auth_settings=auth_settings,
             _request_timeout=_request_timeout,
             collection_formats=collection_formats)

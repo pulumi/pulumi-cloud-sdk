@@ -22,6 +22,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
     :var s3_path_prefix: str - declared
     :var access_key_id: str - declared
     :var secret_access_key: str - declared
+    :var additional_signed_headers: list[str] - declared
     """
     __swagger_types__ = {  # The key is attribute name and the value is attribute type.
         'endpoint': 'str',
@@ -30,6 +31,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
         's3_path_prefix': 'str',
         'access_key_id': 'str',
         'secret_access_key': 'str',
+        'additional_signed_headers': 'list[str]',
     }
 
     __attribute_map__ = {  # The key is attribute name and the value is json key in definition.
@@ -39,6 +41,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
         's3_path_prefix': 's3PathPrefix',
         'access_key_id': 'accessKeyId',
         'secret_access_key': 'secretAccessKey',
+        'additional_signed_headers': 'additionalSignedHeaders',
     }
 
     FIELDS_endpoint = 'endpoint'
@@ -47,6 +50,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
     FIELDS_s3_path_prefix = 's3PathPrefix'
     FIELDS_access_key_id = 'accessKeyId'
     FIELDS_secret_access_key = 'secretAccessKey'
+    FIELDS_additional_signed_headers = 'additionalSignedHeaders'
 
     _endpoint: 'str'
     _region: 'str'
@@ -54,6 +58,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
     _s3_path_prefix: 'str'
     _access_key_id: 'str'
     _secret_access_key: 'str'
+    _additional_signed_headers: 'list[str]'
 
     def __init__(
         self,
@@ -63,6 +68,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
         region: 'str' = None,
         s3_path_prefix: 'str' = None,
         secret_access_key: 'str' = None,
+        additional_signed_headers: 'list[str]' = None,
     ) -> None:
         super().__init__()
 
@@ -72,6 +78,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
         self.s3_path_prefix = s3_path_prefix
         self.access_key_id = access_key_id
         self.secret_access_key = secret_access_key
+        self.additional_signed_headers = additional_signed_headers
 
     def copy_common_fields(self, source: Any, /) -> None:
         if isinstance(source, AuditLogsExportS3CompatibleConfig):
@@ -81,6 +88,7 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
             self._s3_path_prefix = source._s3_path_prefix
             self._access_key_id = source._access_key_id
             self._secret_access_key = source._secret_access_key
+            self._additional_signed_headers = source._additional_signed_headers
 
     @property
     def endpoint(self) -> 'str':
@@ -138,6 +146,40 @@ class AuditLogsExportS3CompatibleConfig(PulumiAutoModelEncoder):
     @secret_access_key.setter
     def secret_access_key(self, secret_access_key: 'str'):
         self._secret_access_key = secret_access_key
+
+    @property
+    def additional_signed_headers(self) -> 'list[str]':
+        return self._additional_signed_headers
+
+    @additional_signed_headers.setter
+    def additional_signed_headers(self, additional_signed_headers: 'list[str]'):
+        self._additional_signed_headers = additional_signed_headers
+
+    @property
+    def additional_signed_headers__autoinit(self) -> 'list[str]':
+        """Return ``additional_signed_headers``, creating and storing an empty default when it is unset.
+
+        Side effect: the created default is written back to ``self._additional_signed_headers``, so it
+        persists on the model and is included when the model is serialized. Prefer
+        ``additional_signed_headers__safederef`` when you only want to read a default without mutating self.
+        """
+        if self._additional_signed_headers is None:
+            self._additional_signed_headers = self.additional_signed_headers__safederef
+
+        return self._additional_signed_headers
+
+    @property
+    def additional_signed_headers__safederef(self) -> 'list[str]':
+        """Return ``additional_signed_headers``, or a freshly built empty default when it is unset.
+
+        No side effect: the default is not stored, so ``additional_signed_headers`` stays unset and each
+        call returns a new default. Use ``additional_signed_headers__autoinit`` to persist the default on
+        first access.
+        """
+        if self._additional_signed_headers is None:
+            return []
+
+        return self._additional_signed_headers
 
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, AuditLogsExportS3CompatibleConfig):

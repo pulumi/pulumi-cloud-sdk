@@ -946,6 +946,20 @@ public final class OrganizationsApi {
         return this.client.call($request, new TypeReference<GetChangeRequestResponse>() {});
     }
 
+    public AuditLogExportBackfillStatus getAuditLogExportBackfill(String orgName, String backfillID) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling getAuditLogExportBackfill");
+        }
+        if (backfillID == null) {
+            throw new IllegalArgumentException("Missing required parameter 'backfillID' when calling getAuditLogExportBackfill");
+        }
+        ApiRequest $request = new ApiRequest("GET", "/api/orgs/{orgName}/auditlogs/export/config/backfill/{backfillID}");
+        $request.pathParam("orgName", orgName);
+        $request.pathParam("backfillID", backfillID);
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<AuditLogExportBackfillStatus>() {});
+    }
+
     public OrganizationAuditLogExportSettings getAuditLogExportConfiguration(String orgName) {
         if (orgName == null) {
             throw new IllegalArgumentException("Missing required parameter 'orgName' when calling getAuditLogExportConfiguration");
@@ -2362,6 +2376,21 @@ public final class OrganizationsApi {
         $request.pathParam("orgName", orgName);
         $request.pathParam("userLogin", userLogin);
         this.client.call($request);
+    }
+
+    public AuditLogExportBackfillResponse startAuditLogExportBackfill(String orgName, AuditLogExportBackfillRequest request) {
+        if (orgName == null) {
+            throw new IllegalArgumentException("Missing required parameter 'orgName' when calling startAuditLogExportBackfill");
+        }
+        if (request == null) {
+            throw new IllegalArgumentException("Missing required parameter 'request' when calling startAuditLogExportBackfill");
+        }
+        ApiRequest $request = new ApiRequest("POST", "/api/orgs/{orgName}/auditlogs/export/config/backfill");
+        $request.pathParam("orgName", orgName);
+        $request.body(request);
+        $request.consumes("application/json");
+        $request.produces("application/json");
+        return this.client.call($request, new TypeReference<AuditLogExportBackfillResponse>() {});
     }
 
     public StartOrganizationTrialResponse startOrganizationTrial(String orgName) {

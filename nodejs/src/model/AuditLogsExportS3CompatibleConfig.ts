@@ -20,6 +20,7 @@ export class AuditLogsExportS3CompatibleConfig {
     s3PathPrefix?: string;
     accessKeyId: string;
     secretAccessKey?: string;
+    additionalSignedHeaders?: string[];
 
     getFixupPrototypeFunction() {
         return AuditLogsExportS3CompatibleConfig.fixupPrototype;

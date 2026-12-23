@@ -3221,6 +3221,62 @@ func (p *CloudClient) Get(
 	return &result, nil
 }
 
+type InterceptorForGetAuditLogExportBackfill struct {
+	OrgName      string
+	BackfillID   string
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) GetAuditLogExportBackfill(
+	ctx context.Context,
+	orgName string,
+	backfillID string,
+	extraHeaders ...http.Header,
+) (*apitype.AuditLogExportBackfillStatus, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForGetAuditLogExportBackfill{
+			OrgName:      orgName,
+			BackfillID:   backfillID,
+			ExtraHeaders: extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.AuditLogExportBackfillStatus)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for GetAuditLogExportBackfill: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequest(
+		ctx,
+		"GET",
+		"/api/orgs/{orgName}/auditlogs/export/config/backfill/{backfillID}",
+		map[string]any{
+			"orgName":    orgName,
+			"backfillID": backfillID,
+		},
+		nil,
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.AuditLogExportBackfillStatus
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
 type InterceptorForGetAuditLogExportConfiguration struct {
 	OrgName      string
 	ExtraHeaders []http.Header
@@ -9143,6 +9199,62 @@ func (p *CloudClient) SetSoleOrganizationAdmin(
 		return err
 	}
 	return nil
+}
+
+type InterceptorForStartAuditLogExportBackfill struct {
+	OrgName      string
+	Request      apitype.AuditLogExportBackfillRequest
+	ExtraHeaders []http.Header
+}
+
+func (p *CloudClient) StartAuditLogExportBackfill(
+	ctx context.Context,
+	orgName string,
+	request apitype.AuditLogExportBackfillRequest,
+	extraHeaders ...http.Header,
+) (*apitype.AuditLogExportBackfillResponse, error) {
+	if p.Interceptor != nil {
+		argForInterceptor := InterceptorForStartAuditLogExportBackfill{
+			OrgName:      orgName,
+			Request:      request,
+			ExtraHeaders: extraHeaders,
+		}
+		resultFromInterceptor, intercepted, err := p.Interceptor(ctx, &argForInterceptor)
+		if err != nil {
+			return nil, err
+		}
+		if intercepted {
+			typedResultFromInterceptor, castFromInterceptor := resultFromInterceptor.(apitype.AuditLogExportBackfillResponse)
+			if !castFromInterceptor {
+				return nil, fmt.Errorf("unexpected type returned from interceptor for StartAuditLogExportBackfill: %T", resultFromInterceptor)
+			}
+			return &typedResultFromInterceptor, nil
+		}
+	}
+
+	req, err := p.createRequestWithBody(
+		ctx,
+		"POST",
+		"/api/orgs/{orgName}/auditlogs/export/config/backfill",
+		map[string]any{
+			"orgName": orgName,
+		},
+		nil,
+		request,
+	)
+	if err != nil {
+		return nil, err
+	}
+	respBody, err := p.invokeWithResponse(req, extraHeaders)
+	if err != nil {
+		return nil, err
+	}
+	var result apitype.AuditLogExportBackfillResponse
+	err = json.Unmarshal(respBody, &result)
+	if err != nil {
+		return nil, err
+	}
+	return &result, nil
 }
 
 type InterceptorForStartOrganizationTrial struct {

@@ -45,5 +45,11 @@ namespace Pulumi.Cloud.Sdk.Models {
         /// </summary>
         [JsonProperty("secretAccessKey")]
         public string SecretAccessKey { get; set; }
+
+        /// <summary>
+        /// Optional additional request header names to include in the Signature Version 4 (SigV4) signature when sent. The host and x-amz-* headers are always signed. Header names are case-insensitive.
+        /// </summary>
+        [JsonProperty("additionalSignedHeaders")]
+        public System.Collections.Generic.List<string> AdditionalSignedHeaders { get; set; }
     }
 }

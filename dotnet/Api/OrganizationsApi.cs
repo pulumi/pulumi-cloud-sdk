@@ -931,6 +931,20 @@ namespace Pulumi.Cloud.Sdk.Api {
             return this.client.Call<GetChangeRequestResponse>(request);
         }
 
+        public AuditLogExportBackfillStatus GetAuditLogExportBackfill(string orgName, string backfillID) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling GetAuditLogExportBackfill");
+            }
+            if (backfillID == null) {
+                throw new ArgumentNullException(nameof(backfillID), "Missing required parameter 'backfillID' when calling GetAuditLogExportBackfill");
+            }
+            var request = new ApiRequest("GET", "/api/orgs/{orgName}/auditlogs/export/config/backfill/{backfillID}");
+            request.PathParam("orgName", orgName);
+            request.PathParam("backfillID", backfillID);
+            request.Produces("application/json");
+            return this.client.Call<AuditLogExportBackfillStatus>(request);
+        }
+
         public OrganizationAuditLogExportSettings GetAuditLogExportConfiguration(string orgName) {
             if (orgName == null) {
                 throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling GetAuditLogExportConfiguration");
@@ -2314,6 +2328,21 @@ namespace Pulumi.Cloud.Sdk.Api {
             request.PathParam("orgName", orgName);
             request.PathParam("userLogin", userLogin);
             this.client.Call(request);
+        }
+
+        public AuditLogExportBackfillResponse StartAuditLogExportBackfill(string orgName, AuditLogExportBackfillRequest request) {
+            if (orgName == null) {
+                throw new ArgumentNullException(nameof(orgName), "Missing required parameter 'orgName' when calling StartAuditLogExportBackfill");
+            }
+            if (request == null) {
+                throw new ArgumentNullException(nameof(request), "Missing required parameter 'request' when calling StartAuditLogExportBackfill");
+            }
+            var apiRequest = new ApiRequest("POST", "/api/orgs/{orgName}/auditlogs/export/config/backfill");
+            apiRequest.PathParam("orgName", orgName);
+            apiRequest.Body(request);
+            apiRequest.Consumes("application/json");
+            apiRequest.Produces("application/json");
+            return this.client.Call<AuditLogExportBackfillResponse>(apiRequest);
         }
 
         public StartOrganizationTrialResponse StartOrganizationTrial(string orgName) {

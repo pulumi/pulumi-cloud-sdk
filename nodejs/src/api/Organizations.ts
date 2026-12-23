@@ -33,6 +33,9 @@ import { AppGetPolicyPackResponse } from "../model/AppGetPolicyPackResponse";
 import { AppListPolicyGroupsResponse } from "../model/AppListPolicyGroupsResponse";
 import { AppListPolicyPacksResponse } from "../model/AppListPolicyPacksResponse";
 import { ApproveChangeRequestRequest } from "../model/ApproveChangeRequestRequest";
+import { AuditLogExportBackfillRequest } from "../model/AuditLogExportBackfillRequest";
+import { AuditLogExportBackfillResponse } from "../model/AuditLogExportBackfillResponse";
+import { AuditLogExportBackfillStatus } from "../model/AuditLogExportBackfillStatus";
 import { AuditLogExportResult } from "../model/AuditLogExportResult";
 import { AuditLogsExportS3CompatibleConfig } from "../model/AuditLogsExportS3CompatibleConfig";
 import { AuditLogsExportS3Config } from "../model/AuditLogsExportS3Config";
@@ -2827,6 +2830,50 @@ export class Organizations {
         return this.client.callWithOptions<GetChangeRequestResponse>(__path, __requestOptions, (__res0) => {
             if (__res0) {
                 GetChangeRequestResponse.fixupPrototype(__res0);
+            }
+        });
+    }
+
+    public GetAuditLogExportBackfill__generateUrl(
+        orgName: string,
+        backfillID: string,
+    ): string {
+        let url = this.basePath + "orgs/{orgName}/auditlogs/export/config/backfill/{backfillID}";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        url = url.replace("{backfillID}", encodeURIComponent(String(backfillID)));
+        return url;
+    }
+
+    public GetAuditLogExportBackfill(
+        params: {
+            orgName: string,
+            backfillID: string,
+        },
+    ): Promise<AuditLogExportBackfillStatus> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling GetAuditLogExportBackfill.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling GetAuditLogExportBackfill.");
+        }
+
+        // verify required parameter 'backfillID' is not null or undefined
+        if (params.backfillID === null || params.backfillID === undefined) {
+            throw new Error("Required parameter backfillID was null or undefined when calling GetAuditLogExportBackfill.");
+        }
+
+        const __path = this.GetAuditLogExportBackfill__generateUrl(params.orgName, params.backfillID);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setProduce("application/json");
+        __requestOptions.method = "GET";
+
+        return this.client.callWithOptions<AuditLogExportBackfillStatus>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                AuditLogExportBackfillStatus.fixupPrototype(__res0);
             }
         });
     }
@@ -7314,6 +7361,49 @@ export class Organizations {
         __requestOptions.method = "POST";
 
         return this.client.callWithOptions(__path, __requestOptions);
+    }
+
+    public StartAuditLogExportBackfill__generateUrl(orgName: string): string {
+        let url = this.basePath + "orgs/{orgName}/auditlogs/export/config/backfill";
+        url = url.replace("{orgName}", encodeURIComponent(String(orgName)));
+        return url;
+    }
+
+    public StartAuditLogExportBackfill(
+        params: {
+            orgName: string,
+        },
+        request: AuditLogExportBackfillRequest,
+    ): Promise<AuditLogExportBackfillResponse> {
+        if (params === undefined) {
+            throw new Error("Required parameter params was null or undefined when calling StartAuditLogExportBackfill.");
+        }
+
+        // verify required parameter 'orgName' is not null or undefined
+        if (params.orgName === null || params.orgName === undefined) {
+            throw new Error("Required parameter orgName was null or undefined when calling StartAuditLogExportBackfill.");
+        }
+
+        // verify required parameter 'request' is not null or undefined
+        if (request === null || request === undefined) {
+            throw new Error("Required parameter request was null or undefined when calling StartAuditLogExportBackfill.");
+        }
+
+        const __path = this.StartAuditLogExportBackfill__generateUrl(params.orgName);
+
+        let __requestOptions = new ApiRequest();
+
+        __requestOptions.setConsume("application/json");
+        __requestOptions.setProduce("application/json");
+        __requestOptions.body = request;
+        __requestOptions.hasBodyParam = true;
+        __requestOptions.method = "POST";
+
+        return this.client.callWithOptions<AuditLogExportBackfillResponse>(__path, __requestOptions, (__res0) => {
+            if (__res0) {
+                AuditLogExportBackfillResponse.fixupPrototype(__res0);
+            }
+        });
     }
 
     public StartOrganizationTrial__generateUrl(orgName: string): string {
