@@ -32,6 +32,15 @@ public class AuditLogEvent {
     // Name of the access token used to authenticate, if applicable.
     public String tokenName;
 
+    // Type of the credential used to authenticate, if available.
+    public String tokenType;
+
+    // Opaque identifier for correlating this audit event with service request logs, if available.
+    public String requestID;
+
+    // Bounded and normalized HTTP user agent supplied by the client, if available.
+    public String userAgent;
+
     // Whether the action that triggered this event required the organization ADMIN role.
     public Boolean reqOrgAdmin;
 

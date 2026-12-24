@@ -53,6 +53,24 @@ namespace Pulumi.Cloud.Sdk.Models {
         public string TokenName { get; set; }
 
         /// <summary>
+        /// Type of the credential used to authenticate, if available.
+        /// </summary>
+        [JsonProperty("tokenType")]
+        public string TokenType { get; set; }
+
+        /// <summary>
+        /// Opaque identifier for correlating this audit event with service request logs, if available.
+        /// </summary>
+        [JsonProperty("requestID")]
+        public string RequestID { get; set; }
+
+        /// <summary>
+        /// Bounded and normalized HTTP user agent supplied by the client, if available.
+        /// </summary>
+        [JsonProperty("userAgent")]
+        public string UserAgent { get; set; }
+
+        /// <summary>
         /// Whether the action that triggered this event required the organization ADMIN role.
         /// </summary>
         [JsonProperty("reqOrgAdmin")]

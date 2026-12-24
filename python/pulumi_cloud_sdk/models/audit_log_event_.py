@@ -23,6 +23,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
     :var user: UserInfo - declared
     :var token_id: str - declared
     :var token_name: str - declared
+    :var token_type: str - declared
+    :var request_id: str - declared
+    :var user_agent: str - declared
     :var req_org_admin: bool - declared
     :var req_stack_admin: bool - declared
     :var auth_failure: bool - declared
@@ -37,6 +40,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
         'user': 'UserInfo',
         'token_id': 'str',
         'token_name': 'str',
+        'token_type': 'str',
+        'request_id': 'str',
+        'user_agent': 'str',
         'req_org_admin': 'bool',
         'req_stack_admin': 'bool',
         'auth_failure': 'bool',
@@ -52,6 +58,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
         'user': 'user',
         'token_id': 'tokenID',
         'token_name': 'tokenName',
+        'token_type': 'tokenType',
+        'request_id': 'requestID',
+        'user_agent': 'userAgent',
         'req_org_admin': 'reqOrgAdmin',
         'req_stack_admin': 'reqStackAdmin',
         'auth_failure': 'authFailure',
@@ -66,6 +75,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
     FIELDS_user = 'user'
     FIELDS_token_id = 'tokenID'
     FIELDS_token_name = 'tokenName'
+    FIELDS_token_type = 'tokenType'
+    FIELDS_request_id = 'requestID'
+    FIELDS_user_agent = 'userAgent'
     FIELDS_req_org_admin = 'reqOrgAdmin'
     FIELDS_req_stack_admin = 'reqStackAdmin'
     FIELDS_auth_failure = 'authFailure'
@@ -79,6 +91,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
     _user: 'UserInfo'
     _token_id: 'str'
     _token_name: 'str'
+    _token_type: 'str'
+    _request_id: 'str'
+    _user_agent: 'str'
     _req_org_admin: 'bool'
     _req_stack_admin: 'bool'
     _auth_failure: 'bool'
@@ -94,6 +109,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
         user: 'UserInfo',
         token_id: 'str' = None,
         token_name: 'str' = None,
+        token_type: 'str' = None,
+        request_id: 'str' = None,
+        user_agent: 'str' = None,
         req_org_admin: 'bool' = False,
         req_stack_admin: 'bool' = False,
         auth_failure: 'bool' = False,
@@ -109,6 +127,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
         self.user = user
         self.token_id = token_id
         self.token_name = token_name
+        self.token_type = token_type
+        self.request_id = request_id
+        self.user_agent = user_agent
         self.req_org_admin = req_org_admin
         self.req_stack_admin = req_stack_admin
         self.auth_failure = auth_failure
@@ -124,6 +145,9 @@ class AuditLogEvent(PulumiAutoModelEncoder):
             self._user = source._user
             self._token_id = source._token_id
             self._token_name = source._token_name
+            self._token_type = source._token_type
+            self._request_id = source._request_id
+            self._user_agent = source._user_agent
             self._req_org_admin = source._req_org_admin
             self._req_stack_admin = source._req_stack_admin
             self._auth_failure = source._auth_failure
@@ -227,6 +251,30 @@ class AuditLogEvent(PulumiAutoModelEncoder):
     @token_name.setter
     def token_name(self, token_name: 'str'):
         self._token_name = token_name
+
+    @property
+    def token_type(self) -> 'str':
+        return self._token_type
+
+    @token_type.setter
+    def token_type(self, token_type: 'str'):
+        self._token_type = token_type
+
+    @property
+    def request_id(self) -> 'str':
+        return self._request_id
+
+    @request_id.setter
+    def request_id(self, request_id: 'str'):
+        self._request_id = request_id
+
+    @property
+    def user_agent(self) -> 'str':
+        return self._user_agent
+
+    @user_agent.setter
+    def user_agent(self, user_agent: 'str'):
+        self._user_agent = user_agent
 
     @property
     def req_org_admin(self) -> 'bool':

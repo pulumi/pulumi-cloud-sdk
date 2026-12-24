@@ -24,6 +24,9 @@ export class AuditLogEvent {
     user: UserInfo;
     tokenID?: string;
     tokenName?: string;
+    tokenType?: string;
+    requestID?: string;
+    userAgent?: string;
     reqOrgAdmin?: boolean;
     reqStackAdmin?: boolean;
     authFailure?: boolean;
