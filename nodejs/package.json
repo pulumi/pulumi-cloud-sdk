@@ -29,7 +29,7 @@
         "test": "tsc -p tsconfig.json && node --test tests/*.test.js"
     },
     "devDependencies": {
-        "@types/node": "^22.13.0",
-        "typescript": "^5.9.0"
+        "@types/node": "22.20.1",
+        "typescript": "5.9.3"
     }
 }
